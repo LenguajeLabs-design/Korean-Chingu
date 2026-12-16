@@ -69,12 +69,12 @@ async def generate(args):
 
     for start in range(0, len(jobs), 40):
         await asyncio.gather(*(save(*job) for job in jobs[start:start+40]))
-        write_index()
         print(f"{min(start+40,len(jobs))}/{len(jobs)} processed, {len(errors)} unavailable", flush=True)
         if len(errors) >= 15:
             break
     if errors:
         sys.exit(f"Retry with fewer workers. First error: {errors[0]}")
+    write_index()
 
 
 if __name__ == "__main__":

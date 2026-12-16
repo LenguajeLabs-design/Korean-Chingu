@@ -1,3 +1,14 @@
+import { setupTrip, tripHome } from "./ui/trip.js";
+import { renderStep } from "./practice/mission.js";
+import { routeRound, reviewRound, wordSet } from "./practice/questions/rounds.js";
+import { catalog, korean } from "./practice/catalog.js";
+import { scenes } from "./phrases.js";
+import { complete } from "./state/activity.js";
+import { effect } from "./ui/effects.js";
+import { schedule, reviewIds } from "./state/review.js";
+import { soundButton, setupDownloads, settings, play, controls } from "./audio.js";
+import { listenRow, sentence } from "./ui/listen.js";
+import { silence } from "./ui/record.js";
 import { routeMissions, mapChapters, mappedMissionIds, getMissionDifficulty, getMissionsByDifficulty, makeRoutePath, makeRouteSegment } from "./practice/map.js";
 import { searchableText } from "./library.js";
 import { syncEnabledKey, syncDeviceKey, syncOwnerKey, savedSyncStateKey, preferenceSyncStateKey, savedKeys, freddieModeKey, wordProgressKey, freddieContextKey, practiceFreddieKey, themePreferenceKey, koreanTextSizeKey, routeStampsKey, activeMapKey, grammarProgressKey, contextLabels, defaultFreddieContexts, readRouteStamps, readSaved, readSavedSyncState, readSyncEnabled, getSyncDeviceId, readFreddieMode, readPracticeFreddieEnabled, readFreddieContexts, readWordProgress, readGrammarProgress } from "./state/storage.js";
@@ -306,7 +317,7 @@ function makeLibraryCard(item) {
   openButton.type = "button";
   openButton.dataset.open = item.id;
   openButton.dataset.kind = activeMode;
-  openButton.setAttribute("aria-label", `${item.form}: ${item.meaning}. Open ${isWord ? "word" : "grammar"} details.`);
+  openButton.setAttribute("aria-description", isWord ? "Open word details" : "Open grammar details");
 
   const marker = document.createElement("span");
   marker.className = "grammar-level-mark";
@@ -339,7 +350,9 @@ function makeLibraryCard(item) {
   bookmark.setAttribute("aria-pressed", String(saved));
   bookmark.innerHTML = bookmarkIcon;
   meta.append(tag, bookmark);
-  article.append(openButton, meta);
+  article.append(openButton);
+  if (isWord) article.append(soundButton(item.form));
+  article.append(meta);
   return article;
 }
 
@@ -399,6 +412,7 @@ function render() {
   clearSearch.hidden = !searchInput.value;
   storageNote.hidden = !savedOnly;
   topicFilter.hidden = !isWordMode;
+  document.querySelector("#play-filter").hidden = !isWordMode || !visible.length;
   renderGrammarPath();
   if (activeView === "practice") grammarPath.hidden = true;
 
@@ -417,7 +431,7 @@ function render() {
 
   if (savedOnly) {
     resultsLabel.textContent = isWordMode ? "Saved words" : "Saved grammar";
-    storageNote.textContent = `Saved ${isWordMode ? "words" : "grammar points"} are stored in this browser on this device. They don’t sync, and clearing site data may remove them.`;
+
   } else if (isWordMode && activeCategory !== "all") {
     resultsLabel.textContent = activeLevel === "all" ? activeCategory : `${activeCategory} · TOPIK ${activeLevel}`;
   } else if (activeLevel === "all") {
@@ -461,15 +475,16 @@ function makeProgressWord(item) {
   const row = document.createElement("li");
   const form = document.createElement("b");
   form.lang = "ko";
-  form.textContent = item.form;
+  form.textContent = korean(item);
   const meaning = document.createElement("span");
-  meaning.textContent = item.meaning;
+  meaning.textContent = item.meaning || item.translation;
   row.append(form, meaning);
   return row;
 }
 
 function renderReviewOverview() {
-  const dueItems = getNeedsPracticeItems();
+  tripHome(wordProgress,routeStamps);
+  const dueItems = reviewIds(wordProgress).map(id => catalog.get(id)).filter(Boolean);
   const practicedCount = Object.values(wordProgress).filter((progress) => progress.attempts > 0).length;
   document.querySelector("#practiced-count").textContent = String(practicedCount);
 
@@ -480,7 +495,7 @@ function renderReviewOverview() {
   const list = document.createElement("ul");
   list.className = "review-word-list";
   if (dueItems.length) {
-    heading.textContent = `Words to revisit · ${dueItems.length}`;
+    heading.textContent = `Ready to revisit · ${dueItems.length}`;
     dueItems.slice(0, 8).forEach((item) => list.append(makeProgressWord(item)));
     due.append(heading, list);
     if (dueItems.length > 8) {
@@ -493,8 +508,8 @@ function renderReviewOverview() {
     const empty = document.createElement("p");
     empty.className = "review-empty";
     empty.textContent = practicedCount
-      ? "Nothing is waiting for another look. New words you miss will show up here."
-      : "Words you miss in a round will return here for another look.";
+      ? "All caught up. Your next review will appear here when it’s due."
+      : "After a round, come back here to practice tricky words and phrases.";
     due.append(empty);
   }
 }
@@ -560,7 +575,6 @@ function renderMapChapterPicker() {
     button.type = "button";
     button.dataset.mapId = chapter.id;
     button.setAttribute("aria-pressed", String(chapter.id === activeMapId));
-    button.setAttribute("aria-label", `Map ${index + 1}: ${chapter.title}, ${completed} of ${missions.length} stops complete`);
     const number = document.createElement("small");
     number.className = "map-chapter-number";
     number.textContent = `MAP ${String(index + 1).padStart(2, "0")}`;
@@ -633,7 +647,7 @@ function renderRouteOverview() {
     button.className = "route-stop-button";
     button.type = "button";
     button.dataset.missionId = mission.id;
-    button.setAttribute("aria-label", `TOPIK ${difficulty}. ${complete ? "Replay" : "Play"} ${mission.title} at ${mission.location}`);
+    button.setAttribute("aria-description", `${complete ? "Completed. Replay" : "Play"} ${mission.title}`);
     button.title = `TOPIK ${difficulty} · ${mission.location}: ${mission.title}`;
     const marker = document.createElement("span");
     marker.className = "route-stop-marker";
@@ -697,7 +711,7 @@ function renderRouteOverview() {
       button.className = "bonus-mission-button";
       button.type = "button";
       button.dataset.missionId = mission.id;
-      button.setAttribute("aria-label", `TOPIK ${difficulty}. ${complete ? "Replay" : "Start"} ${mission.title}, ${mission.location}`);
+      button.setAttribute("aria-label", `${complete ? "Replay" : "Start"} round · ${mission.title}, TOPIK ${difficulty}`);
       setArrowButtonLabel(button, complete ? "Replay round" : "Start round");
       card.append(number, copy, button);
       cards.append(card);
@@ -714,9 +728,39 @@ function getMissionExample(item) {
     : { korean: item.example, translation: item.translation };
 }
 
-function startMission(missionId = getSuggestedMission().id) {
+const reviewNames = {set:"Word practice",due:"Review now", warm:"Two-minute warm-up", weak:"Weak spots", said:"Phrases I said"};
+function beginMixed(items,missionId,review) {
+  if (!items.length) return returnToPracticeHome();
+  silence();
+  const mission = routeMissions.find(m => m.id === missionId);
+  const chapter = mapChapters.find(map => map.missionIds.includes(missionId));
+  if (chapter) { activeMapId = chapter.id; persistActiveMapId(); }
+  const title = reviewNames[review] || scenes.find(s => s.id === missionId)?.title || mission.title;
+  missionSession = {missionId,mode:"talk",review,title,items,index:0,correctCount:0,xp:0,combo:0,missed:[]};
+  practiceStage = "play";
+  practiceHome.hidden = missionResults.hidden = true;
+  missionPlay.hidden = false;
+  document.body.classList.add("is-immersive-round");
+  document.querySelector("#classic-card").hidden = true;
+  document.querySelector("#talk-card").hidden = false;
+  document.querySelector("#mission-question-title").textContent = title;
+  renderStep(missionSession,recordWordAnswer,finishMission);
+}
+
+function startReview(mode) {
+  beginMixed(reviewRound(mode, wordProgress, getMissionExample),null,mode);
+}
+
+function startMission(missionId = getSuggestedMission().id, conversation = false) {
+  silence();
   const mission = routeMissions.find((candidate) => candidate.id === missionId) || getSuggestedMission();
   const isExam = Array.isArray(mission.questions);
+  if (!isExam && (conversation || settings.format !== "classic")) {
+    beginMixed(routeRound(mission,getMissionExample),mission.id);
+    return;
+  }
+  document.querySelector("#classic-card").hidden = false;
+  document.querySelector("#talk-card").hidden = true;
   const routeItems = (mission.wordIds || []).map((id) => vocabulary.find((item) => item.id === id)).filter(Boolean);
   const routeIds = new Set(routeItems.map((item) => item.id));
   const dueOutsideMission = isExam ? [] : getNeedsPracticeItems().filter((item) => !routeIds.has(item.id)).slice(0, 2);
@@ -764,6 +808,7 @@ function renderExamChart(question) {
 }
 
 function renderMissionQuestion() {
+  silence();
   if (!missionSession) return;
   const isExam = missionSession.mode === "exam";
   const question = missionSession.items[missionSession.index];
@@ -851,6 +896,12 @@ function renderMissionQuestion() {
     questionTranslation.textContent = example.translation;
   }
 
+  const sound = isExam ? (question.passage || question.chartTitle) : questionType === "meaning" ? item.form : "";
+  document.querySelector("#classic-card .clip-controls")?.remove();
+  if (sound) {
+    stageLabel.parentElement.after(controls(sound));
+    if (settings.auto && (!isExam || question.passage)) play(sound);
+  }
   const options = isExam
     ? question.choices.map((choice) => ({ id: choice.id, label: choice.text }))
     : makeAnswerOptions(item, questionType);
@@ -884,50 +935,22 @@ function renderMissionQuestion() {
   window.scrollTo(0, 0);
 }
 
-function recordWordAnswer(item, isCorrect) {
-  const previous = wordProgress[item.id] || { attempts: 0, correct: 0, misses: 0, needsPractice: false, correctReviews: 0 };
-  if (syncIsEnabled || previous.devices) {
-    const deviceId = getSyncDeviceId();
-    const devices = getWordDeviceRecords(previous);
-    const current = devices[deviceId] || {
-      attempts: 0, correct: 0, misses: 0,
-      needsPractice: previous.needsPractice,
-      correctReviews: previous.correctReviews || 0,
-      lastPracticedAt: 0
-    };
-    const progress = {
-      ...current,
-      attempts: (current.attempts || 0) + 1,
-      correct: (current.correct || 0) + (isCorrect ? 1 : 0),
-      misses: (current.misses || 0) + (isCorrect ? 0 : 1),
-      lastPracticedAt: Date.now()
-    };
-    if (isCorrect && current.needsPractice) {
-      progress.correctReviews = (current.correctReviews || 0) + 1;
-      progress.needsPractice = progress.correctReviews < 2;
-    } else if (!isCorrect) {
-      progress.needsPractice = true;
-      progress.correctReviews = 0;
-    }
-    devices[deviceId] = progress;
-    wordProgress[item.id] = aggregateWordDeviceRecords(devices);
-  } else {
-    const progress = {
-      ...previous,
-      attempts: (previous.attempts || 0) + 1,
-      correct: (previous.correct || 0) + (isCorrect ? 1 : 0),
-      misses: (previous.misses || 0) + (isCorrect ? 0 : 1),
-      lastPracticedAt: Date.now()
-    };
-    if (isCorrect && previous.needsPractice) {
-      progress.correctReviews = (previous.correctReviews || 0) + 1;
-      progress.needsPractice = progress.correctReviews < 2;
-    } else if (!isCorrect) {
-      progress.needsPractice = true;
-      progress.correctReviews = 0;
-    }
-    wordProgress[item.id] = progress;
-  }
+function recordWordAnswer(item, isCorrect, grade = isCorrect ? "good" : "again", spoken = false) {
+  const previous = wordProgress[item.id] || {};
+  const deviceId = getSyncDeviceId();
+  const devices = getWordDeviceRecords(previous);
+  const current = devices[deviceId] || {};
+  const now = Math.max(Date.now(), (previous.lastPracticedAt || 0) + 1);
+  devices[deviceId] = {
+    attempts:(current.attempts || 0) + 1,
+    correct:(current.correct || 0) + Number(isCorrect),
+    misses:(current.misses || 0) + Number(!isCorrect),
+    needsPractice:!isCorrect,
+    correctReviews:isCorrect ? (previous.correctReviews || 0)+1 : 0,
+    lastPracticedAt:now, saidAt:spoken ? now : current.saidAt || 0,
+    ...schedule(previous,grade,now)
+  };
+  wordProgress[item.id] = aggregateWordDeviceRecords(devices);
   persistWordProgress();
 }
 
@@ -940,7 +963,7 @@ function collectProgressSnapshot() {
   }
   const wordMap = {};
   for (const [id, progress] of Object.entries(wordProgress)) {
-    if (vocabulary.some((item) => item.id === id)) wordMap[id] = { devices: getWordDeviceRecords(progress) };
+    if (catalog.has(id)) wordMap[id] = { devices: getWordDeviceRecords(progress) };
   }
   return {
     version: 1,
@@ -958,7 +981,7 @@ function collectProgressSnapshot() {
 function applySyncedProgress(progress) {
   if (!progress) return;
   applyingSyncedProgress = true;
-  const merged = mergeProgressSnapshots(null, progress);
+  const merged = mergeProgressSnapshots(progress, collectProgressSnapshot());
   routeStamps = merged.routeStamps;
   completedGrammarIds = new Set(merged.completedGrammarIds);
   wordProgress = Object.fromEntries(Object.entries(merged.wordProgress).map(([id, record]) => [id, aggregateWordDeviceRecords(record.devices)]));
@@ -999,13 +1022,13 @@ function renderSyncStorageNotes() {
     : `Saved ${activeMode === "vocabulary" ? "words" : "grammar points"} are stored in this browser on this device. Turn on Sync to carry them across devices.`;
   storageNote.textContent = savedNote;
   document.querySelector("#review-storage-note").textContent = signedIn
-    ? "Map stamps, word reviews, and saved entries sync with your Google account. Freddie topics and personal context stay in this browser on this device."
-    : "Word history and saved entries stay in this browser on this device. Freddie topics always stay here. Turn on Sync to continue progress across devices.";
+    ? "Map stamps, word and phrase reviews, and saved entries sync with your Google account. Freddie topics and personal context stay in this browser on this device."
+    : "Review history and saved entries stay in this browser on this device. Freddie topics always stay here. Turn on Sync to continue progress across devices.";
   document.querySelector("#route-storage-note").textContent = signedIn
     ? "Illustrated, not to scale · finished stops glow and connect · syncing across your devices"
     : "Illustrated, not to scale · finished stops glow and connect · saved on this device";
   document.querySelector("#install-storage-note").textContent = signedIn
-    ? "Your guide stays available offline on this device. Map progress, word reviews, saved entries, text size, and theme sync; Freddie topics remain local."
+    ? "Your guide stays available offline on this device. Map progress, reviews, saved entries, text size, and theme sync. Freddie topics stay here."
     : "Saved grammar, words, and Freddie topics stay in this browser on this device. Turn on Sync to continue progress elsewhere; offline study still works without an account.";
 }
 
@@ -1209,7 +1232,8 @@ function answerQuestion(selectedId) {
   if (isCorrect) missionSession.correctCount += 1;
   if (item) recordWordAnswer(item, isCorrect);
 
-  document.querySelectorAll(".answer-option").forEach((button) => {
+  effect(isCorrect ? "good" : "again");
+  document.querySelectorAll("#classic-card .answer-option").forEach((button) => {
     const isAnswer = button.dataset.choiceId === (isExam ? question.correctChoiceId : item.id);
     const wasSelected = button.dataset.choiceId === selectedId;
     button.disabled = true;
@@ -1234,11 +1258,12 @@ function answerQuestion(selectedId) {
   const feedback = document.querySelector("#answer-feedback");
   feedback.hidden = false;
   feedback.classList.toggle("is-incorrect", !isCorrect);
+  feedback.querySelector(".feedback-mascot").src = isCorrect ? "./assets/tiger-cheer.svg" : "./assets/tiger-think.svg";
   const updatedProgress = item ? wordProgress[item.id] : null;
   document.querySelector("#feedback-title").textContent = isCorrect ? "정답이에요!" : "Let’s try that one again.";
   if (isExam) {
     const reviewMessage = item && updatedProgress.needsPractice
-      ? (isCorrect ? ` One more correct review clears ${item.form} from your revisit list.` : ` ${item.form} will come back for practice.`)
+      ? ` ${item.form} will come back for practice.`
       : "";
     document.querySelector("#feedback-copy").textContent = `${question.explanation}${reviewMessage}`;
     document.querySelector("#feedback-translation").textContent = correctChoice?.translation ? `Best answer: ${correctChoice.translation}` : "";
@@ -1248,7 +1273,7 @@ function answerQuestion(selectedId) {
   } else {
     const answerMeaning = `${item.form} means “${item.meaning}.”${item.note ? ` ${item.note}` : ""}`;
     document.querySelector("#feedback-copy").textContent = isCorrect
-      ? `${updatedProgress.needsPractice ? "Good recall. One more correct review clears this word. " : "That’s right! "}${answerMeaning}`
+      ? `That’s right! ${answerMeaning}`
       : `${answerMeaning} It’ll return for another look.`;
     document.querySelector("#feedback-translation").textContent = `In this sentence: ${example.translation}`;
     const questionExample = document.querySelector("#question-example");
@@ -1259,6 +1284,9 @@ function answerQuestion(selectedId) {
     questionTranslation.textContent = example.translation;
     questionTranslation.hidden = false;
   }
+  const responseAudio = isExam ? correctChoice?.text : example?.korean;
+  feedback.querySelector(".sound")?.remove();
+  if (responseAudio) feedback.append(soundButton(responseAudio,"Listen"));
   const next = document.querySelector("#next-question");
   next.disabled = false;
   next.textContent = missionSession.index === missionSession.items.length - 1 ? "See your round" : isExam ? "Next question →" : "Next word →";
@@ -1266,18 +1294,70 @@ function answerQuestion(selectedId) {
 
 function makeResultsWord(item) {
   const row = makeProgressWord(item);
-  const progress = wordProgress[item.id];
   const status = document.createElement("span");
-  status.textContent = progress.correctReviews === 1 ? "1 good review" : "needs another look";
+  status.textContent = "Ready for review";
   row.append(status);
   return row;
+}
+
+function finishMixedResults(mission) {
+  const {items,missed,title,correctCount,xp,review} = missionSession;
+  const graded = items.filter(q => q.type !== "say-it").length;
+  const due = reviewIds(wordProgress).length;
+  const label = document.querySelector("#results-mission-label");
+  label.textContent = mission ? getMissionMapLabel(mission) : title;
+  document.querySelector("#results-score").textContent = (graded ? correctCount + " of " + graded + " correct" : "Speaking practice complete") + " · +" + xp + " XP";
+  document.querySelector("#results-summary").textContent = due ? due + " ready for review. You can try them now or come back later." : "All caught up. Your next review will appear in Play.";
+  document.querySelector("#results-review-title").textContent = missed.length ? "Another look" : "Say it once more";
+  const list = document.querySelector("#results-due-list");
+  list.hidden = !missed.length;
+  list.classList.add("mixed-misses");
+  list.replaceChildren(...missed.map(q => {
+    const row = makeProgressWord(q.item);
+    row.append(soundButton(korean(q.item)));
+    return row;
+  }));
+  document.querySelector("#results-helpful-example").hidden = true;
+  const extra = document.createElement("div");
+  extra.id = "round-lines";
+  const lines = new Map();
+  for (const q of items) {
+    const line = q.example || (q.type === "staff-says" ? q.item : q.item.form ? getMissionExample(q.item) : {korean:q.line,translation:q.translation});
+    if (q.type !== "price" && !q.item.listenOnly) lines.set(line.korean,line);
+  }
+  for (const example of (lines.size ? [...lines.values()].slice(-2) : [items[0].item])) {
+    const text = example.korean || example.form;
+    const row = document.createElement("div");
+    const ko = document.createElement("p");
+    ko.className = "talk-line";
+    sentence(ko,text);
+    const en = document.createElement("p");
+    en.className = "talk-caption";
+    en.textContent = example.translation || example.meaning;
+    row.append(ko,en,listenRow(text));
+    extra.append(row);
+  }
+  list.after(extra);
+  const action = due ? "Review now" : review === "set" ? "More words" : review ? "Two-minute warm-up" : "Next stop";
+  setArrowButtonLabel(document.querySelector("#play-again"), action);
 }
 
 function finishMission() {
   if (!missionSession) return;
   const mission = routeMissions.find((candidate) => candidate.id === missionSession.missionId);
   const currentMap = mapChapters.find((chapter) => chapter.missionIds.includes(mission?.id));
+  silence();
+  const mixed = missionSession.mode === "talk";
+  const xp = mixed ? missionSession.xp : 10 * missionSession.correctCount;
+  complete(mission?.id || missionSession.review, xp);
+  effect("done");
+  document.querySelector("#round-lines")?.remove();
+  document.querySelector("#results-due-list").classList.remove("mixed-misses");
+  document.querySelector("#results-helpful-example").hidden = false;
+  const stamp = document.querySelector("#results-stamp");
+  stamp.hidden = !mission;
   const stampEarned = Boolean(mission && !routeStamps.includes(mission.id));
+  stamp.classList.toggle("fresh",stampEarned);
   if (stampEarned) {
     routeStamps.push(mission.id);
     persistRouteStamps();
@@ -1286,9 +1366,15 @@ function finishMission() {
   missionPlay.hidden = true;
   practiceHome.hidden = true;
   missionResults.hidden = false;
+  if (!mission) {
+    finishMixedResults(null);
+    renderPracticeHome();
+    window.scrollTo(0,0);
+    return;
+  }
   const dueItems = getNeedsPracticeItems();
   const total = missionSession.items.length;
-  document.querySelector("#results-score").textContent = `${missionSession.correctCount} of ${total} correct`;
+  document.querySelector("#results-score").textContent = `${missionSession.correctCount} of ${total} correct · +${xp} XP`;
   document.querySelector("#results-mission-label").textContent = getMissionMapLabel(mission);
   document.querySelector("#results-stamp-kicker").textContent = stampEarned ? "YOU EARNED A STAMP" : "STAMP COLLECTED";
   document.querySelector("#results-stamp-name").textContent = mission?.location || "Seoul";
@@ -1302,6 +1388,12 @@ function finishMission() {
     document.querySelector("#results-stamp .stamp-postage img").src = "./assets/seoul-route-map.webp";
     document.querySelector(".results-hero").style.removeProperty("--results-map-art");
   }
+  if (mixed) {
+    finishMixedResults(mission);
+    renderPracticeHome();
+    window.scrollTo(0,0);
+    return;
+  }
   document.querySelector("#results-due-list").replaceChildren(...dueItems.slice(0, 8).map(makeResultsWord));
   document.querySelector("#results-due-list").hidden = dueItems.length === 0;
   document.querySelector("#results-review-title").textContent = dueItems.length ? "These words need another look" : "All clear for now";
@@ -1311,7 +1403,9 @@ function finishMission() {
     : firstItem;
   const helpfulItem = dueItems[0] || firstHelpfulWord || vocabulary[0];
   const helpfulExample = getMissionExample(helpfulItem);
-  document.querySelector("#results-example-korean").textContent = helpfulExample.korean;
+  const resultKo = document.querySelector("#results-example-korean");
+  sentence(resultKo,helpfulExample.korean);
+  resultKo.append(soundButton(helpfulExample.korean));
   document.querySelector("#results-example-translation").textContent = helpfulExample.translation;
   const summary = document.querySelector("#results-summary");
   const nextMission = getSuggestedMission();
@@ -1319,7 +1413,7 @@ function finishMission() {
   const nextExamMission = examMissions.find((candidate) => !routeStamps.includes(candidate.id));
   const currentMapComplete = currentMap && getMapMissions(currentMap.id).every((candidate) => routeStamps.includes(candidate.id));
   if (dueItems.length) {
-    summary.textContent = `${dueItems.length} ${dueItems.length === 1 ? "word needs" : "words need"} another look. Two correct reviews clear a word from your revisit list.`;
+    summary.textContent = `${dueItems.length} ${dueItems.length === 1 ? "word needs" : "words need"} another look. Recall a word to schedule it for later.`;
     setArrowButtonLabel(document.querySelector("#play-again"), "Review these words");
   } else if (currentMapComplete) {
     summary.textContent = `That was the last stop on ${currentMap.title}. Choose another map when you’re ready.`;
@@ -1339,6 +1433,7 @@ function finishMission() {
 }
 
 function returnToPracticeHome() {
+  silence();
   missionSession = null;
   practiceStage = "home";
   document.body.classList.remove("is-immersive-round");
@@ -1434,6 +1529,7 @@ function continueGrammarPath() {
 }
 
 function renderDetailExamples(item) {
+  silence();
   const standardExamples = item.examples || [{ korean: item.example, translation: item.translation }];
   const examples = freddieMode && freddieGrammarExamples[item.id] ? [freddieGrammarExamples[item.id]] : standardExamples;
   const visibleExamples = freddieMode || detailExamplesExpanded ? examples : examples.slice(0, 2);
@@ -1449,11 +1545,11 @@ function renderDetailExamples(item) {
     const korean = document.createElement("p");
     korean.className = "example-korean";
     korean.lang = "ko";
-    korean.textContent = example.korean;
+    sentence(korean, example.korean);
     const translation = document.createElement("p");
     translation.className = "example-translation";
     translation.textContent = example.translation;
-    copy.append(korean, translation);
+    copy.append(korean, translation, listenRow(example.korean));
     row.append(number, copy);
     return row;
   }));
@@ -1464,11 +1560,13 @@ function renderDetailExamples(item) {
 }
 
 function renderWordExample(item) {
+  silence();
   const example = freddieMode && freddieVocabularyExamples[item.id]
     ? freddieVocabularyExamples[item.id]
     : { korean: item.example, translation: item.translation };
   const korean = document.querySelector("#word-example");
-  korean.textContent = example.korean;
+  sentence(korean, example.korean);
+  document.querySelector("#word-listen").replaceChildren(listenRow(example.korean));
   korean.lang = "ko";
   document.querySelector("#word-translation").textContent = example.translation;
   document.querySelector("#word-example-count").textContent = freddieMode ? "Everyday example" : "Example";
@@ -1513,6 +1611,7 @@ function openWordDetail(id) {
   const form = document.querySelector("#word-form");
   form.textContent = item.form;
   form.lang = "ko";
+  form.append(soundButton(item.form));
   document.querySelector("#word-pronunciation").textContent = item.romanization;
   document.querySelector("#word-meaning").textContent = item.meaning;
   document.querySelector("#word-type").textContent = item.partOfSpeech;
@@ -1526,6 +1625,7 @@ function openWordDetail(id) {
 }
 
 function switchStudyView(view) {
+  silence();
   activeView = view;
   document.querySelectorAll(".mode-tab").forEach((tab) => {
     const active = tab.dataset.view === view;
@@ -1585,6 +1685,12 @@ document.querySelector("#answer-options").addEventListener("click", (event) => {
   if (button) answerQuestion(button.dataset.choiceId);
 });
 document.querySelector("#play-again").addEventListener("click", () => {
+  if (missionSession?.mode === "talk") {
+    if (reviewIds(wordProgress).length) return startReview("due");
+    if (missionSession.review === "set") return beginMixed(wordSet(getVisibleItems(),getMissionExample),null,"set");
+    if (missionSession.review) return startReview("warm");
+    return startMission(getSuggestedMission().id);
+  }
   const examMissions = getMissionsByDifficulty(routeMissions.filter((candidate) => !mappedMissionIds.has(candidate.id)));
   const nextExamMission = examMissions.find((candidate) => !routeStamps.includes(candidate.id));
   const missionId = getNeedsPracticeItems().length
@@ -1699,14 +1805,26 @@ examplesToggle.addEventListener("click", () => {
 document.querySelector("#close-detail").addEventListener("click", () => detailDialog.close());
 document.querySelector("#close-word").addEventListener("click", () => wordDialog.close());
 document.querySelector("#close-install").addEventListener("click", () => installDialog.close());
-document.querySelector("#install-button").addEventListener("click", async () => {
+document.querySelector("#play-filter").addEventListener("click", () => {
+  const items = getVisibleItems();
+  if (!items.length || activeMode !== "vocabulary") return;
+  switchStudyView("practice");
+  beginMixed(wordSet(items,getMissionExample),null,"set");
+});
+setupTrip(startMission,startReview);
+document.querySelector("#playing-options").addEventListener("close", () => tripHome(wordProgress,routeStamps));
+const checkDownloads = setupDownloads();
+document.querySelector("#install-button").addEventListener("click", () => {
+  checkDownloads();
+  installDialog.showModal();
+});
+document.querySelector("#install-now").addEventListener("click", async () => {
   if (deferredInstallPrompt) {
     deferredInstallPrompt.prompt();
     await deferredInstallPrompt.userChoice;
     deferredInstallPrompt = null;
-    return;
+    document.querySelector("#install-now").hidden = true;
   }
-  installDialog.showModal();
 });
 
 document.addEventListener("keydown", (event) => {
@@ -1721,7 +1839,7 @@ document.addEventListener("keydown", (event) => {
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
-  document.querySelector("#install-button").setAttribute("aria-label", "Install Korean Chingu (optional)");
+  document.querySelector("#install-now").hidden = false;
 });
 
 function setOfflineState(label, state) {
@@ -1743,3 +1861,5 @@ render();
 syncFreddieToggles();
 renderSyncDialog();
 if (syncIsEnabled && navigator.onLine) initializeProgressSync();
+
+if (location.hash === "#play" || new URLSearchParams(location.search).has("play")) switchStudyView("practice");

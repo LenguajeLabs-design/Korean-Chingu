@@ -1,3 +1,4 @@
+import { scenes } from "../phrases.js";
 import { examRounds } from "../exam-rounds.js";
 import { vocabulary } from "../vocabulary.js";
 export const routeMissions = [
@@ -11,6 +12,7 @@ export const routeMissions = [
   { id: "family-catchup", location: "A family call", title: "Catch up with your family", description: "Ask how everyone is doing and share a small story from Seoul.", category: "Family & People", contexts: ["family", "study", "seoul"], wordIds: ["gajok", "bumonim", "jumal", "jinaeda", "anbu"], bonus: true },
   { id: "subway-reroute", location: "Seoul subway", title: "Reroute a changing commute", description: "Check a delay, switch lines, and see if you can still catch the last train.", category: "Transit plans", contexts: ["seoul", "work", "study"], wordIds: ["jiyeondoeda", "noseon", "galatada", "makcha", "unhaenghada"], bonus: true },
   { id: "seoul-gallery", location: "A Yongsan gallery", mapSubtitle: "Weekend art", title: "Find an exhibition for the weekend", description: "Check the entrance fee, pick a favorite work, and take your time looking.", category: "Art & culture", contexts: ["hobbies", "seoul", "friends"], wordIds: ["jeonsihoe", "ipjangnyo", "jakpum", "jeonsihada", "gamsanghada"], bonus: true },
+  { id: "pharmacy", location: "Pharmacy", title: "Ask a pharmacist for help", description: "Explain how you feel and ask someone to repeat a question.", category: "Everyday help", contexts: ["seoul", "family"], wordIds: ["yakguk", "allereugi", "dowajuda", "eunggeupsil", "mul"] },
   { id: "quiet-hotel-room", location: "Your Seoul stay", title: "Ask for a quieter room", description: "Make a polite request, check what is possible, and ask about extra fees.", category: "Travel & stay", contexts: ["seoul", "study", "family"], wordIds: ["joyoteohada", "bakkuda", "yocheonghada", "ganeunghada", "chuga-yogeum"], bonus: true },
   { id: "gwangjang", location: "Gwangjang Market", title: "A market snack run", description: "Choose a bite, check the ingredients, and save the receipt.", category: "Food & Culture", contexts: ["food", "friends", "hobbies"], wordIds: ["gimbap", "allereugi", "jaeryo", "mul", "yeongsujeung"], bonus: true },
   { id: "rainy-commute", location: "Across Seoul", title: "A rainy commute", description: "Top up your transit card as traffic slows down.", category: "Work & Commute", contexts: ["work", "seoul", "study"], wordIds: ["gyotongkadeu", "jihacheol", "makhida", "hwanseung", "gojang-nada"], bonus: true },
@@ -47,6 +49,11 @@ export const routeMissions = [
   { id: "suwon-haenggung", location: "Hwaseong Haenggung", mapSubtitle: "The temporary palace", title: "Step into the palace courtyard", description: "Explore the royal grounds and notice one detail worth remembering.", category: "Suwon heritage", contexts: ["seoul", "hobbies", "study"], wordIds: ["suwon-haenggung", "hanbok", "gung", "gwanramhada", "sajin"], bonus: true },
   { id: "banghwasuryujeong", location: "Banghwasuryujeong Pavilion", mapSubtitle: "A pond-side pause", title: "Take in the pavilion view", description: "Slow down beside Yongyeon Pond and describe the view from the pavilion.", category: "Suwon heritage", contexts: ["seoul", "hobbies", "friends"], wordIds: ["banghwasuryujeong", "jeonmang", "punggyeong", "sanchaek", "mul"], bonus: true }
 ];
+for (const mission of routeMissions) {
+  const scene = scenes.find(scene => scene.id === mission.id);
+  if (scene) mission.phraseIds = scene.pairs.flatMap(({prompt,answer}) => [prompt.id, answer.id]);
+}
+
 export const mapChapters = [
   {
     id: "seoul-day", title: "A day around Seoul", area: "Seongsu · Hongdae · Yeouido",
@@ -93,8 +100,8 @@ export const mapChapters = [
     description: "Make a few familiar stops and end the day with a call home.",
     image: "./assets/everyday-seoul-map.jpg",
     alt: "Watercolor everyday Seoul route past a hotel, convenience store, subway, and a quiet room.",
-    missionIds: ["quiet-hotel-room", "gs25-stop", "rainy-commute", "family-catchup"],
-    points: [[39, 49], [53, 57], [68, 44], [83, 52]]
+    missionIds: ["quiet-hotel-room", "pharmacy", "gs25-stop", "rainy-commute", "family-catchup"],
+    points: [[35, 35], [47, 67], [59, 38], [71, 67], [83, 36]]
   },
   {
     id: "seodaemun-walk", title: "Old Seoul westward", area: "Gyeonghuigung · Donuimun · Seodaemun",

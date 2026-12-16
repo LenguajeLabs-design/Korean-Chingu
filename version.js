@@ -1,5 +1,5 @@
 // Generated with npm run bump
-const APP_VERSION = 33;
+const APP_VERSION = 37;
 const APP_FILES = [
   "app.js",
   "assets/downtown-seoul-map.webp",
@@ -11,6 +11,12 @@ const APP_FILES = [
   "assets/seodaemun-route-map.webp",
   "assets/seoul-route-map.webp",
   "assets/suwon-fortress-map.webp",
+  "assets/tiger-cheer.svg",
+  "assets/tiger-think.svg",
+  "audio.js",
+  "audio/manifest.json",
+  "city-lines.js",
+  "conversation.css",
   "exam-rounds.js",
   "firebase-config.js",
   "firebase-sync.js",
@@ -24,12 +30,26 @@ const APP_FILES = [
   "library.js",
   "manifest.webmanifest",
   "phrases.js",
+  "practice/catalog.js",
   "practice/map.js",
+  "practice/mission.js",
+  "practice/questions/build.js",
+  "practice/questions/choices.js",
+  "practice/questions/particle.js",
+  "practice/questions/rounds.js",
   "practice/questions/words.js",
+  "state/activity.js",
+  "state/review.js",
   "state/storage.js",
   "styles.css",
   "sync.js",
+  "travel-words.js",
   "ui/dialogs.js",
+  "ui/effects.js",
+  "ui/listen.js",
+  "ui/pronunciation.js",
+  "ui/record.js",
+  "ui/trip.js",
   "version.js",
   "vocabulary.js"
 ];

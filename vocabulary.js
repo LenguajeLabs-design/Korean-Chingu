@@ -1,3 +1,4 @@
+import { travelWords } from "./travel-words.js";
 export const vocabulary = [
   {
     id: "gimbap", form: "김밥", romanization: "gimbap", meaning: "Seaweed rice roll", partOfSpeech: "noun", level: 1, category: "Food & drink",
@@ -598,5 +599,6 @@ export const vocabulary = [
   {
     id: "yeoksa", form: "역사", romanization: "yeoksa", meaning: "History", partOfSpeech: "noun", level: 2, category: "Art & culture",
     example: "여행을 하며 그 도시의 역사를 배워요.", translation: "I learn about a city's history while traveling.", note: ""
-  }
+  },
+  ...travelWords
 ];

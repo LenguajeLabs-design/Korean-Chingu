@@ -30,15 +30,24 @@
         }
       }
     </script>
+    <script src="./version.js"></script>
+    <script>
+      const preload = document.createElement("link");
+      preload.rel = "modulepreload";
+      preload.href = "./app.js?v=" + APP_VERSION;
+      document.head.append(preload);
+    </script>
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./conversation.css" />
     <title>Korean Chingu · TOPIK study</title>
   </head>
   <body>
+    <div role="status" id="audio-message" hidden></div>
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="./" aria-label="Korean Chingu home">
           <img class="brand-mark" src="./icon.svg" alt="" />
-          <span class="brand-name">korean <b>chingu</b></span>
+          <span class="brand-name">Korean <b>Chingu</b></span>
         </a>
         <div class="topbar-actions">
           <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Turn on Night mode" aria-pressed="false" title="Theme preference is saved in this browser on this device.">
@@ -59,7 +68,7 @@
 
       <div class="offline-status" id="offline-status" role="status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span id="offline-label">Saving this guide on this device…</span>
+        <span id="offline-label">Saving this guide on this device…</span><span id="audio-pill"></span>
       </div>
 
       <main>
@@ -112,6 +121,7 @@
           <div class="topic-filter" id="topic-filter" role="group" aria-label="Filter vocabulary by topic" hidden></div>
 
           <div class="results-heading">
+            <button class="sub-action" id="play-filter" hidden>Practice this set</button>
             <p id="results-label">All grammar</p>
             <span id="results-count" aria-live="polite"></span>
           </div>
@@ -135,6 +145,29 @@
 
         <section class="practice-view" id="practice-view" aria-labelledby="practice-title" hidden>
           <div class="practice-home" id="practice-home">
+            <section class="talk-home" aria-labelledby="talk-heading">
+              <div class="talk-home-top">
+                <div>
+                  <p class="section-label" id="day-stats">DAILY PRACTICE</p>
+                  <h2 id="talk-heading">Seoul conversations</h2>
+                </div>
+                <div id="daily-ring"><span id="daily-total"></span></div>
+              </div>
+              <div class="talk-picker">
+                <select id="scene-choice" aria-label="Choose a conversation"></select>
+                <button type="button" id="play-scene" class="primary-button">Play →</button>
+              </div>
+              <p id="scene-caption"></p>
+              <div class="travel-links">
+                <button type="button" id="book-open">Phrasebook</button>
+                <button type="button" id="warm-up">2 min warm-up</button>
+                <button type="button" id="talk-settings">Options</button>
+              </div>
+              <div class="talk-mode">
+                <label><input type="checkbox" data-sound="listening" /> Listening mode</label>
+                <button type="button" id="quick-review" hidden></button>
+              </div>
+            </section>
             <section class="route-board" aria-labelledby="practice-title">
               <nav class="map-chapter-picker" id="map-chapter-picker" aria-label="Choose an illustrated Seoul route" tabindex="0"></nav>
               <div class="route-scene">
@@ -142,7 +175,7 @@
                 <div class="route-scene-copy">
                   <p class="eyebrow" id="route-map-eyebrow">SEOUL ROUTE · MAP 01 OF 06</p>
                   <h1 class="practice-title" id="practice-title">A day around Seoul</h1>
-                  <p class="practice-lead">Learn useful words along one small Seoul route.</p>
+                  <p class="practice-lead" id="practice-lead">Learn useful words along one small Seoul route.</p>
                 </div>
                 <div class="stamp-counter" id="route-stamp-counter" aria-label="A day around Seoul: 0 of 5 stops complete"><span aria-hidden="true">✳</span><strong id="route-stamp-count">0 / 5</strong></div>
                 <svg class="route-path-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -197,9 +230,14 @@
               <div class="review-overview-heading">
                 <div>
                   <p class="section-label">YOUR WORDS</p>
-                  <h2 id="review-overview-title">A gentle review loop</h2>
+                  <h2 id="review-overview-title">Your review</h2>
                 </div>
-                <p class="review-stat"><strong id="practiced-count">0</strong><span>words tried</span></p>
+                <p class="review-stat"><strong id="practiced-count">0</strong><span>items tried</span></p>
+              </div>
+              <div class="review-modes">
+                <button class="primary-button" id="due-review">Review now</button>
+                <button class="sub-action" id="weak-review">Weak spots</button>
+                <button class="sub-action" id="said-review">Phrases I said</button>
               </div>
               <div class="review-due" id="review-due"></div>
               <p class="review-storage-note" id="review-storage-note">Word history and saved entries stay in this browser on this device. Freddie topics always stay here. Clearing site data may remove local progress.</p>
@@ -213,7 +251,8 @@
               <span class="question-count" id="question-count" aria-live="polite">1 / 5</span>
             </div>
             <div class="mission-step-dots" id="mission-step-dots" role="progressbar" aria-label="Mission progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"></div>
-            <article class="question-card" aria-live="polite">
+            <article class="question-card" id="talk-card" hidden></article>
+            <article class="question-card" id="classic-card" aria-live="polite">
               <div class="question-content">
                 <div class="question-word-meta">
                   <span class="level-pill" id="question-level">TOPIK 1</span>
@@ -239,7 +278,7 @@
               <div class="question-response">
                 <div class="answer-options" id="answer-options" role="group" aria-label="Choose the word meaning"></div>
                 <div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden>
-                  <span class="feedback-mascot" aria-hidden="true">🐯</span>
+                  <img class="feedback-mascot" src="./icon.svg" width="36" height="36" alt="" />
                   <div><p class="feedback-title" id="feedback-title"></p><p class="feedback-copy" id="feedback-copy"></p><p class="feedback-translation" id="feedback-translation"></p></div>
                 </div>
                 <button class="primary-button next-question-button" id="next-question" type="button" disabled>Choose an answer</button>
@@ -276,6 +315,30 @@
         <p>Made for the in-between moments.<br /><span>Level labels are study guides, not an official syllabus.</span></p>
       </footer>
     </div>
+
+    <dialog id="book" class="travel-dialog" aria-labelledby="book-title">
+      <header><h2 id="book-title">Phrasebook</h2><button class="sub-action" data-close>Done</button></header>
+      <input type="search" aria-label="Search phrases" id="phrase-search" placeholder="Search situations, Korean or English" />
+      <div id="book-list"></div>
+    </dialog>
+    <dialog id="show-card" class="travel-dialog" aria-label="Show Korean">
+      <div><button class="sub-action" data-close>Back to phrases</button>
+        <p id="show-ko" lang="ko"></p><p id="show-en"></p><div id="show-play"></div>
+      </div>
+    </dialog>
+    <dialog id="playing-options" class="travel-dialog" aria-labelledby="options-title">
+      <header><h2 id="options-title">Play options</h2><button class="sub-action" data-close>Done</button></header>
+      <label>Play new questions aloud <input type="checkbox" data-sound="auto" /></label>
+      <label>Slow audio by default <input type="checkbox" data-sound="slow" /></label>
+      <label id="local-check" hidden>On-device pronunciation check <input type="checkbox" data-sound="recognition" /></label>
+      <label>Chimes and vibration <input type="checkbox" data-sound="effects" /></label>
+      <label>Voice <select data-sound="voice" id="speech-voice"><option value="cast">Two speakers</option></select></label>
+      <p class="mic-note" id="voice-note">The two speakers take turns. Additional Korean voices appear when installed on this device.</p>
+      <label>Map rounds <select data-sound="format"><option value="mixed">Mixed</option><option value="classic">Words only</option></select></label>
+      <label>Trip to Korea <input type="date" data-sound="departure" /></label>
+      <p class="mic-note">Trip date, audio settings and daily stats stay on this device. Optional recordings are discarded when you leave practice.</p>
+      <button type="button" id="audio-options" class="sub-action">Offline audio</button>
+    </dialog>
 
     <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-form">
       <div class="dialog-grabber" aria-hidden="true"></div>
@@ -347,7 +410,7 @@
             </div>
           </div>
           <p class="example-korean" id="word-example" lang="ko"></p>
-          <p class="example-translation" id="word-translation"></p>
+          <p class="example-translation" id="word-translation"></p><div id="word-listen"></div>
         </div>
         <div class="remember-note" id="word-note-wrap">
           <span class="note-spark" aria-hidden="true">✳</span>
@@ -362,9 +425,16 @@
         <button class="icon-button close-button" id="close-install" type="button" aria-label="Close instructions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
       </div>
       <div class="install-content">
-        <span class="install-illustration" aria-hidden="true">친</span>
+        <img class="brand-mark" src="./icon.svg" alt="">
         <h2 id="install-title">Use Chingu offline.</h2>
         <p class="install-lead">Open this page once while online. When the badge says “Offline-ready on this device,” grammar, vocabulary, and search are cached in this browser. Adding Chingu to your home screen is optional.</p>
+        <div class="download-pack">
+          <strong>Korean audio</strong>
+          <p id="audio-state" role="status">Checking this device…</p>
+          <progress aria-label="Audio saved" id="audio-progress" hidden></progress>
+          <button type="button" class="primary-button" id="audio-download">Download audio for offline</button>
+        </div>
+        <button id="install-now" type="button" class="text-button" hidden>Install Chingu</button>
         <div class="install-steps" id="install-steps">
           <div><span>1</span><p><b>iPhone</b><br />Optional: in Safari, tap Share, then <b>Add to Home Screen</b>.</p></div>
           <div><span>2</span><p><b>Android</b><br />Optional: in Chrome, open the menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</p></div>
@@ -405,7 +475,7 @@
         <button class="icon-button close-button" id="close-sync" type="button" aria-label="Close sync settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
       </div>
       <div class="install-content sync-content">
-        <span class="install-illustration" aria-hidden="true">친</span>
+        <img class="brand-mark" src="./icon.svg" alt="">
         <div id="sync-offline-panel">
           <h2 id="sync-title">Pick up where you left off.</h2>
           <p class="install-lead">Sign in with Google to carry your Seoul route and review progress from your phone to your iPad or computer.</p>
@@ -414,7 +484,7 @@
             <p class="sync-summary-lead">One Google sign-in across your devices</p>
             <ul>
               <li>Map stamps and completed rounds</li>
-              <li>Word reviews and saved entries</li>
+              <li>Word and phrase reviews, saved entries</li>
               <li>Korean text size and theme</li>
             </ul>
           </section>
@@ -434,14 +504,13 @@
             <button class="primary-button" id="sync-now" type="button">Sync now <span aria-hidden="true">↻</span></button>
             <button class="text-button" id="sync-sign-out" type="button">Turn off sync on this device</button>
           </div>
-          <p class="sync-disclosure">Map progress, word reviews, saved entries, text size, and theme are stored in Firebase and sync with your Google account. Google can process synced progress; no analytics are enabled. Freddie topics and personal context remain on this device.</p>
+          <p class="sync-disclosure">Firebase syncs map progress, reviews, saved entries, text size and theme through your Google account. Google can process this progress. Audio recordings, Freddie topics and trip settings stay on your device.</p>
         </div>
         <p class="sync-live-status" id="sync-live-status" role="status" aria-live="polite" hidden></p>
         <button class="text-button sync-not-now" id="sync-not-now" type="button">Not now</button>
       </div>
     </dialog>
 
-    <script src="./version.js"></script>
     <script type="module">import("./app.js?v=" + APP_VERSION)</script>
   </body>
 </html>

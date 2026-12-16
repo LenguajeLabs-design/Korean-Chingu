@@ -1,3 +1,4 @@
+import { continuations } from "./city-lines.js";
 // Every dialogue is a set of listening prompts and replies, paired by intent.
 // English cues make multiple perfectly polite replies distinguishable.
 export const scenes = [
@@ -52,7 +53,7 @@ export const scenes = [
     ["이건 한 팩에 만 원이에요.", "This is ten thousand won a pack.", "Ask for a small discount.", "조금만 깎아 주세요.", "Could you lower the price a little?"],
     ["다른 것도 보실래요?", "Would you like to see anything else?", "Ask the price of the strawberries.", "이 딸기는 얼마예요?", "How much are these strawberries?"]
   ]],
-  ["quiet-hotel-room", "Pharmacy & help", "Ask for help near your hotel.", "Pharmacist", "yakguk", [
+  ["pharmacy", "Pharmacy & help", "Ask for help near your hotel.", "Pharmacist", "yakguk", [
     ["어디가 불편하세요?", "What’s bothering you?", "Tell them you have a sore throat.", "목이 많이 아파요.", "My throat really hurts."],
     ["언제부터 아프셨어요?", "When did it start hurting?", "It started last night.", "어젯밤부터 아팠어요.", "It’s hurt since last night."],
     ["알레르기가 있으세요?", "Do you have any allergies?", "Ask them to repeat the question.", "한 번만 더 말씀해 주세요.", "Please say that one more time."],
@@ -72,12 +73,12 @@ export const scenes = [
   ]]
 ].map(([id, title, description, role, focus, rows]) => ({
   id, title, description, role, focus, review: true,
-  pairs: rows.map(([line, meaning, cue, reply, translation], index) => {
+  pairs: [...rows,...continuations[id]].map(([line, meaning, cue, reply, translation, style], index) => {
     const key = id + "-" + index;
-    const answer = {id: key + "-you", korean: reply, translation, speaker: "you", tokens: reply.split(" "), review: true};
+    const answer = {id: key + "-you", korean: reply, translation, speaker: "you", register: style || (/습니다[.!?]?$/.test(reply) ? "formal" : "polite"), tokens: reply.split(" "), review: true};
     const speaker = role === "Announcement" ? "announcement" : "staff";
     return { cue, answer, prompt: {id: key, korean: line, translation: meaning, speaker, listenOnly: true,
-      register: speaker === "announcement" ? "formal" : "polite", replies: [answer.id], review: true} };
+      register: style || (speaker === "announcement" || /[습입]니다[.!?]?$/.test(line) ? "formal" : "polite"), replies: [answer.id], review: true} };
   })
 }));
 export const phrases = scenes.flatMap(scene => scene.pairs.flatMap(pair => [pair.prompt, pair.answer]));

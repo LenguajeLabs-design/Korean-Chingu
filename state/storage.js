@@ -1,3 +1,4 @@
+import { catalog } from "../practice/catalog.js";
 import { vocabulary } from "../vocabulary.js";
 import { grammar } from "../grammar.js";
 import { routeMissions } from "../practice/map.js";
@@ -113,7 +114,7 @@ export function readWordProgress() {
   try {
     const parsed = JSON.parse(localStorage.getItem(wordProgressKey) || "{}");
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
-    return Object.fromEntries(Object.entries(parsed).filter(([id, progress]) => vocabulary.some((item) => item.id === id) && progress && typeof progress === "object"));
+    return Object.fromEntries(Object.entries(parsed).filter(([id, progress]) => catalog.has(id) && progress && typeof progress === "object"));
   } catch {
     return {};
   }

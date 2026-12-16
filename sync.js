@@ -1,3 +1,5 @@
+import { catalog } from "./practice/catalog.js";
+import { migrate } from "./state/review.js";
 import { vocabulary } from "./vocabulary.js";
 import { grammar } from "./grammar.js";
 import { routeMissions } from "./practice/map.js";
@@ -8,6 +10,7 @@ export function getWordDeviceRecords(progress) {
   }
   return {
     [getSyncDeviceId()]: {
+      box: migrate(progress).box, due: migrate(progress).due, saidAt: progress.saidAt || 0,
       attempts: progress.attempts || 0,
       correct: progress.correct || 0,
       misses: progress.misses || 0,
@@ -23,6 +26,8 @@ export function aggregateWordDeviceRecords(devices) {
   const latest = entries
     .sort(([idA, a], [idB, b]) => (b.lastPracticedAt || 0) - (a.lastPracticedAt || 0) || idA.localeCompare(idB))[0]?.[1];
   return {
+    box: migrate(latest).box, due: migrate(latest).due,
+    saidAt: Math.max(0, ...entries.map(([, value]) => value.saidAt || 0)),
     attempts: entries.reduce((sum, [, value]) => sum + (value.attempts || 0), 0),
     correct: entries.reduce((sum, [, value]) => sum + (value.correct || 0), 0),
     misses: entries.reduce((sum, [, value]) => sum + (value.misses || 0), 0),
@@ -50,15 +55,18 @@ export function mergeWordProgressMaps(remote = {}, local = {}) {
   const merged = {};
   const wordIds = new Set([...Object.keys(remote || {}), ...Object.keys(local || {})]);
   for (const wordId of [...wordIds].sort()) {
-    if (!vocabulary.some((item) => item.id === wordId)) continue;
+    if (!catalog.has(wordId)) continue;
     const remoteDevices = remote?.[wordId]?.devices || {};
     const localDevices = local?.[wordId]?.devices || {};
     const devices = {};
     for (const deviceId of [...new Set([...Object.keys(remoteDevices), ...Object.keys(localDevices)])].sort()) {
       const remoteState = remoteDevices[deviceId] || {};
       const localState = localDevices[deviceId] || {};
-      const latest = (localState.lastPracticedAt || 0) >= (remoteState.lastPracticedAt || 0) ? localState : remoteState;
+      const latest = (localState.lastPracticedAt || 0) > (remoteState.lastPracticedAt || 0) ||
+        ((localState.lastPracticedAt || 0) === (remoteState.lastPracticedAt || 0) && (localState.attempts || 0) >= (remoteState.attempts || 0)) ? localState : remoteState;
       devices[deviceId] = {
+        box: migrate(latest).box, due: migrate(latest).due,
+        saidAt: Math.max(remoteState.saidAt || 0, localState.saidAt || 0),
         attempts: Math.max(remoteState.attempts || 0, localState.attempts || 0),
         correct: Math.max(remoteState.correct || 0, localState.correct || 0),
         misses: Math.max(remoteState.misses || 0, localState.misses || 0),
