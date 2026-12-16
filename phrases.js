@@ -36,7 +36,7 @@ export const scenes = [
   ]],
   ["hongdae", "BBQ night", "Get a table and share dinner.", "Server", "menyu", [
     ["몇 분이세요?", "How many people?", "There are two of you.", "두 명이요.", "Two people."],
-    ["주문하시겠어요?", "Are you ready to order?", "Order pork belly for two.", "삼겹살 이 인분 주세요.", "Two portions of pork belly, please."],
+    ["주문하시겠어요?", "Are you ready to order?", "Order pork belly for two.", "삼겹살 2인분 주세요.", "Two portions of pork belly, please."],
     ["매운 거 잘 드세요?", "Can you eat spicy food?", "Ask for less heat.", "덜 맵게 해 주세요.", "Please make it less spicy."],
     ["같이 계산하시겠어요?", "Will you pay together?", "You’d like separate checks.", "따로 계산해 주세요.", "Separate checks, please."],
     ["더 드릴까요?", "Would you like more?", "Ask for more lettuce.", "상추 좀 더 주세요.", "More lettuce, please."]
@@ -44,7 +44,7 @@ export const scenes = [
   ["subway-reroute", "Subway", "Follow an announcement and change lines.", "Announcement", "hwanseung", [
     ["이번 역은 시청역입니다.", "This stop is City Hall.", "Tell a friend you’re getting off here.", "저는 여기서 내릴게요.", "I’ll get off here."],
     ["내리실 문은 오른쪽입니다.", "The doors open on the right.", "Tell your friend which side to use.", "오른쪽으로 내리면 돼요.", "You can get off on the right."],
-    ["이 호선으로 갈아타실 수 있습니다.", "You can transfer to Line 2.", "Ask a passenger where to change.", "어디서 갈아타야 돼요?", "Where should I transfer?"],
+    ["2호선으로 갈아타실 수 있습니다.", "You can transfer to Line 2.", "Ask a passenger where to change.", "어디서 갈아타야 돼요?", "Where should I transfer?"],
     ["열차가 지연되고 있습니다.", "The train is delayed.", "Let a friend know you’ll be late.", "조금 늦을 것 같아요.", "I think I’ll be a little late."]
   ]],
   ["mangwon-market-run", "Market prices", "Count fruit and ask for a discount.", "Vendor", "sada", [
@@ -86,7 +86,7 @@ const digits = "영일이삼사오육칠팔구";
 const units = ["", "십", "백", "천", "만"];
 export function won(amount) {
   return String(amount).split("").reverse().map((d,i) => Number(d) ?
-    (d === "1" && i ? "" : digits[d]) + units[i] : "").reverse().join("") + " 원";
+    (d === "1" && i ? "" : digits[d]) + units[i] : "").reverse().join("").replace(/만(?=.)/, "만 ") + " 원";
 }
 export const prices = [1500,2100,2500,3200,3800,4100,4500,4800,5100,5500,5800,6200,6500,7500,8100,8500,9000,9500,10000,10500,12000,12500,13200,14500,15000,15500,16000,17500,18000,18500,22000,24000,25000,28000,32000,35000,38000,42000,48000,55000].map(amount =>
   ({id: "won-" + amount, amount, korean: won(amount), translation: "₩" + amount.toLocaleString("en-US"), speaker: "staff", review: true}));

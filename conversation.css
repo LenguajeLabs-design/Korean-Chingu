@@ -175,3 +175,14 @@ input[data-sound]:checked::before { transform:translateX(14px); }
 
 .feedback-mascot { border-radius:11px; }
 .review-storage-note { font-size:12px; color:var(--ink-soft); }
+
+.audio-banner {
+  width:100%; min-height:58px; border:1px solid #ffffff30; margin:16px 0 0;
+  padding:12px 14px; display:flex; gap:13px; align-items:center; text-align:left;
+  border-radius:15px; background:#ffffff14; color:inherit; cursor:pointer;
+}
+.audio-banner:hover { background:#ffffff20; }
+.audio-banner svg { width:22px; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; }
+.audio-banner strong { display:block; font-size:15px; line-height:1.28; }
+.audio-banner small { display:block; font-size:13px; margin-top:3px; color:var(--soft); line-height:1.35; }
+#pack-percent { margin-left:auto; font-size:16px; font-variant-numeric:tabular-nums; font-weight:650; }

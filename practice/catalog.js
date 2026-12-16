@@ -1,4 +1,4 @@
-import { vocabulary } from "../vocabulary.js";
+import { allWords as vocabulary } from "../vocabulary.js";
 import { phrases, prices } from "../phrases.js";
 import { particles } from "./questions/particle.js";
 

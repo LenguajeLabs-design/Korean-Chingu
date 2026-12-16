@@ -16,7 +16,7 @@ import { getWordDeviceRecords, aggregateWordDeviceRecords, mergeVersionedMaps, m
 import { setArrowButtonLabel } from "./ui/dialogs.js";
 import { shuffle, makeAnswerOptions, findKoreanWordForm, showKoreanSentence } from "./practice/questions/words.js";
 import { grammar } from "./grammar.js";
-import { vocabulary } from "./vocabulary.js";
+import { vocabulary, allWords } from "./vocabulary.js";
 import { freddieGrammarExamples, freddieVocabularyExamples } from "./freddie-examples.js";
 import { isFirebaseConfigured } from "./firebase-config.js";
 
@@ -293,7 +293,7 @@ function getCurrentSaved() {
 }
 
 function getVisibleItems() {
-  const source = activeMode === "grammar" ? grammar : vocabulary;
+  const source = activeMode === "grammar" ? grammar : savedOnly ? allWords : vocabulary;
   const query = searchInput.value.trim().normalize("NFKC").toLocaleLowerCase();
   return source.filter((item) => {
     const matchesLevel = activeLevel === "all" || String(item.level) === activeLevel;
@@ -1484,7 +1484,7 @@ function updateDetailSaveButton() {
 }
 
 function updateWordSaveButton() {
-  const item = vocabulary.find((entry) => entry.id === currentWordId);
+  const item = allWords.find((entry) => entry.id === currentWordId);
   if (!item) return;
   const isSaved = savedByMode.vocabulary.has(item.id);
   const button = document.querySelector("#word-save");
@@ -1602,7 +1602,7 @@ function openDetail(id) {
 }
 
 function openWordDetail(id) {
-  const item = vocabulary.find((entry) => entry.id === id);
+  const item = allWords.find((entry) => entry.id === id);
   if (!item) return;
   currentWordId = id;
   wordDialog.dataset.level = String(item.level);
@@ -1797,7 +1797,7 @@ examplesToggle.addEventListener("click", () => {
     }
     syncFreddieToggles();
     const grammarItem = grammar.find((entry) => entry.id === currentGrammarId);
-    const wordItem = vocabulary.find((entry) => entry.id === currentWordId);
+    const wordItem = allWords.find((entry) => entry.id === currentWordId);
     if (detailDialog.open && grammarItem) renderDetailExamples(grammarItem);
     if (wordDialog.open && wordItem) renderWordExample(wordItem);
   });
@@ -1862,4 +1862,7 @@ syncFreddieToggles();
 renderSyncDialog();
 if (syncIsEnabled && navigator.onLine) initializeProgressSync();
 
-if (location.hash === "#play" || new URLSearchParams(location.search).has("play")) switchStudyView("practice");
+const fromHomeScreen = navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+if (fromHomeScreen || location.hash === "#play" || new URLSearchParams(location.search).has("play")) {
+  switchStudyView("practice");
+}

@@ -33,8 +33,11 @@ test("cross-device answers are additive and repeated sync is idempotent",() => {
   assert.deepEqual(mergeProgressSnapshots(b,a),merged);
 });
 test("Korean price units",() => {
-  assert.equal(won(12500),"만이천오백 원");
+  assert.equal(won(12500),"만 이천오백 원");
   assert.equal(won(10000),"만 원");
+  assert.equal(won(12000),"만 이천 원");
+  assert.equal(won(25000),"이만 오천 원");
+  assert.equal(won(30000),"삼만 원");
   assert.equal(won(2100),"이천백 원");
 });
 test("all route recipes have valid prompts, unique choices and a speaking finish",() => {

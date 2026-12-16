@@ -1,6 +1,6 @@
 import { catalog } from "./practice/catalog.js";
 import { migrate } from "./state/review.js";
-import { vocabulary } from "./vocabulary.js";
+import { allWords as vocabulary } from "./vocabulary.js";
 import { grammar } from "./grammar.js";
 import { routeMissions } from "./practice/map.js";
 import { getSyncDeviceId } from "./state/storage.js";

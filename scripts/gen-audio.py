@@ -43,6 +43,8 @@ async def generate(args):
         async with semaphore:
             tmp = file.with_suffix(".tmp")
             spoken = text.replace("GS25", "지에스 이십오").replace("N서울", "엔서울").replace("______", "")
+            for written, reading in [("2호선", "이호선"), ("2인분", "이인분"), ("3주", "삼 주"), ("KTX", "케이티엑스")]:
+                spoken = spoken.replace(written, reading)
             for attempt in range(3):
                 try:
                     await asyncio.wait_for(edge_tts.Communicate(spoken, voice, rate="-25%" if slow else "+0%").save(str(tmp)), 30)

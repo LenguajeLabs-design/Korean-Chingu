@@ -24,7 +24,7 @@ export const continuations = {
     ["짐이 많으세요?","Do you have much luggage?","Ask for the trunk.","트렁크 좀 열어 주세요.","Please open the trunk."],
     ["창문을 닫을까요?","Shall I close the window?","Leave it slightly open.","조금만 열어 주세요.","Please leave it open a little."],
     ["어느 쪽으로 갈까요?","Which way should we go?","Take the right.","오른쪽으로 가 주세요.","Please go right."],
-    ["여기서 돌아갈까요?","Shall we turn around here?","Continue straight.","그냥 쭉 가 주세요.","Please keep going straight."],
+    ["여기서 유턴할까요?","Should I make a U-turn here?","Continue straight.","그냥 쭉 가 주세요.","Please keep going straight."],
     ["정문에서 내리실 거예요?","Are you getting out at the main gate?","Ask for the back gate instead.","후문으로 가 주세요.","Please go to the back gate."],
     ["여기서 기다릴까요?","Should I wait here?","Ask for five minutes.","오 분만 기다려 주세요.","Please wait just five minutes."],
     ["고속도로로 가도 될까요?","Can I take the expressway?","Ask about the toll.","통행료는 얼마예요?","How much is the toll?"],
@@ -35,20 +35,21 @@ export const continuations = {
     ["나 다음 달에 결혼해!","I’m getting married next month!","React excitedly to a close friend.","대박! 정말 축하해!","Wow! Congratulations!","casual"],
     ["시간이 정말 빠르네요.","Time really flies.","Agree with them.","그러니까요. 벌써 겨울이네요.","It really does. It’s winter already."],
     ["옛날에 자주 가던 카페 기억나요?","Remember the café we used to go to?","Suggest going back.","우리 거기 다시 가 봐요.","Let’s go back there."],
-    ["서울에는 얼마나 있을 거예요?","How long will you be in Seoul?","Say one week.","일주일 정도 있을 거예요.","I’ll be here for about a week."],
+    ["서울에는 얼마나 있을 거예요?","How long will you be in Seoul?","Say about three weeks.","3주 정도 있을 거예요.","I’ll be here for about three weeks."],
     ["아직도 사진 찍는 거 좋아해요?","Do you still like photography?","Say you often take pictures on walks.","산책할 때 자주 찍어요.","I take photos often on walks."],
     ["어디에서 만날까요?","Where should we meet?","Meet at exit two.","2번 출구 앞에서 만나요.","Let’s meet outside exit two."],
     ["사진 한 장 찍을까요?","Shall we take a photo?","Offer to take the photo.","제가 찍어 드릴게요.","I’ll take it for you."]
   ],
   hongdae: [
-    ["음료는 뭐로 하시겠어요?","What would you like to drink?","Order a bottle of water.","생수 한 병 주세요.","One bottle of water, please."],
+    ["음료는 뭐로 하시겠어요?","What would you like to drink?","Order a bottle of soju and a Coke.","소주 한 병이랑 콜라 하나 주세요.","A bottle of soju and a Coke, please."],
     ["불이 너무 세죠?","The heat is too high, right?","Ask them to turn it down.","불 좀 줄여 주세요.","Please turn the heat down."],
     ["고기 구워 드릴까요?","Shall I grill the meat for you?","You’ll do the grilling.","저희가 구울게요.","We’ll grill it ourselves."],
     ["반찬 더 필요하세요?","Do you need more side dishes?","Ask for more kimchi.","김치 좀 더 주시겠어요?","Could we have more kimchi?"],
-    ["저기요, 부르셨어요?","Excuse me, did you call me?","Ask for the bill.","네, 계산할게요.","Yes, I’d like to pay."],
+    ["네, 부르셨어요?","Yes, did you call me?","Ask for the bill.","네, 계산할게요.","Yes, I’d like to pay."],
     ["빈 접시 치워 드릴까요?","Shall I clear the empty plates?","Ask them to leave one.","하나만 남겨 주세요.","Please leave just one."],
-    ["식사는 몇 개 드릴까요?","How many orders of rice would you like?","Get two bowls of rice.","공깃밥 두 개 주세요.","Two bowls of rice, please."],
-    ["예약하셨어요?","Do you have a reservation?","Check for a walk-in table.","예약 없이도 괜찮아요?","Is it okay without a reservation?"]
+    ["공깃밥 몇 개 드릴까요?","How many bowls of rice would you like?","Get two bowls of rice.","공깃밥 두 개 주세요.","Two bowls of rice, please."],
+    ["예약하셨어요?","Do you have a reservation?","Check for a walk-in table.","예약 없이도 괜찮아요?","Is it okay without a reservation?"],
+    ["물은 셀프예요.","Water is self-serve.","Thank the server.","네, 감사합니다.","Okay, thank you."]
   ],
   "subway-reroute": [
     ["다음 역은 홍대입구역입니다.","The next stop is Hongik University.","Tell a friend you’re nearly there.","이제 거의 다 왔어요.","We’re almost there."],
@@ -68,7 +69,8 @@ export const continuations = {
     ["두 개에 만 원이에요.","Two for ten thousand won.","Ask for the price of one.","하나만 사면 얼마예요?","How much if I just buy one?"],
     ["다 같이 담아 드릴까요?","Should I put everything together?","Separate the bags.","따로 담아 주세요.","Please pack them separately."],
     ["오늘 아침에 들어왔어요.","They arrived this morning.","Choose the freshest.","제일 신선한 걸로 주세요.","The freshest ones, please."],
-    ["더 담아 드릴까요?","Shall I put in some more?","You have enough.","이 정도면 충분해요.","This much is enough."]
+    ["더 담아 드릴까요?","Shall I put in some more?","You have enough.","이 정도면 충분해요.","This much is enough."],
+    ["현금이나 계좌이체만 돼요.","Cash or bank transfer only.","Confirm that you can transfer the money and ask for the account number.","계좌이체 돼요? 계좌번호 알려 주세요.","Can I do a bank transfer? What’s the account number?"]
   ],
   pharmacy: [
     ["기침도 하세요?","Do you have a cough too?","Say you cough at night.","밤에 기침이 나요.","I cough at night."],

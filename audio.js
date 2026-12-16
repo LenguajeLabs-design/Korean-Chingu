@@ -1,4 +1,4 @@
-import { vocabulary } from "./vocabulary.js";
+import { allWords as vocabulary } from "./vocabulary.js";
 import { phrases, prices } from "./phrases.js";
 
 const cacheName = "chingu-audio-v1";
@@ -174,36 +174,69 @@ export function setupDownloads() {
   const meter = document.querySelector("#audio-progress");
   const status = document.querySelector("#audio-state");
   const pill = document.querySelector("#audio-pill");
-  let busy = false;
-  let pause = false;
-  let names, missing;
-  async function refresh() {
+  const banner = document.querySelector("#play-audio-download");
+  const action = document.querySelector("#pack-action");
+  const hint = document.querySelector("#pack-hint");
+  const percent = document.querySelector("#pack-percent");
+  let busy = false, pause = false, refreshId = 0;
+  let names = [], missing = [];
+
+  function unavailable() {
+    startButton.disabled = banner.hidden = true;
+    status.textContent = "Downloads unavailable. Check your connection and this browser’s storage.";
+  }
+  function progress() {
+    const count = meter.value + " of " + meter.max;
+    status.textContent = count + " saved · Keep Chingu open";
+    hint.textContent = count + " saved on this device";
+    percent.textContent = Math.floor(100 * meter.value / meter.max) + "%";
+    pill.textContent = " · Audio " + meter.value + "/" + meter.max;
+  }
+  async function refresh(failed = false) {
+    if (busy) return;
+    const request = ++refreshId;
     await ready;
     const cache = await audioCache();
-    names = Object.values(index.clips).flatMap(c => [c.normal,c.slow]).filter(Boolean);
-    if (!cache || !names.length) {
-      startButton.disabled = true;
-      status.textContent = "Downloads unavailable in this browser. Try a regular HTTPS tab.";
-      return;
-    }
+    if (!cache || !index.bytes) return unavailable();
     const stored = new Set((await cache.keys()).map(request => request.url));
+    if (request !== refreshId || busy) return;
+    names = Object.values(index.clips).flatMap(c => [c.normal,c.slow]);
+    if (!names.length || names.some(name => !name)) return unavailable();
     missing = stored.size ? names.filter(name => !stored.has(path(name))) : names.slice();
     meter.max = names.length;
     meter.value = names.length - missing.length;
     meter.hidden = false;
-    const complete = !missing.length && names.length === Object.keys(index.clips).length * 2;
+    const complete = !missing.length;
+    const size = Math.round(index.bytes / 1e6) + " MB";
     pill.textContent = complete ? " · Audio ready ✓" : " · Audio " + meter.value + "/" + names.length;
     status.textContent = complete ? "All clips saved on this device." :
       missing.length + " clips left · " + (index.bytes / 1e6).toFixed(1) + " MB total on this device";
     startButton.textContent = complete ? "Downloaded ✓" : meter.value ? "Resume download" : "Download audio for offline";
-    startButton.disabled = !missing.length;
+    startButton.disabled = complete;
+    banner.hidden = complete;
+    banner.disabled = false;
+    percent.hidden = true;
+    action.textContent = meter.value ? "Resume audio download" : "Download audio (" + size + ")";
+    hint.textContent = (meter.value ? missing.length + " clips left · " : "") + "Wi-Fi recommended";
+    if (failed && !complete) {
+      hint.textContent = "Check your connection and storage, then tap to retry.";
+      status.textContent = "Paused. Check your connection and available storage, then resume.";
+    }
   }
-  startButton.onclick = async () => {
-    if (busy) { pause = true; return; }
-    if (!missing?.length) return;
+  async function download() {
+    if (busy) {
+      pause = true;
+      banner.disabled = startButton.disabled = true;
+      action.textContent = startButton.textContent = "Pausing…";
+      return;
+    }
+    if (!missing.length) return;
     busy = true;
     pause = false;
     startButton.textContent = "Pause";
+    action.textContent = "Pause audio download";
+    percent.hidden = false;
+    progress();
     let failed = false;
     const queue = missing.slice();
     async function worker() {
@@ -211,15 +244,18 @@ export function setupDownloads() {
         try {
           await getClip(queue.shift(), true);
           meter.value++;
-          status.textContent = meter.value + " of " + names.length + " saved · Keep Chingu open";
+          progress();
         } catch { failed = true; }
       }
     }
-    await Promise.all(Array.from({length: 5}, worker));
+    await Promise.all(Array.from({length:5}, worker));
     busy = false;
-    await refresh();
-    if (failed) status.textContent = "Paused. Check your connection and available storage, then resume.";
-  };
-  refresh().catch(() => { status.textContent = "Storage unavailable."; });
-  return () => { if (!busy) refresh().catch(() => {}); };
+    await refresh(failed).catch(unavailable);
+  }
+  startButton.onclick = banner.onclick = download;
+  const check = () => refresh().catch(unavailable);
+  window.addEventListener("pageshow",check);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  check();
+  return check;
 }

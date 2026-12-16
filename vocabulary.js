@@ -1,3 +1,4 @@
+import { previousWords } from "./previous-words.js";
 import { travelWords } from "./travel-words.js";
 export const vocabulary = [
   {
@@ -602,3 +603,6 @@ export const vocabulary = [
   },
   ...travelWords
 ];
+
+// New learners see the current deck. Saved items and review histories can still resolve earlier IDs.
+export const allWords = [...vocabulary, ...previousWords];

@@ -1,90 +1,223 @@
-// Compact sets share a sentence frame so the learner can swap one noun at a time.
-// Each word includes its own example and English gloss in the library.
-const sets = [
-  ["Coffee & cafés",1,"* 한 잔 주세요.","One *, please.",[
-    "아메리카노|amerikano|Americano","라테|rate|latte","카푸치노|kapuchino|cappuccino","콜드브루|koldeubeuru|cold brew","녹차|nokcha|green tea",
-    "홍차|hongcha|black tea","유자차|yujacha|citron tea","생강차|saenggangcha|ginger tea","레모네이드|remoneideu|lemonade","주스|juseu|juice"
-  ]],
-  ["Coffee & cafés",2,"* 좀 더 주세요.","Could I have some more *?",[
-    "얼음|eoreum|ice","설탕|seoltang|sugar","꿀|kkul|honey","우유|uyu|milk","두유|duyu|soy milk",
-    "크림|keurim|cream","뜨거운 물|tteugeoun mul|hot water","찬물|chanmul|cold water","냅킨|naepkin|napkins","빨대|ppaldae|straws"
-  ]],
-  ["Food & drink",1,"오늘 점심은 *예요.","I’m having * for lunch today.",[
-    "불고기|bulgogi|bulgogi","찌개|jjigae|stew","비빔국수|bibimguksu|spicy mixed noodles","김치찌개|gimchijjigae|kimchi stew","잡채|japchae|glass noodles",
-    "칼국수|kalguksu|knife-cut noodles","카레|kare|curry","두부|dubu|tofu","샌드위치|saendeuwichi|a sandwich","피자|pija|pizza"
-  ]],
-  ["Food & drink",1,"저는 *을 좋아해요.","I like *.",[
-    "삼겹살|samgyeopsal|pork belly","비빔밥|bibimbap|mixed rice","김치전|gimchijeon|kimchi pancakes","냉면|naengmyeon|cold noodles","라면|ramyeon|instant noodles",
-    "치킨|chikin|fried chicken","계란|gyeran|eggs","생선|saengseon|fish","소금|sogeum|salt","빵|ppang|bread"
-  ]],
-  ["Shopping & snacks",1,"* 한 개만 주세요.","Just one *, please.",[
-    "사과|sagwa|apple","딸기|ttalgi|strawberry","복숭아|boksunga|peach","바나나|banana|banana","감|gam|persimmon",
-    "귤|gyul|mandarin orange","수박|subak|watermelon","배|bae|pear","토마토|tomato|tomato","오이|oi|cucumber"
-  ]],
-  ["Shopping & snacks",2,"여기서 *도 팔아요?","Do you also sell * here?",[
-    "도시락|dosirak|boxed lunches","삼각김밥|samgakgimbap|rice triangles","컵라면|keomnamyeon|cup noodles","과자|gwaja|snacks","초콜릿|chokollit|chocolate",
-    "껌|kkeom|gum","아이스크림|aiseukeurim|ice cream","생수|saengsu|bottled water","탄산수|tansansu|sparkling water","맥주|maekju|beer"
-  ]],
-  ["Shopping & snacks",2,"* 어디에 있어요?","Where can I find the *?",[
-    "우산|usan|umbrellas","마스크|maseukeu|masks","물티슈|multisyu|wet wipes","휴지|hyuji|tissues","건전지|geonjeonji|batteries",
-    "충전기|chungjeongi|chargers","비누|binu|soap","칫솔|chitsol|toothbrushes","치약|chiyak|toothpaste","샴푸|syampu|shampoo"
-  ]],
-  ["Taxi & transit",1,"*까지 가 주세요.","Please take me to the *.",[
-    "공항|gonghang|airport","호텔|hotel|hotel","병원|byeongwon|hospital","백화점|baekhwajeom|department store","은행|eunhaeng|bank",
-    "우체국|ucheguk|post office","경찰서|gyeongchalseo|police station","버스 정류장|beoseu jeongnyujang|bus stop","터미널|teomineol|terminal","기차역|gichayeok|train station"
-  ]],
-  ["Taxi & transit",2,"*에서 내려 주세요.","Please let me off at the *.",[
-    "사거리|sageori|intersection","횡단보도|hoengdanbodo|crosswalk","신호등 앞|sinhodeung ap|traffic light","정문|jeongmun|main gate","후문|humun|back gate",
-    "입구|ipgu|entrance","건너편|geonneopyeon|opposite side","모퉁이|motungi|corner","주차장|juchajang|parking lot","큰길|keungil|main road"
-  ]],
-  ["Transit plans",2,"* 어디예요?","Where is the *?",[
-    "승강장|seunggangjang|platform","개찰구|gaechalgu|ticket gate","매표소|maepyoso|ticket office","계단|gyedan|staircase","에스컬레이터|eseukeolleiteo|escalator",
-    "안내소|annaeso|information desk","보관함|bogwanham|locker","환승역|hwanseungyeok|transfer station","종점|jongjeom|last stop","택시 승강장|taeksi seunggangjang|taxi stand"
-  ]],
-  ["Travel & stay",1,"* 있어요?","Do you have a *?",[
-    "수건|sugeon|towel","베개|begae|pillow","이불|ibul|blanket","침대|chimdae|bed","냉장고|naengjanggo|refrigerator",
-    "세탁기|setakgi|washing machine","드라이기|deuraigi|hair dryer","옷걸이|otgeori|hanger","열쇠|yeolsoe|key","콘센트|konsenteu|power outlet"
-  ]],
-  ["Everyday help",1,"* 쪽이 아파요.","I have pain around my *.",[
-    "머리|meori|head","목|mok|throat","어깨|eokkae|shoulder","허리|heori|lower back","무릎|mureup|knee",
-    "발목|balmok|ankle","팔|pal|arm","손목|sonmok|wrist","귀|gwi|ear","눈|nun|eye"
-  ]],
-  ["Everyday help",2,"* 좀 보여 주세요.","Could you show me the *?",[
-    "약|yak|medicine","감기약|gamgiyak|cold medicine","소화제|sohwaje|digestive medicine","진통제|jintongje|pain reliever","반창고|banchanggo|adhesive bandages",
-    "연고|yeongo|ointment","체온계|che-on-gye|thermometer","처방전|cheobangjeon|prescription","설명서|seolmyeongseo|instructions","안약|anyak|eye drops"
-  ]],
-  ["Family & people",1,"*한테 전화했어요.","I called my *.",[
-    "엄마|eomma|mom","아빠|appa|dad","할머니|halmeoni|grandmother","할아버지|harabeoji|grandfather","동생|dongsaeng|younger sibling",
-    "친구|chingu|friend","사촌|sachon|cousin","삼촌|samchon|uncle","이모|imo|maternal aunt","조카|joka|niece or nephew"
-  ]],
-  ["Work & study",1,"*에서 만나요.","Let’s meet at the *.",[
-    "교실|gyosil|classroom","교무실|gyomusil|teachers’ office","운동장|undongjang|playing field","강당|gangdang|auditorium","식당|sikdang|restaurant",
-    "카페|kape|café","사무실|samusil|office","회의실|hoeuisil|meeting room","학원|hagwon|academy","회사|hoesa|workplace"
-  ]],
-  ["Work & study",2,"* 준비 다 됐어요?","Is everything ready for the *?",[
-    "회의|hoeui|meeting","발표|balpyo|presentation","면접|myeonjeop|interview","행사|haengsa|event","여행|yeohaeng|trip",
-    "소풍|sopung|school outing","졸업식|joreopsik|graduation ceremony","입학식|iphaksik|entrance ceremony","공연|gongyeon|performance","축제|chukje|festival"
-  ]],
-  ["Work & study",1,"* 좀 빌려줄래요?","Could you lend me your *?",[
-    "연필|yeonpil|pencil","볼펜|bolpen|pen","노트|noteu|notebook","종이|jongi|paper","가위|gawi|scissors",
-    "사전|sajeon|dictionary","교과서|gyogwaseo|textbook","지우개|jiugae|eraser","노트북|noteubuk|laptop","휴대폰|hyudaepon|mobile phone"
-  ]],
-  ["Seoul landmarks",1,"*에 가 봤어요?","Have you been to *?",[
-    "성수동|seongsudong|Seongsu-dong","홍대|hongdae|Hongdae","명동|myeongdong|Myeongdong","강남|gangnam|Gangnam","서울숲|seoulsup|Seoul Forest",
-    "여의도|yeouido|Yeouido","이태원|itaewon|Itaewon","신촌|sinchon|Sinchon","한남동|hannamdong|Hannam-dong","광장시장|gwangjangsijang|Gwangjang Market"
-  ]],
-  ["Art & culture",2,"주말에 * 어때요?","How about * this weekend?",[
-    "등산|deungsan|hiking","수영|suyeong|swimming","운동|undong|exercise","쇼핑|syoping|shopping","영화|yeonghwa|a movie",
-    "야구|yagu|baseball","축구|chukgu|soccer","테니스|teniseu|tennis","노래방|noraebang|karaoke","캠핑|kaemping|camping"
-  ]],
-  ["Travel & stay",2,"*도 챙겼어요?","Did you pack your * too?",[
-    "지갑|jigap|wallet","현금|hyeongeum|cash","카드|kadeu|card","동전|dongjeon|coins","신분증|sinbunjeung|ID",
-    "비행기 표|bihaenggi pyo|plane ticket","안경|angyeong|glasses","선글라스|seongeullaseu|sunglasses","모자|moja|hat","이어폰|ieopon|earphones"
-  ]]
+// Keep IDs stable even when correcting a headword. Examples are authored per entry.
+const rows = [
+  // Coffee & cafés
+  ["travel-amerikano", "아메리카노", "amerikano", "Americano", "Coffee & cafés", 1, "아메리카노는 아이스로 주세요.", "I’ll have my Americano iced."],
+  ["travel-rate", "라테", "rate", "latte", "Coffee & cafés", 1, "라테에 우유 대신 두유를 넣어 주실 수 있어요?", "Could you use soy milk instead of milk in my latte?"],
+  ["travel-kapuchino", "카푸치노", "kapuchino", "cappuccino", "Coffee & cafés", 1, "카푸치노 위에 계피 가루 좀 뿌려 주세요.", "Could you sprinkle some cinnamon on my cappuccino?"],
+  ["travel-koldeubeuru", "콜드브루", "koldeubeuru", "cold brew", "Coffee & cafés", 1, "여기 콜드브루도 디카페인으로 돼요?", "Can I get the cold brew decaf here too?"],
+  ["travel-nokcha", "녹차", "nokcha", "green tea", "Coffee & cafés", 1, "점심을 먹고 따뜻한 녹차를 마셨어요.", "I had some warm green tea after lunch."],
+  ["travel-hongcha", "홍차", "hongcha", "black tea", "Coffee & cafés", 1, "홍차에 레몬을 넣어도 돼요?", "Can I add lemon to my black tea?"],
+  ["travel-yujacha", "유자차", "yujacha", "citron tea", "Coffee & cafés", 1, "밖이 추워서 유자차를 시켰어요.", "It was cold outside, so I ordered citron tea."],
+  ["travel-saenggangcha", "생강차", "saenggangcha", "ginger tea", "Coffee & cafés", 1, "목이 칼칼해서 생강차를 마시고 싶어요.", "My throat feels scratchy. I’d like some ginger tea."],
+  ["travel-remoneideu", "레모네이드", "remoneideu", "lemonade", "Coffee & cafés", 1, "레모네이드는 덜 달게 해 주세요.", "Please make the lemonade less sweet."],
+  ["travel-juseu", "주스", "juseu", "juice", "Coffee & cafés", 1, "주스는 어떤 종류가 있어요?", "What kinds of juice do you have?"],
+  ["travel-eoreum", "얼음", "eoreum", "ice", "Coffee & cafés", 2, "얼음은 조금만 넣어 주세요.", "Just a little ice, please."],
+  ["travel-seoltang", "설탕", "seoltang", "sugar", "Coffee & cafés", 2, "설탕은 빼 주세요.", "Please leave out the sugar."],
+  ["travel-kkul", "꿀", "kkul", "honey", "Coffee & cafés", 2, "이 차에 꿀이 들어가요?", "Is there honey in this tea?"],
+  ["travel-uyu", "우유", "uyu", "milk", "Coffee & cafés", 2, "우유를 따로 주실 수 있어요?", "Could I have the milk on the side?"],
+  ["travel-duyu", "두유", "duyu", "soy milk", "Coffee & cafés", 2, "두유로 바꾸면 추가 요금이 있어요?", "Is there an extra charge for soy milk?"],
+  ["travel-keurim", "크림", "keurim", "cream", "Coffee & cafés", 2, "커피 위에 올라간 크림이 맛있어요.", "The cream on top of the coffee is delicious."],
+  ["travel-tteugeoun-mul", "뜨거운 물", "tteugeoun mul", "hot water", "Coffee & cafés", 2, "여기서 뜨거운 물을 받을 수 있어요?", "Can I get hot water here?"],
+  ["travel-chanmul", "찬물", "chanmul", "cold water", "Coffee & cafés", 2, "찬물 말고 미지근한 물로 주세요.", "Room-temperature water instead of cold water, please."],
+  ["travel-naepkin", "냅킨", "naepkin", "napkins", "Coffee & cafés", 2, "커피를 좀 흘렸는데 냅킨이 어디 있어요?", "I spilled some coffee. Where are the napkins?"],
+  ["travel-ppaldae", "빨대", "ppaldae", "straws", "Coffee & cafés", 2, "빨대는 안 주셔도 돼요.", "I don’t need a straw, thanks."],
+  // Food & drink
+  ["travel-bulgogi", "불고기", "bulgogi", "bulgogi", "Food & drink", 1, "불고기 2인분이랑 밥 한 공기 주세요.", "Two portions of bulgogi and a bowl of rice, please."],
+  ["travel-jjigae", "찌개", "jjigae", "stew", "Food & drink", 1, "고기를 시키면 찌개도 나와요?", "Does the stew come with the meat?"],
+  ["travel-bibimguksu", "비빔국수", "bibimguksu", "spicy mixed noodles", "Food & drink", 1, "비빔국수는 많이 매워요?", "Are the spicy mixed noodles very hot?"],
+  ["travel-gimchijjigae", "김치찌개", "gimchijjigae", "kimchi stew", "Food & drink", 1, "김치찌개에 돼지고기가 들어가요?", "Is there pork in the kimchi stew?"],
+  ["travel-japchae", "잡채", "japchae", "glass noodles", "Food & drink", 1, "잡채를 조금 더 먹어도 돼요?", "Can I have a little more japchae?"],
+  ["travel-kalguksu", "칼국수", "kalguksu", "knife-cut noodles", "Food & drink", 1, "비 오는 날에는 뜨거운 칼국수가 생각나요.", "On rainy days I crave a hot bowl of knife-cut noodles."],
+  ["travel-kare", "카레", "kare", "curry", "Food & drink", 1, "카레를 밥 위에 부어 주세요.", "Please pour the curry over the rice."],
+  ["travel-dubu", "두부", "dubu", "tofu", "Food & drink", 1, "찌개에 두부를 좀 더 넣어 주세요.", "Could you put a bit more tofu in the stew?"],
+  ["travel-saendeuwichi", "샌드위치", "saendeuwichi", "a sandwich", "Food & drink", 1, "기차에서 먹을 샌드위치를 샀어요.", "I bought a sandwich to eat on the train."],
+  ["travel-pija", "피자", "pija", "pizza", "Food & drink", 1, "피자 한 판을 둘이 나눠 먹었어요.", "The two of us shared a whole pizza."],
+  ["travel-samgyeopsal", "삼겹살", "samgyeopsal", "pork belly", "Food & drink", 1, "삼겹살은 어디서 먹을까요?", "Where shall we go for pork belly?"],
+  ["travel-bibimbap", "비빔밥", "bibimbap", "mixed rice", "Food & drink", 1, "비빔밥에 고추장을 얼마나 넣어요?", "How much chili paste should I put in the bibimbap?"],
+  ["travel-gimchijeon", "김치전", "gimchijeon", "kimchi pancakes", "Food & drink", 1, "김치전 한 장 더 시킬까요?", "Shall we order another kimchi pancake?"],
+  ["travel-naengmyeon", "냉면", "naengmyeon", "cold noodles", "Food & drink", 1, "고기를 먹고 나서 냉면을 시켰어요.", "We ordered cold noodles after the barbecue."],
+  ["travel-ramyeon", "라면", "ramyeon", "instant noodles", "Food & drink", 1, "한강에서 라면을 끓여 먹었어요.", "I cooked and ate instant noodles by the Han River."],
+  ["travel-chikin", "치킨", "chikin", "fried chicken", "Food & drink", 1, "치킨 한 마리 배달해 주세요.", "Could you deliver one whole fried chicken?"],
+  ["travel-gyeran", "계란", "gyeran", "eggs", "Food & drink", 1, "계란은 완전히 익혀 주세요.", "Please cook the egg all the way through."],
+  ["travel-saengseon", "생선", "saengseon", "fish", "Food & drink", 1, "이 생선은 가시가 많아요?", "Does this fish have many bones?"],
+  ["travel-sogeum", "소금", "sogeum", "salt", "Food & drink", 1, "국에 소금을 조금만 넣어 보세요.", "Try adding just a little salt to the soup."],
+  ["travel-ppang", "빵", "ppang", "bread", "Food & drink", 1, "이 빵은 오늘 아침에 구우셨어요?", "Did you bake this bread this morning?"],
+  // Shopping & snacks
+  ["travel-sagwa", "사과", "sagwa", "apple", "Shopping & snacks", 1, "사과 세 개에 얼마예요?", "How much for three apples?"],
+  ["travel-ttalgi", "딸기", "ttalgi", "strawberry", "Shopping & snacks", 1, "딸기 한 팩 주세요.", "One pack of strawberries, please."],
+  ["travel-boksunga", "복숭아", "boksunga", "peach", "Shopping & snacks", 1, "오늘 먹을 건데 잘 익은 복숭아로 골라 주세요.", "Could you pick out ripe peaches for me to eat today?"],
+  ["travel-banana", "바나나", "banana", "banana", "Shopping & snacks", 1, "바나나 한 송이를 사서 친구들과 나눴어요.", "I bought a bunch of bananas and shared them with friends."],
+  ["travel-gam", "감", "gam", "persimmon", "Shopping & snacks", 1, "이 감은 떫지 않아요?", "Is this persimmon astringent?"],
+  ["travel-gyul", "귤", "gyul", "mandarin orange", "Shopping & snacks", 1, "제주도에서 온 귤이 정말 달아요.", "The mandarins from Jeju are really sweet."],
+  ["travel-subak", "수박", "subak", "watermelon", "Shopping & snacks", 1, "수박 반 통만 살 수 있어요?", "Can I buy just half a watermelon?"],
+  ["travel-bae", "배", "bae", "pear", "Shopping & snacks", 1, "한국 배는 크고 아삭해요.", "Korean pears are big and crisp."],
+  ["travel-tomato", "토마토", "tomato", "tomato", "Shopping & snacks", 1, "토마토는 한 상자에 얼마예요?", "How much is a box of tomatoes?"],
+  ["travel-oi", "오이", "oi", "cucumber", "Shopping & snacks", 1, "김밥에 오이는 빼 주세요.", "Please leave the cucumber out of the gimbap."],
+  ["travel-dosirak", "도시락", "dosirak", "boxed lunches", "Shopping & snacks", 2, "이 도시락 좀 데워 주시겠어요?", "Could you heat up this boxed meal?"],
+  ["travel-samgakgimbap", "삼각김밥", "samgakgimbap", "rice triangles", "Shopping & snacks", 2, "아침에 편의점에서 삼각김밥 두 개를 샀어요.", "I bought two rice triangles at the convenience store this morning."],
+  ["travel-keomnamyeon", "컵라면", "keomnamyeon", "cup noodles", "Shopping & snacks", 2, "컵라면에 물을 어디까지 부어요?", "How much water should I pour into the cup noodles?"],
+  ["travel-gwaja", "과자", "gwaja", "snacks", "Shopping & snacks", 2, "한국 과자 중에 뭐가 제일 맛있어요?", "Which Korean snack tastes best?"],
+  ["travel-chokollit", "초콜릿", "chokollit", "chocolate", "Shopping & snacks", 2, "이 초콜릿에 견과류가 들어 있어요?", "Does this chocolate contain nuts?"],
+  ["travel-kkeom", "껌", "kkeom", "gum", "Shopping & snacks", 2, "비행기를 타기 전에 껌을 샀어요.", "I bought some gum before boarding the plane."],
+  ["travel-aiseukeurim", "아이스크림", "aiseukeurim", "ice cream", "Shopping & snacks", 2, "녹차 맛 아이스크림 하나 주세요.", "One green tea ice cream, please."],
+  ["travel-saengsu", "생수", "saengsu", "bottled water", "Shopping & snacks", 2, "작은 생수 두 병 주세요.", "Two small bottles of water, please."],
+  ["travel-tansansu", "탄산수", "tansansu", "sparkling water", "Shopping & snacks", 2, "탄산수에 레몬 한 조각만 넣어 주세요.", "Just one slice of lemon in my sparkling water, please."],
+  ["travel-maekju", "맥주", "maekju", "beer", "Shopping & snacks", 2, "맥주 한 잔 더 하실래요?", "Would you like another glass of beer?"],
+  ["travel-usan", "우산", "usan", "umbrellas", "Shopping & snacks", 2, "지하철에 우산을 두고 내렸어요.", "I left my umbrella on the subway."],
+  ["travel-maseukeu", "마스크", "maseukeu", "masks", "Shopping & snacks", 2, "마스크 한 장만 살 수 있어요?", "Can I buy a single mask?"],
+  ["travel-multisyu", "물티슈", "multisyu", "wet wipes", "Shopping & snacks", 2, "물티슈로 테이블을 닦았어요.", "I wiped the table with a wet wipe."],
+  ["travel-hyuji", "휴지", "hyuji", "tissues", "Shopping & snacks", 2, "화장실에 휴지가 없어요.", "There’s no toilet paper in the restroom."],
+  ["travel-geonjeonji", "건전지", "geonjeonji", "batteries", "Shopping & snacks", 2, "이 리모컨에는 어떤 건전지가 들어가요?", "What kind of batteries does this remote take?"],
+  ["travel-chungjeongi", "충전기", "chungjeongi", "chargers", "Shopping & snacks", 2, "휴대폰 충전기 좀 빌릴 수 있을까요?", "Could I borrow a phone charger?"],
+  ["travel-binu", "비누", "binu", "soap", "Shopping & snacks", 2, "세면대 옆에 비누가 있어요.", "There’s soap next to the sink."],
+  ["travel-chitsol", "칫솔", "chitsol", "toothbrushes", "Shopping & snacks", 2, "칫솔을 집에 두고 와서 하나 샀어요.", "I left my toothbrush at home, so I bought one."],
+  ["travel-chiyak", "치약", "chiyak", "toothpaste", "Shopping & snacks", 2, "여행용 치약은 어디에 있어요?", "Where can I find travel-size toothpaste?"],
+  ["travel-syampu", "샴푸", "syampu", "shampoo", "Shopping & snacks", 2, "샴푸랑 린스가 따로 있어요?", "Are the shampoo and conditioner separate?"],
+  // Taxi & transit
+  ["travel-gonghang", "공항", "gonghang", "airport", "Taxi & transit", 1, "공항까지 택시로 얼마나 걸려요?", "How long does it take to get to the airport by taxi?"],
+  ["travel-hotel", "호텔", "hotel", "hotel", "Taxi & transit", 1, "이 호텔 정문 앞에 세워 주세요.", "Please stop outside the main entrance of this hotel."],
+  ["travel-byeongwon", "병원", "byeongwon", "hospital", "Taxi & transit", 1, "가까운 병원으로 가 주세요.", "Please take me to a nearby hospital."],
+  ["travel-baekhwajeom", "백화점", "baekhwajeom", "department store", "Taxi & transit", 1, "백화점 앞에서 친구를 만나기로 했어요.", "I’m meeting a friend outside the department store."],
+  ["travel-eunhaeng", "은행", "eunhaeng", "bank", "Taxi & transit", 1, "이 근처에 환전할 수 있는 은행이 있어요?", "Is there a bank nearby where I can exchange money?"],
+  ["travel-ucheguk", "우체국", "ucheguk", "post office", "Taxi & transit", 1, "우체국에서 집으로 엽서를 보냈어요.", "I mailed a postcard home from the post office."],
+  ["travel-gyeongchalseo", "경찰서", "gyeongchalseo", "police station", "Taxi & transit", 1, "지갑을 잃어버려서 경찰서에 갔어요.", "I went to the police station because I lost my wallet."],
+  ["travel-beoseu-jeongnyujang", "버스 정류장", "beoseu jeongnyujang", "bus stop", "Taxi & transit", 1, "공항 가는 버스 정류장이 어디예요?", "Where’s the bus stop for the airport?"],
+  ["travel-teomineol", "터미널", "teomineol", "terminal", "Taxi & transit", 1, "어느 터미널에서 내리면 돼요?", "Which terminal should I get off at?"],
+  ["travel-gichayeok", "기차역", "gichayeok", "train station", "Taxi & transit", 1, "기차역까지 걸어서 갈 수 있어요?", "Can I walk to the train station?"],
+  ["travel-sageori", "사거리", "sageori", "intersection", "Taxi & transit", 2, "다음 사거리에서 오른쪽으로 가 주세요.", "Turn right at the next intersection, please."],
+  ["travel-hoengdanbodo", "횡단보도", "hoengdanbodo", "crosswalk", "Taxi & transit", 2, "횡단보도를 건너면 바로 약국이 보여요.", "You’ll see the pharmacy as soon as you cross the street."],
+  ["travel-sinhodeung-ap", "신호등", "sinhodeung", "traffic light", "Taxi & transit", 2, "저기 신호등 앞에서 내려 주세요.", "Please drop me off by that traffic light."],
+  ["travel-jeongmun", "정문", "jeongmun", "main gate", "Taxi & transit", 2, "정문이 닫혀 있어서 옆으로 돌아갔어요.", "The main gate was closed, so I went around the side."],
+  ["travel-humun", "후문", "humun", "back gate", "Taxi & transit", 2, "택시가 후문에서 기다리고 있어요.", "The taxi is waiting at the back gate."],
+  ["travel-ipgu", "입구", "ipgu", "entrance", "Taxi & transit", 2, "지하철역 입구에서 뵐게요.", "I’ll meet you at the subway entrance."],
+  ["travel-geonneopyeon", "건너편", "geonneopyeon", "opposite side", "Taxi & transit", 2, "길 건너편에 편의점이 하나 있어요.", "There’s a convenience store across the street."],
+  ["travel-motungi", "모퉁이", "motungi", "corner", "Taxi & transit", 2, "모퉁이를 돌면 카페가 나와요.", "There’s a café just around the corner."],
+  ["travel-juchajang", "주차장", "juchajang", "parking lot", "Taxi & transit", 2, "주차장에 자리가 남아 있어요?", "Are there any spaces left in the parking lot?"],
+  ["travel-keungil", "큰길", "keungil", "main road", "Taxi & transit", 2, "골목 말고 큰길로 가 주세요.", "Please take the main road instead of the alley."],
+  // Transit plans
+  ["travel-seunggangjang", "승강장", "seunggangjang", "platform", "Transit plans", 2, "부산행 열차는 몇 번 승강장에서 타요?", "Which platform is the train to Busan on?"],
+  ["travel-gaechalgu", "개찰구", "gaechalgu", "ticket gate", "Transit plans", 2, "개찰구에서 교통카드가 안 찍혀요.", "My transit card won’t scan at the gate."],
+  ["travel-maepyoso", "매표소", "maepyoso", "ticket office", "Transit plans", 2, "현장 표는 저쪽 매표소에서 사세요.", "You can buy same-day tickets at the ticket office over there."],
+  ["travel-gyedan", "계단", "gyedan", "staircase", "Transit plans", 2, "짐이 많아서 계단으로 올라가기 힘들어요.", "It’s hard to climb the stairs with all this luggage."],
+  ["travel-eseukeolleiteo", "에스컬레이터", "eseukeolleiteo", "escalator", "Transit plans", 2, "에스컬레이터를 타고 한 층 내려가세요.", "Take the escalator down one floor."],
+  ["travel-annaeso", "안내소", "annaeso", "information desk", "Transit plans", 2, "안내소에서 한국어 지도를 받았어요.", "I picked up a map in Korean at the information desk."],
+  ["travel-bogwanham", "보관함", "bogwanham", "locker", "Transit plans", 2, "이 보관함에 큰 가방도 들어가요?", "Will a large bag fit in this locker?"],
+  ["travel-hwanseungyeok", "환승역", "hwanseungyeok", "transfer station", "Transit plans", 2, "다음 역이 환승역이에요?", "Can I change lines at the next station?"],
+  ["travel-jongjeom", "종점", "jongjeom", "last stop", "Transit plans", 2, "이 버스는 종점까지 얼마나 걸려요?", "How long does this bus take to reach the last stop?"],
+  ["travel-taeksi-seunggangjang", "택시 승강장", "taeksi seunggangjang", "taxi stand", "Transit plans", 2, "택시 승강장은 몇 번 출구 쪽이에요?", "Which exit is closest to the taxi stand?"],
+  // Travel & stay
+  ["travel-sugeon", "수건", "sugeon", "towel", "Travel & stay", 1, "수건 두 장 더 주실 수 있어요?", "Could we have two more towels?"],
+  ["travel-begae", "베개", "begae", "pillow", "Travel & stay", 1, "조금 낮은 베개로 바꿔 주세요.", "Could I switch to a thinner pillow?"],
+  ["travel-ibul", "이불", "ibul", "blanket", "Travel & stay", 1, "밤에 추워서 이불을 하나 더 부탁했어요.", "I asked for another blanket because I was cold at night."],
+  ["travel-chimdae", "침대", "chimdae", "bed", "Travel & stay", 1, "침대가 두 개 있는 방으로 바꿀 수 있을까요?", "Could we switch to a room with two beds?"],
+  ["travel-naengjanggo", "냉장고", "naengjanggo", "refrigerator", "Travel & stay", 1, "냉장고에 있는 물은 무료예요?", "Is the water in the fridge free?"],
+  ["travel-setakgi", "세탁기", "setakgi", "washing machine", "Travel & stay", 1, "세탁기는 몇 층에 있어요?", "What floor is the washing machine on?"],
+  ["travel-deuraigi", "드라이기", "deuraigi", "hair dryer", "Travel & stay", 1, "방에 있는 드라이기가 안 돼요.", "The hair dryer in my room isn’t working."],
+  ["travel-otgeori", "옷걸이", "otgeori", "hanger", "Travel & stay", 1, "옷걸이 몇 개만 더 가져다주세요.", "Could you bring a few more hangers?"],
+  ["travel-yeolsoe", "열쇠", "yeolsoe", "key", "Travel & stay", 1, "방 열쇠를 안에 두고 나왔어요.", "I left my room key inside."],
+  ["travel-konsenteu", "콘센트", "konsenteu", "power outlet", "Travel & stay", 1, "침대 옆에 콘센트가 있나요?", "Is there an outlet next to the bed?"],
+  // Everyday help
+  ["travel-meori", "머리", "meori", "head", "Everyday help", 1, "머리가 아파요.", "I have a headache."],
+  ["travel-mok", "목", "mok", "throat", "Everyday help", 1, "목이 아파요.", "I have a sore throat."],
+  ["travel-eokkae", "어깨", "eokkae", "shoulder", "Everyday help", 1, "가방을 오래 메고 다녔더니 어깨가 아파요.", "My shoulder hurts from carrying my bag for so long."],
+  ["travel-heori", "허리", "heori", "lower back", "Everyday help", 1, "비행기에 오래 앉아 있어서 허리가 뻐근해요.", "My lower back is stiff from sitting on the plane for so long."],
+  ["travel-mureup", "무릎", "mureup", "knee", "Everyday help", 1, "계단을 내려갈 때 무릎이 아파요.", "My knee hurts when I go down stairs."],
+  ["travel-balmok", "발목", "balmok", "ankle", "Everyday help", 1, "길을 걷다가 발목을 삐었어요.", "I twisted my ankle while walking."],
+  ["travel-pal", "팔", "pal", "arm", "Everyday help", 1, "오른팔이 잘 안 올라가요.", "I have trouble lifting my right arm."],
+  ["travel-sonmok", "손목", "sonmok", "wrist", "Everyday help", 1, "손목이 조금 부었어요.", "My wrist is a little swollen."],
+  ["travel-gwi", "귀", "gwi", "ear", "Everyday help", 1, "비행기에서 내린 뒤로 귀가 먹먹해요.", "My ears have felt blocked since I got off the plane."],
+  ["travel-nun", "눈", "nun", "eye", "Everyday help", 1, "눈이 아파요.", "My eyes hurt."],
+  ["travel-yak", "약", "yak", "medicine", "Everyday help", 2, "이 약은 언제 먹으면 돼요?", "When should I take this medicine?"],
+  ["travel-gamgiyak", "감기약", "gamgiyak", "cold medicine", "Everyday help", 2, "졸리지 않는 감기약이 있나요?", "Do you have a non-drowsy cold medicine?"],
+  ["travel-sohwaje", "소화제", "sohwaje", "digestive medicine", "Everyday help", 2, "소화제를 찾고 있어요.", "I’m looking for something for indigestion."],
+  ["travel-jintongje", "진통제", "jintongje", "pain reliever", "Everyday help", 2, "이 진통제는 처방전이 필요해요?", "Do I need a prescription for this pain reliever?"],
+  ["travel-banchanggo", "반창고", "banchanggo", "adhesive bandages", "Everyday help", 2, "손가락에 붙일 작은 반창고가 필요해요.", "I need a small bandage for my finger."],
+  ["travel-yeongo", "연고", "yeongo", "ointment", "Everyday help", 2, "이 연고는 어떻게 발라요?", "How do I apply this ointment?"],
+  ["travel-che-on-gye", "체온계", "cheon-gye", "thermometer", "Everyday help", 2, "체온계를 빌릴 수 있을까요?", "Could I borrow a thermometer?"],
+  ["travel-cheobangjeon", "처방전", "cheobangjeon", "prescription", "Everyday help", 2, "처방전 여기 있어요.", "Here’s my prescription."],
+  ["travel-seolmyeongseo", "설명서", "seolmyeongseo", "instructions", "Everyday help", 2, "이 약의 설명서를 같이 주시겠어요?", "Could you include the instructions for this medicine?"],
+  ["travel-anyak", "안약", "anyak", "eye drops", "Everyday help", 2, "렌즈를 끼고 쓸 수 있는 안약이 있어요?", "Do you have eye drops I can use with contacts?"],
+  // Family & people
+  ["travel-eomma", "엄마", "eomma", "mom", "Family & people", 1, "서울에 도착하자마자 엄마한테 전화했어요.", "I called my mom as soon as I got to Seoul."],
+  ["travel-appa", "아빠", "appa", "dad", "Family & people", 1, "아빠가 좋아하는 커피를 샀어요.", "I bought my dad’s favorite coffee."],
+  ["travel-halmeoni", "할머니", "halmeoni", "grandmother", "Family & people", 1, "할머니께 서울 사진을 보내 드렸어요.", "I sent my grandmother some photos of Seoul."],
+  ["travel-harabeoji", "할아버지", "harabeoji", "grandfather", "Family & people", 1, "할아버지랑 한강을 따라 걸었어요.", "I walked along the Han River with my grandfather."],
+  ["travel-dongsaeng", "동생", "dongsaeng", "younger sibling", "Family & people", 1, "동생이 공항에 마중 나왔어요.", "My younger sibling met me at the airport."],
+  ["travel-chingu", "친구", "chingu", "friend", "Family & people", 1, "오랜만에 친구를 만나서 정말 반가웠어요.", "It was so good to see my friend after all this time."],
+  ["travel-sachon", "사촌", "sachon", "cousin", "Family & people", 1, "사촌이 맛있는 냉면집을 알려 줬어요.", "My cousin recommended a good cold noodle restaurant."],
+  ["travel-samchon", "삼촌", "samchon", "uncle", "Family & people", 1, "삼촌 댁에서 하룻밤 잤어요.", "I spent a night at my uncle’s place."],
+  ["travel-imo", "이모", "imo", "maternal aunt", "Family & people", 1, "이모랑 시장에 가서 과일을 샀어요.", "I went to the market with my aunt and bought fruit."],
+  ["travel-joka", "조카", "joka", "niece or nephew", "Family & people", 1, "조카한테 줄 선물을 고르고 있어요.", "I’m picking out a present for my niece or nephew."],
+  // Travel & stay
+  ["travel-chekeuaut", "체크아웃", "chekeuaut", "check-out", "Travel & stay", 1, "체크아웃은 몇 시까지예요?", "What time do I have to check out?"],
+  ["travel-jim-bogwan", "짐 보관", "jim bogwan", "luggage storage", "Travel & stay", 2, "체크인 전에 짐 보관이 가능할까요?", "Could you store my bags before check-in?"],
+  ["travel-josik", "조식", "josik", "breakfast at a hotel", "Travel & stay", 2, "객실 요금에 조식이 포함돼 있나요?", "Is breakfast included in the room rate?"],
+  ["travel-waipai", "와이파이", "waipai", "Wi-Fi", "Travel & stay", 1, "와이파이 비밀번호를 알려 주세요.", "Could you tell me the Wi-Fi password?"],
+  ["travel-peureonteu", "프런트", "peureonteu", "front desk", "Travel & stay", 1, "프런트에 택시를 불러 달라고 했어요.", "I asked the front desk to call me a taxi."],
+  ["travel-gaeksil", "객실", "gaeksil", "guest room", "Travel & stay", 2, "한강이 보이는 객실이 남아 있나요?", "Do you have any rooms left with a view of the Han River?"],
+  ["travel-yeonjang", "연장", "yeonjang", "extension", "Travel & stay", 2, "숙박을 하루 더 연장하고 싶어요.", "I’d like to extend my stay by one night."],
+  // Transit plans
+  ["travel-keitiekseu", "KTX", "keitiekseu", "high-speed train", "Transit plans", 1, "서울역에서 부산 가는 KTX를 탔어요.", "I took the KTX from Seoul Station to Busan."],
+  ["travel-wangbok", "왕복", "wangbok", "round trip", "Transit plans", 2, "강릉까지 왕복으로 예매하고 싶어요.", "I’d like to book a round trip to Gangneung."],
+  ["travel-pyeondo", "편도", "pyeondo", "one way", "Transit plans", 2, "대전까지 편도 한 장 주세요.", "One one-way ticket to Daejeon, please."],
+  ["travel-jwaseok", "좌석", "jwaseok", "seat", "Transit plans", 2, "창가 쪽 좌석으로 바꿀 수 있나요?", "Could I switch to a window seat?"],
+  ["travel-chulbal", "출발", "chulbal", "departure", "Transit plans", 1, "출발 시간이 바뀌었어요.", "The departure time has changed."],
+  ["travel-dochak", "도착", "dochak", "arrival", "Transit plans", 1, "서울역 도착 예정 시간이 언제예요?", "When are we due to arrive at Seoul Station?"],
+  ["travel-cheotcha", "첫차", "cheotcha", "first train or bus", "Transit plans", 2, "공항에 가려고 첫차를 탔어요.", "I took the first train to get to the airport."],
+  // Sightseeing
+  ["travel-unyeong-sigan", "운영 시간", "unyeong sigan", "opening hours", "Sightseeing", 2, "주말에는 운영 시간이 달라요?", "Are the opening hours different on weekends?"],
+  ["travel-hyugwanil", "휴관일", "hyugwanil", "day closed to visitors", "Sightseeing", 2, "오늘이 박물관 휴관일인 줄 몰랐어요.", "I didn’t realize the museum was closed today."],
+  ["travel-ginyeompum", "기념품", "ginyeompum", "souvenir", "Sightseeing", 1, "인사동에서 가족에게 줄 기념품을 샀어요.", "I bought souvenirs for my family in Insadong."],
+  // Weather & reactions
+  ["travel-chupda", "춥다", "chupda", "to be cold", "Weather & reactions", 1, "한강은 바람이 불어서 더 추워요.", "It feels colder by the Han River because it’s windy.", "adjective", ""],
+  ["travel-misemeonji", "미세먼지", "misemeonji", "fine dust", "Weather & reactions", 2, "오늘은 미세먼지가 심해서 실내에 있을 거예요.", "The fine dust is bad today, so I’m staying indoors."],
+  ["travel-nuni-oda", "눈이 오다", "nuni oda", "to snow", "Weather & reactions", 1, "서울에 눈이 오면 사진을 찍고 싶어요.", "If it snows in Seoul, I want to take photos.", "expression", ""],
+  ["travel-daebak", "대박", "daebak", "wow!", "Weather & reactions", 2, "대박! 여기서 서울이 다 보이네!", "Wow! You can see all of Seoul from here!", "exclamation", "Casual. Use this with close friends."],
+  ["travel-jinjjayo", "진짜요?", "jinjjayo", "really?", "Weather & reactions", 1, "진짜요? 입장료가 무료예요?", "Really? Admission is free?", "expression", ""],
+  ["travel-geureonikkayo", "그러니까요", "geureonikkayo", "exactly, I agree", "Weather & reactions", 2, "그러니까요. 저도 그렇게 생각해요.", "Exactly. I think so too.", "expression", ""],
+  ["travel-aswipda", "아쉽다", "aswipda", "to feel sorry something is ending", "Weather & reactions", 2, "벌써 돌아가야 한다니 아쉬워요.", "I’m sad I have to go back already.", "adjective", ""],
+  ["travel-singihada", "신기하다", "singihada", "to be fascinating", "Weather & reactions", 2, "로봇이 음식을 가져다줘서 신기했어요.", "It was amazing to see a robot bring our food.", "adjective", ""],
+  // Daily life
+  ["travel-baedal", "배달", "baedal", "delivery", "Daily life", 1, "호텔까지 배달해 주실 수 있어요?", "Could you deliver to my hotel?"],
+  ["travel-jjimjilbang", "찜질방", "jjimjilbang", "Korean sauna", "Daily life", 2, "찜질방에서 식혜를 마셨어요.", "I had a sweet rice drink at a Korean sauna."],
+  ["travel-gyejwaiche", "계좌이체", "gyejwaiche", "bank transfer", "Daily life", 2, "계좌이체로 결제해도 될까요?", "May I pay by bank transfer?"],
+  ["travel-hwanbul", "환불", "hwanbul", "refund", "Daily life", 2, "영수증이 없어도 환불받을 수 있나요?", "Can I get a refund without the receipt?"],
+  ["travel-gyohwan", "교환", "gyohwan", "exchange", "Daily life", 2, "한 사이즈 큰 걸로 교환하고 싶어요.", "I’d like to exchange this for one size up."],
+  // Seoul landmarks
+  ["travel-seongsudong", "성수동", "seongsudong", "Seongsu-dong", "Seoul landmarks", 1, "성수동에는 예쁜 카페가 많아요.", "There are lots of pretty cafés in Seongsu-dong."],
+  ["travel-hongdae", "홍대", "hongdae", "Hongdae", "Seoul landmarks", 1, "홍대에서 길거리 공연을 봤어요.", "I watched a street performance in Hongdae."],
+  ["travel-myeongdong", "명동", "myeongdong", "Myeongdong", "Seoul landmarks", 1, "명동에서 뭐 먹을까요?", "What should we eat in Myeongdong?"],
+  ["travel-gangnam", "강남", "gangnam", "Gangnam", "Seoul landmarks", 1, "퇴근 시간에 강남은 차가 많이 막혀요.", "Traffic in Gangnam gets heavy during the evening rush."],
+  ["travel-seoulsup", "서울숲", "seoulsup", "Seoul Forest", "Seoul landmarks", 1, "서울숲에서 같이 산책할래요?", "Want to take a walk together in Seoul Forest?"],
+  ["travel-yeouido", "여의도", "yeouido", "Yeouido", "Seoul landmarks", 1, "여의도에서 자전거를 빌렸어요.", "I rented a bike in Yeouido."],
+  ["travel-itaewon", "이태원", "itaewon", "Itaewon", "Seoul landmarks", 1, "이태원에 가려면 어디서 갈아타요?", "Where do I transfer to get to Itaewon?"],
+  ["travel-sinchon", "신촌", "sinchon", "Sinchon", "Seoul landmarks", 1, "신촌에서 친구랑 저녁을 먹기로 했어요.", "I’m having dinner with a friend in Sinchon."],
+  ["travel-hannamdong", "한남동", "hannamdong", "Hannam-dong", "Seoul landmarks", 1, "한남동에서 작은 전시회를 찾았어요.", "I found a small exhibition in Hannam-dong."],
+  ["travel-gwangjangsijang", "광장시장", "gwangjangsijang", "Gwangjang Market", "Seoul landmarks", 1, "광장시장에 가면 빈대떡을 꼭 먹어 보고 싶어요.", "I really want to try mung bean pancakes at Gwangjang Market."],
+  // Art & culture
+  ["travel-deungsan", "등산", "deungsan", "hiking", "Art & culture", 2, "이번 주말에 북한산으로 등산 가요.", "I’m going hiking on Bukhansan this weekend."],
+  ["travel-suyeong", "수영", "suyeong", "swimming", "Art & culture", 2, "호텔에서 아침마다 수영을 했어요.", "I swam at the hotel every morning."],
+  ["travel-undong", "운동", "undong", "exercise", "Art & culture", 2, "여행 중에도 가볍게 운동해요.", "I do a little exercise even when I’m traveling."],
+  ["travel-syoping", "쇼핑", "syoping", "shopping", "Art & culture", 2, "쇼핑을 다 하고 나서 커피 한잔할까요?", "Shall we grab coffee after shopping?"],
+  ["travel-yeonghwa", "영화", "yeonghwa", "a movie", "Art & culture", 2, "이 영화는 영어 자막이 있어요?", "Does this movie have English subtitles?"],
+  ["travel-yagu", "야구", "yagu", "baseball", "Art & culture", 2, "잠실에서 야구 경기를 보고 싶어요.", "I want to see a baseball game in Jamsil."],
+  ["travel-chukgu", "축구", "chukgu", "soccer", "Art & culture", 2, "저녁에 친구들이랑 축구를 했어요.", "I played soccer with friends this evening."],
+  ["travel-teniseu", "테니스", "teniseu", "tennis", "Art & culture", 2, "테니스 코트를 미리 예약해야 해요?", "Do I need to reserve a tennis court in advance?"],
+  ["travel-noraebang", "노래방", "noraebang", "karaoke", "Art & culture", 2, "저녁 먹고 노래방에 갈까요?", "Shall we go to karaoke after dinner?"],
+  ["travel-kaemping", "캠핑", "kaemping", "camping", "Art & culture", 2, "캠핑을 갈 때는 뭘 챙겨야 해요?", "What should I pack for camping?"],
+  // Travel & stay
+  ["travel-jigap", "지갑", "jigap", "wallet", "Travel & stay", 2, "혹시 여기 지갑을 두고 갔나요?", "Did I leave my wallet here by any chance?"],
+  ["travel-hyeongeum", "현금", "hyeongeum", "cash", "Travel & stay", 2, "현금으로 내면 좀 더 싸요?", "Is it a bit cheaper if I pay cash?"],
+  ["travel-kadeu", "카드", "kadeu", "card", "Travel & stay", 2, "해외에서 발급받은 카드도 돼요?", "Do you accept cards issued abroad?"],
+  ["travel-dongjeon", "동전", "dongjeon", "coins", "Travel & stay", 2, "동전으로 바꿔 주실 수 있어요?", "Could you give me change in coins?"],
+  ["travel-sinbunjeung", "신분증", "sinbunjeung", "ID", "Travel & stay", 2, "신분증 대신 여권을 보여 드려도 될까요?", "Can I show you my passport instead of an ID card?"],
+  ["travel-bihaenggi-pyo", "비행기 표", "bihaenggi pyo", "plane ticket", "Travel & stay", 2, "서울 가는 비행기 표를 어제 샀어요.", "I bought my plane ticket to Seoul yesterday."],
+  ["travel-angyeong", "안경", "angyeong", "glasses", "Travel & stay", 2, "안경을 벗으면 작은 글씨가 잘 안 보여요.", "I have trouble reading small print without my glasses."],
+  ["travel-seongeullaseu", "선글라스", "seongeullaseu", "sunglasses", "Travel & stay", 2, "햇빛이 강해서 선글라스를 꼈어요.", "The sun was bright, so I put on sunglasses."],
+  ["travel-moja", "모자", "moja", "hat", "Travel & stay", 2, "이 모자 한번 써 봐도 돼요?", "Can I try on this hat?"],
+  ["travel-ieopon", "이어폰", "ieopon", "earphones", "Travel & stay", 2, "이어폰을 끼고 지하철에서 한국어를 연습해요.", "I practice Korean on the subway with my earphones in."],
 ];
 
-export const travelWords = sets.flatMap(([category,level,ko,en,rows]) => rows.map(row => {
-  const [form,romanization,meaning] = row.split("|");
-  return {id:"travel-"+romanization.replaceAll(" ","-"), form,romanization,meaning,
-    category,level,partOfSpeech:"noun",example:ko.replace("*",form),translation:en.replace("*",meaning),note:"",review:true};
+export const travelWords = rows.map(([id, form, romanization, meaning, category, level, example, translation, partOfSpeech = "noun", note = ""]) => ({
+  id, form, romanization, meaning, category, level, example, translation, partOfSpeech, note, review: true
 }));

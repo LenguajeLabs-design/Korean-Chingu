@@ -2,7 +2,7 @@ import {strict as assert} from "node:assert";
 import {readFileSync,statSync,existsSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {vocabulary} from "../vocabulary.js";
+import {vocabulary,allWords} from "../vocabulary.js";
 import {grammar} from "../grammar.js";
 import {scenes, phrases, prices} from "../phrases.js";
 import {routeMissions, mapChapters} from "../practice/map.js";
@@ -14,8 +14,8 @@ const required = (item,keys) => {
   for (const k of keys) assert.ok(item[k], item.id + " needs " + k);
 };
 for (const group of [vocabulary,grammar,phrases,scenes,routeMissions,mapChapters]) unique(group);
-unique([...vocabulary,...phrases,...prices,...particles]);
-for (const item of vocabulary) required(item,["id","form","meaning","category","example","translation","level","romanization"]);
+unique([...allWords,...phrases,...prices,...particles]);
+for (const item of allWords) required(item,["id","form","meaning","category","example","translation","level","romanization"]);
 for (const item of grammar) required(item,["id","form","examples","category","meaning"]);
 for (const item of [...phrases,...prices,...grammar.flatMap(rule => rule.examples)]) {
   required(item,["korean","translation"]);

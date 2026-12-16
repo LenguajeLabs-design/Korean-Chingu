@@ -1,4 +1,4 @@
-import { vocabulary } from "../vocabulary.js";
+import { allWords as vocabulary } from "../vocabulary.js";
 import { grammar } from "../grammar.js";
 import { freddieGrammarExamples, freddieVocabularyExamples } from "../freddie-examples.js";
 import { examRounds } from "../exam-rounds.js";
@@ -6,7 +6,7 @@ import { phrases, prices } from "../phrases.js";
 
 const lines = new Map();
 function add(text, speaker = "you") {
-  if (text && /[가-힣]/.test(text) && !lines.has(text)) lines.set(text, speaker);
+  if (text && (/[가-힣]/.test(text) || text === "KTX") && !lines.has(text)) lines.set(text, speaker);
 }
 for (const phrase of phrases) add(phrase.korean, phrase.speaker);
 for (const price of prices) add(price.korean, "staff");

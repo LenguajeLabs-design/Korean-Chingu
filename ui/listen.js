@@ -1,4 +1,4 @@
-import { vocabulary } from "../vocabulary.js";
+import { allWords as vocabulary } from "../vocabulary.js";
 import { play, soundButton } from "../audio.js";
 import { shadow, silence } from "./record.js";
 

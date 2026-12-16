@@ -1,5 +1,5 @@
 {
- "bytes": 58385232,
+ "bytes": 62800704,
  "clips": {
   "드시고 가세요?": {
    "voice": "female",
@@ -371,10 +371,10 @@
    "normal": "f88b45c3e95ad322510e.mp3",
    "slow": "f88b45c3e95ad322510e.slow.mp3"
   },
-  "여기서 돌아갈까요?": {
+  "여기서 유턴할까요?": {
    "voice": "female",
-   "normal": "b9af3e1d8e0bde5b707f.mp3",
-   "slow": "b9af3e1d8e0bde5b707f.slow.mp3"
+   "normal": "a4b40948d446ae567679.mp3",
+   "slow": "a4b40948d446ae567679.slow.mp3"
   },
   "그냥 쭉 가 주세요.": {
    "voice": "male",
@@ -526,10 +526,10 @@
    "normal": "1dce8f24317ca45b335e.mp3",
    "slow": "1dce8f24317ca45b335e.slow.mp3"
   },
-  "일주일 정도 있을 거예요.": {
+  "3주 정도 있을 거예요.": {
    "voice": "male",
-   "normal": "6e5cac9cbbc0f4751b7a.mp3",
-   "slow": "6e5cac9cbbc0f4751b7a.slow.mp3"
+   "normal": "540a6efac4fad14af195.mp3",
+   "slow": "540a6efac4fad14af195.slow.mp3"
   },
   "아직도 사진 찍는 거 좋아해요?": {
    "voice": "female",
@@ -576,10 +576,10 @@
    "normal": "768aede335629f94cbdd.mp3",
    "slow": "768aede335629f94cbdd.slow.mp3"
   },
-  "삼겹살 이 인분 주세요.": {
+  "삼겹살 2인분 주세요.": {
    "voice": "male",
-   "normal": "3979f8c349d6cfe41e21.mp3",
-   "slow": "3979f8c349d6cfe41e21.slow.mp3"
+   "normal": "1b60b7bd299019b83814.mp3",
+   "slow": "1b60b7bd299019b83814.slow.mp3"
   },
   "매운 거 잘 드세요?": {
    "voice": "female",
@@ -616,10 +616,10 @@
    "normal": "5fddc6682b91fd63c99d.mp3",
    "slow": "5fddc6682b91fd63c99d.slow.mp3"
   },
-  "생수 한 병 주세요.": {
+  "소주 한 병이랑 콜라 하나 주세요.": {
    "voice": "male",
-   "normal": "ed966b75dadd315b2d29.mp3",
-   "slow": "ed966b75dadd315b2d29.slow.mp3"
+   "normal": "42a2ea8d15cb68fc0195.mp3",
+   "slow": "42a2ea8d15cb68fc0195.slow.mp3"
   },
   "불이 너무 세죠?": {
    "voice": "female",
@@ -651,10 +651,10 @@
    "normal": "18c3f19c0cecc1b8be25.mp3",
    "slow": "18c3f19c0cecc1b8be25.slow.mp3"
   },
-  "저기요, 부르셨어요?": {
+  "네, 부르셨어요?": {
    "voice": "female",
-   "normal": "9fa9fb7435c15816be35.mp3",
-   "slow": "9fa9fb7435c15816be35.slow.mp3"
+   "normal": "ec59400a8b56311d1485.mp3",
+   "slow": "ec59400a8b56311d1485.slow.mp3"
   },
   "네, 계산할게요.": {
    "voice": "male",
@@ -671,10 +671,10 @@
    "normal": "d7e3811fc1de58854c28.mp3",
    "slow": "d7e3811fc1de58854c28.slow.mp3"
   },
-  "식사는 몇 개 드릴까요?": {
+  "공깃밥 몇 개 드릴까요?": {
    "voice": "female",
-   "normal": "adff7137a95acf54e122.mp3",
-   "slow": "adff7137a95acf54e122.slow.mp3"
+   "normal": "5a115d779c703a55d4d2.mp3",
+   "slow": "5a115d779c703a55d4d2.slow.mp3"
   },
   "공깃밥 두 개 주세요.": {
    "voice": "male",
@@ -690,6 +690,16 @@
    "voice": "male",
    "normal": "6fb1947f3672b2a0fbf5.mp3",
    "slow": "6fb1947f3672b2a0fbf5.slow.mp3"
+  },
+  "물은 셀프예요.": {
+   "voice": "female",
+   "normal": "c7318303fb3759db5c88.mp3",
+   "slow": "c7318303fb3759db5c88.slow.mp3"
+  },
+  "네, 감사합니다.": {
+   "voice": "male",
+   "normal": "c515bb2e388e2308c357.mp3",
+   "slow": "c515bb2e388e2308c357.slow.mp3"
   },
   "이번 역은 시청역입니다.": {
    "voice": "female",
@@ -711,10 +721,10 @@
    "normal": "f89df9bb8da3485b1c88.mp3",
    "slow": "f89df9bb8da3485b1c88.slow.mp3"
   },
-  "이 호선으로 갈아타실 수 있습니다.": {
+  "2호선으로 갈아타실 수 있습니다.": {
    "voice": "female",
-   "normal": "bdeb422b863f711cf408.mp3",
-   "slow": "bdeb422b863f711cf408.slow.mp3"
+   "normal": "5f4eb6068cd6c65ec8e7.mp3",
+   "slow": "5f4eb6068cd6c65ec8e7.slow.mp3"
   },
   "어디서 갈아타야 돼요?": {
    "voice": "male",
@@ -930,6 +940,16 @@
    "voice": "male",
    "normal": "0cd4c11705f25f25adc7.mp3",
    "slow": "0cd4c11705f25f25adc7.slow.mp3"
+  },
+  "현금이나 계좌이체만 돼요.": {
+   "voice": "female",
+   "normal": "4337dabad62013ef10a1.mp3",
+   "slow": "4337dabad62013ef10a1.slow.mp3"
+  },
+  "계좌이체 돼요? 계좌번호 알려 주세요.": {
+   "voice": "male",
+   "normal": "2b56c716ea98b3f34a5f.mp3",
+   "slow": "2b56c716ea98b3f34a5f.slow.mp3"
   },
   "어디가 불편하세요?": {
    "voice": "female",
@@ -1346,110 +1366,110 @@
    "normal": "63b526ba00ad93b434c3.mp3",
    "slow": "63b526ba00ad93b434c3.slow.mp3"
   },
-  "만오백 원": {
+  "만 오백 원": {
    "voice": "female",
-   "normal": "818c82690870dee43856.mp3",
-   "slow": "818c82690870dee43856.slow.mp3"
+   "normal": "f83eea6d6d198ef2979a.mp3",
+   "slow": "f83eea6d6d198ef2979a.slow.mp3"
   },
-  "만이천 원": {
+  "만 이천 원": {
    "voice": "female",
-   "normal": "9bedc6b3774cbc04a780.mp3",
-   "slow": "9bedc6b3774cbc04a780.slow.mp3"
+   "normal": "b8bf8de3f3d01dae70fa.mp3",
+   "slow": "b8bf8de3f3d01dae70fa.slow.mp3"
   },
-  "만이천오백 원": {
+  "만 이천오백 원": {
    "voice": "female",
-   "normal": "36d9f4c24fa386714e0a.mp3",
-   "slow": "36d9f4c24fa386714e0a.slow.mp3"
+   "normal": "55a3625f3233ea9e1a01.mp3",
+   "slow": "55a3625f3233ea9e1a01.slow.mp3"
   },
-  "만삼천이백 원": {
+  "만 삼천이백 원": {
    "voice": "female",
-   "normal": "7a472611a5f940ced9a5.mp3",
-   "slow": "7a472611a5f940ced9a5.slow.mp3"
+   "normal": "529a253eff8fd264e759.mp3",
+   "slow": "529a253eff8fd264e759.slow.mp3"
   },
-  "만사천오백 원": {
+  "만 사천오백 원": {
    "voice": "female",
-   "normal": "04968eeb7746fea12bbb.mp3",
-   "slow": "04968eeb7746fea12bbb.slow.mp3"
+   "normal": "c7b066274a40e5f102ff.mp3",
+   "slow": "c7b066274a40e5f102ff.slow.mp3"
   },
-  "만오천 원": {
+  "만 오천 원": {
    "voice": "female",
-   "normal": "e016d3f5f09d42719a6e.mp3",
-   "slow": "e016d3f5f09d42719a6e.slow.mp3"
+   "normal": "5864fe269007bec285fa.mp3",
+   "slow": "5864fe269007bec285fa.slow.mp3"
   },
-  "만오천오백 원": {
+  "만 오천오백 원": {
    "voice": "female",
-   "normal": "a6c0dcff2eb1e6b8f2bd.mp3",
-   "slow": "a6c0dcff2eb1e6b8f2bd.slow.mp3"
+   "normal": "9be54fe8d39d30c2270a.mp3",
+   "slow": "9be54fe8d39d30c2270a.slow.mp3"
   },
-  "만육천 원": {
+  "만 육천 원": {
    "voice": "female",
-   "normal": "c293b9a4737749cb3509.mp3",
-   "slow": "c293b9a4737749cb3509.slow.mp3"
+   "normal": "90acacf9575253b10368.mp3",
+   "slow": "90acacf9575253b10368.slow.mp3"
   },
-  "만칠천오백 원": {
+  "만 칠천오백 원": {
    "voice": "female",
-   "normal": "2b2c95b92245da30eb5f.mp3",
-   "slow": "2b2c95b92245da30eb5f.slow.mp3"
+   "normal": "69f4a877b109862d840a.mp3",
+   "slow": "69f4a877b109862d840a.slow.mp3"
   },
-  "만팔천 원": {
+  "만 팔천 원": {
    "voice": "female",
-   "normal": "91680eb43f672d1c084e.mp3",
-   "slow": "91680eb43f672d1c084e.slow.mp3"
+   "normal": "3328dc1ec2ef63352c96.mp3",
+   "slow": "3328dc1ec2ef63352c96.slow.mp3"
   },
-  "만팔천오백 원": {
+  "만 팔천오백 원": {
    "voice": "female",
-   "normal": "47ec15e1004bc52d7645.mp3",
-   "slow": "47ec15e1004bc52d7645.slow.mp3"
+   "normal": "0440cda995d2ee82120a.mp3",
+   "slow": "0440cda995d2ee82120a.slow.mp3"
   },
-  "이만이천 원": {
+  "이만 이천 원": {
    "voice": "female",
-   "normal": "c96b47069e2317233567.mp3",
-   "slow": "c96b47069e2317233567.slow.mp3"
+   "normal": "62458a900898c9acff5b.mp3",
+   "slow": "62458a900898c9acff5b.slow.mp3"
   },
-  "이만사천 원": {
+  "이만 사천 원": {
    "voice": "female",
-   "normal": "3144691d91951c8dc995.mp3",
-   "slow": "3144691d91951c8dc995.slow.mp3"
+   "normal": "16c7202e993b5f4b960c.mp3",
+   "slow": "16c7202e993b5f4b960c.slow.mp3"
   },
-  "이만오천 원": {
+  "이만 오천 원": {
    "voice": "female",
-   "normal": "f930df54f0d30e9bcbe7.mp3",
-   "slow": "f930df54f0d30e9bcbe7.slow.mp3"
+   "normal": "4fc752822222d52fd90e.mp3",
+   "slow": "4fc752822222d52fd90e.slow.mp3"
   },
-  "이만팔천 원": {
+  "이만 팔천 원": {
    "voice": "female",
-   "normal": "56be9655abb8d25dd8f5.mp3",
-   "slow": "56be9655abb8d25dd8f5.slow.mp3"
+   "normal": "4e73c5772792923a8dfd.mp3",
+   "slow": "4e73c5772792923a8dfd.slow.mp3"
   },
-  "삼만이천 원": {
+  "삼만 이천 원": {
    "voice": "female",
-   "normal": "dd8062377f07a460d2fa.mp3",
-   "slow": "dd8062377f07a460d2fa.slow.mp3"
+   "normal": "5125bee9a6f428b8bba3.mp3",
+   "slow": "5125bee9a6f428b8bba3.slow.mp3"
   },
-  "삼만오천 원": {
+  "삼만 오천 원": {
    "voice": "female",
-   "normal": "ef414743c7fcea0a2328.mp3",
-   "slow": "ef414743c7fcea0a2328.slow.mp3"
+   "normal": "ef031c7a0c42bef6ff54.mp3",
+   "slow": "ef031c7a0c42bef6ff54.slow.mp3"
   },
-  "삼만팔천 원": {
+  "삼만 팔천 원": {
    "voice": "female",
-   "normal": "2c9586110b23c01fcf41.mp3",
-   "slow": "2c9586110b23c01fcf41.slow.mp3"
+   "normal": "78eef8e1941cccd350ad.mp3",
+   "slow": "78eef8e1941cccd350ad.slow.mp3"
   },
-  "사만이천 원": {
+  "사만 이천 원": {
    "voice": "female",
-   "normal": "e43751f2bf88073ec379.mp3",
-   "slow": "e43751f2bf88073ec379.slow.mp3"
+   "normal": "08f7c069c427cafadfed.mp3",
+   "slow": "08f7c069c427cafadfed.slow.mp3"
   },
-  "사만팔천 원": {
+  "사만 팔천 원": {
    "voice": "female",
-   "normal": "98a6b3a31bab2e8979fd.mp3",
-   "slow": "98a6b3a31bab2e8979fd.slow.mp3"
+   "normal": "d76f6879d1d5b0fc42ba.mp3",
+   "slow": "d76f6879d1d5b0fc42ba.slow.mp3"
   },
-  "오만오천 원": {
+  "오만 오천 원": {
    "voice": "female",
-   "normal": "4538c93ba72613dc59ec.mp3",
-   "slow": "4538c93ba72613dc59ec.slow.mp3"
+   "normal": "d249fb968e25db65ef5d.mp3",
+   "slow": "d249fb968e25db65ef5d.slow.mp3"
   },
   "김밥": {
    "voice": "male",
@@ -2611,10 +2631,10 @@
    "normal": "a0a3be9b1c97dfcf3ecd.mp3",
    "slow": "a0a3be9b1c97dfcf3ecd.slow.mp3"
   },
-  "신호등 앞": {
+  "신호등": {
    "voice": "male",
-   "normal": "bc1fa509d8320dd57856.mp3",
-   "slow": "bc1fa509d8320dd57856.slow.mp3"
+   "normal": "82a099a519433aca6156.mp3",
+   "slow": "82a099a519433aca6156.slow.mp3"
   },
   "정문": {
    "voice": "male",
@@ -2901,155 +2921,155 @@
    "normal": "9ea6aaf059e3686c061d.mp3",
    "slow": "9ea6aaf059e3686c061d.slow.mp3"
   },
-  "교실": {
+  "체크아웃": {
    "voice": "male",
-   "normal": "3588ec5bcd2650e99d18.mp3",
-   "slow": "3588ec5bcd2650e99d18.slow.mp3"
+   "normal": "e5f253db1c28c870a984.mp3",
+   "slow": "e5f253db1c28c870a984.slow.mp3"
   },
-  "교무실": {
+  "짐 보관": {
    "voice": "male",
-   "normal": "af0c305be918f870c753.mp3",
-   "slow": "af0c305be918f870c753.slow.mp3"
+   "normal": "433da09cffcc46538ec0.mp3",
+   "slow": "433da09cffcc46538ec0.slow.mp3"
   },
-  "운동장": {
+  "조식": {
    "voice": "male",
-   "normal": "0ee30501ac999c7d0f83.mp3",
-   "slow": "0ee30501ac999c7d0f83.slow.mp3"
+   "normal": "a97b81faab2a26b12dc3.mp3",
+   "slow": "a97b81faab2a26b12dc3.slow.mp3"
   },
-  "강당": {
+  "와이파이": {
    "voice": "male",
-   "normal": "4e4eb67bd4b6b7b6ffa4.mp3",
-   "slow": "4e4eb67bd4b6b7b6ffa4.slow.mp3"
+   "normal": "bd02d4fbf65ec61d37cc.mp3",
+   "slow": "bd02d4fbf65ec61d37cc.slow.mp3"
   },
-  "식당": {
+  "프런트": {
    "voice": "male",
-   "normal": "67002012db92a67b34a2.mp3",
-   "slow": "67002012db92a67b34a2.slow.mp3"
+   "normal": "e02339c83b87662ffc70.mp3",
+   "slow": "e02339c83b87662ffc70.slow.mp3"
   },
-  "카페": {
+  "객실": {
    "voice": "male",
-   "normal": "efc383d45aea51c1222d.mp3",
-   "slow": "efc383d45aea51c1222d.slow.mp3"
+   "normal": "c1203c1dac29776eb040.mp3",
+   "slow": "c1203c1dac29776eb040.slow.mp3"
   },
-  "사무실": {
+  "연장": {
    "voice": "male",
-   "normal": "6382a5c86a2bd97ddf57.mp3",
-   "slow": "6382a5c86a2bd97ddf57.slow.mp3"
+   "normal": "585a46a1fd1c3a7e9a68.mp3",
+   "slow": "585a46a1fd1c3a7e9a68.slow.mp3"
   },
-  "회의실": {
+  "KTX": {
    "voice": "male",
-   "normal": "a56455f58876d9ec9498.mp3",
-   "slow": "a56455f58876d9ec9498.slow.mp3"
+   "normal": "986cd5104101a3800ad8.mp3",
+   "slow": "986cd5104101a3800ad8.slow.mp3"
   },
-  "학원": {
+  "왕복": {
    "voice": "male",
-   "normal": "ad3428e4cc608f7f52c3.mp3",
-   "slow": "ad3428e4cc608f7f52c3.slow.mp3"
+   "normal": "21027b318c727f04d64d.mp3",
+   "slow": "21027b318c727f04d64d.slow.mp3"
   },
-  "회사": {
+  "편도": {
    "voice": "male",
-   "normal": "f060418bb55834879ca8.mp3",
-   "slow": "f060418bb55834879ca8.slow.mp3"
+   "normal": "5e3dda39e141e0f0a829.mp3",
+   "slow": "5e3dda39e141e0f0a829.slow.mp3"
   },
-  "회의": {
+  "좌석": {
    "voice": "male",
-   "normal": "f98371529c761cebe1a9.mp3",
-   "slow": "f98371529c761cebe1a9.slow.mp3"
+   "normal": "ae789624cbcb5d6a16a2.mp3",
+   "slow": "ae789624cbcb5d6a16a2.slow.mp3"
   },
-  "발표": {
+  "출발": {
    "voice": "male",
-   "normal": "61872d700e015405d4e8.mp3",
-   "slow": "61872d700e015405d4e8.slow.mp3"
+   "normal": "95a2ce95e867756efbf2.mp3",
+   "slow": "95a2ce95e867756efbf2.slow.mp3"
   },
-  "면접": {
+  "도착": {
    "voice": "male",
-   "normal": "dd93683632c5cfcff847.mp3",
-   "slow": "dd93683632c5cfcff847.slow.mp3"
+   "normal": "b9700a72cee751241c4a.mp3",
+   "slow": "b9700a72cee751241c4a.slow.mp3"
   },
-  "행사": {
+  "첫차": {
    "voice": "male",
-   "normal": "b4231e265971f269e5e6.mp3",
-   "slow": "b4231e265971f269e5e6.slow.mp3"
+   "normal": "34ad22d08f1cf758dd2c.mp3",
+   "slow": "34ad22d08f1cf758dd2c.slow.mp3"
   },
-  "여행": {
+  "운영 시간": {
    "voice": "male",
-   "normal": "861806e9e1d5aa7d0d5f.mp3",
-   "slow": "861806e9e1d5aa7d0d5f.slow.mp3"
+   "normal": "5c187e82553d9b161766.mp3",
+   "slow": "5c187e82553d9b161766.slow.mp3"
   },
-  "소풍": {
+  "휴관일": {
    "voice": "male",
-   "normal": "40fb71d1948006c8cde9.mp3",
-   "slow": "40fb71d1948006c8cde9.slow.mp3"
+   "normal": "a7b0b669079b2f13128f.mp3",
+   "slow": "a7b0b669079b2f13128f.slow.mp3"
   },
-  "졸업식": {
+  "기념품": {
    "voice": "male",
-   "normal": "804cb55ddbf1002f76c3.mp3",
-   "slow": "804cb55ddbf1002f76c3.slow.mp3"
+   "normal": "4b83397706b84436fcaa.mp3",
+   "slow": "4b83397706b84436fcaa.slow.mp3"
   },
-  "입학식": {
+  "춥다": {
    "voice": "male",
-   "normal": "439383660266d12e6857.mp3",
-   "slow": "439383660266d12e6857.slow.mp3"
+   "normal": "0e9ac23e437ebab3d30f.mp3",
+   "slow": "0e9ac23e437ebab3d30f.slow.mp3"
   },
-  "공연": {
+  "미세먼지": {
    "voice": "male",
-   "normal": "e5e423ac5549f1d638a2.mp3",
-   "slow": "e5e423ac5549f1d638a2.slow.mp3"
+   "normal": "00e9216ca73aba7f81b3.mp3",
+   "slow": "00e9216ca73aba7f81b3.slow.mp3"
   },
-  "축제": {
+  "눈이 오다": {
    "voice": "male",
-   "normal": "a330aa56d918f0ace3b5.mp3",
-   "slow": "a330aa56d918f0ace3b5.slow.mp3"
+   "normal": "1f8553f3f461543bf618.mp3",
+   "slow": "1f8553f3f461543bf618.slow.mp3"
   },
-  "연필": {
+  "대박": {
    "voice": "male",
-   "normal": "678804f3f8e1fa51eda9.mp3",
-   "slow": "678804f3f8e1fa51eda9.slow.mp3"
+   "normal": "1b7efff14071288640d3.mp3",
+   "slow": "1b7efff14071288640d3.slow.mp3"
   },
-  "볼펜": {
+  "진짜요?": {
    "voice": "male",
-   "normal": "9e333a7f5952eedc4718.mp3",
-   "slow": "9e333a7f5952eedc4718.slow.mp3"
+   "normal": "0f33db0898e6f3758c53.mp3",
+   "slow": "0f33db0898e6f3758c53.slow.mp3"
   },
-  "노트": {
+  "그러니까요": {
    "voice": "male",
-   "normal": "291a681c86fa351b47d5.mp3",
-   "slow": "291a681c86fa351b47d5.slow.mp3"
+   "normal": "49753f98b50ca682fe91.mp3",
+   "slow": "49753f98b50ca682fe91.slow.mp3"
   },
-  "종이": {
+  "아쉽다": {
    "voice": "male",
-   "normal": "8b3858ce737c69ac5f61.mp3",
-   "slow": "8b3858ce737c69ac5f61.slow.mp3"
+   "normal": "5c9ad8ce1e639a7788a4.mp3",
+   "slow": "5c9ad8ce1e639a7788a4.slow.mp3"
   },
-  "가위": {
+  "신기하다": {
    "voice": "male",
-   "normal": "e0336b44d7a84ce90aa9.mp3",
-   "slow": "e0336b44d7a84ce90aa9.slow.mp3"
+   "normal": "7b2833ee49f511e515ba.mp3",
+   "slow": "7b2833ee49f511e515ba.slow.mp3"
   },
-  "사전": {
+  "배달": {
    "voice": "male",
-   "normal": "00ac9998068944f5f104.mp3",
-   "slow": "00ac9998068944f5f104.slow.mp3"
+   "normal": "676843340a77894ed411.mp3",
+   "slow": "676843340a77894ed411.slow.mp3"
   },
-  "교과서": {
+  "찜질방": {
    "voice": "male",
-   "normal": "23ae0ab3d51ed123a1d5.mp3",
-   "slow": "23ae0ab3d51ed123a1d5.slow.mp3"
+   "normal": "158e7a309876a771b8f3.mp3",
+   "slow": "158e7a309876a771b8f3.slow.mp3"
   },
-  "지우개": {
+  "계좌이체": {
    "voice": "male",
-   "normal": "c3a0a84305b6829fa3a8.mp3",
-   "slow": "c3a0a84305b6829fa3a8.slow.mp3"
+   "normal": "e49c550eebd613d59164.mp3",
+   "slow": "e49c550eebd613d59164.slow.mp3"
   },
-  "노트북": {
+  "환불": {
    "voice": "male",
-   "normal": "ce9c7a61e2a2e3af9fa2.mp3",
-   "slow": "ce9c7a61e2a2e3af9fa2.slow.mp3"
+   "normal": "94c099c40244aafe749a.mp3",
+   "slow": "94c099c40244aafe749a.slow.mp3"
   },
-  "휴대폰": {
+  "교환": {
    "voice": "male",
-   "normal": "eaa27b32cdc1823f7786.mp3",
-   "slow": "eaa27b32cdc1823f7786.slow.mp3"
+   "normal": "d2d591a85a47a84c45b0.mp3",
+   "slow": "d2d591a85a47a84c45b0.slow.mp3"
   },
   "성수동": {
    "voice": "male",
@@ -3200,6 +3220,156 @@
    "voice": "male",
    "normal": "2889eac6bacd52b25832.mp3",
    "slow": "2889eac6bacd52b25832.slow.mp3"
+  },
+  "교실": {
+   "voice": "male",
+   "normal": "3588ec5bcd2650e99d18.mp3",
+   "slow": "3588ec5bcd2650e99d18.slow.mp3"
+  },
+  "교무실": {
+   "voice": "male",
+   "normal": "af0c305be918f870c753.mp3",
+   "slow": "af0c305be918f870c753.slow.mp3"
+  },
+  "운동장": {
+   "voice": "male",
+   "normal": "0ee30501ac999c7d0f83.mp3",
+   "slow": "0ee30501ac999c7d0f83.slow.mp3"
+  },
+  "강당": {
+   "voice": "male",
+   "normal": "4e4eb67bd4b6b7b6ffa4.mp3",
+   "slow": "4e4eb67bd4b6b7b6ffa4.slow.mp3"
+  },
+  "식당": {
+   "voice": "male",
+   "normal": "67002012db92a67b34a2.mp3",
+   "slow": "67002012db92a67b34a2.slow.mp3"
+  },
+  "카페": {
+   "voice": "male",
+   "normal": "efc383d45aea51c1222d.mp3",
+   "slow": "efc383d45aea51c1222d.slow.mp3"
+  },
+  "사무실": {
+   "voice": "male",
+   "normal": "6382a5c86a2bd97ddf57.mp3",
+   "slow": "6382a5c86a2bd97ddf57.slow.mp3"
+  },
+  "회의실": {
+   "voice": "male",
+   "normal": "a56455f58876d9ec9498.mp3",
+   "slow": "a56455f58876d9ec9498.slow.mp3"
+  },
+  "학원": {
+   "voice": "male",
+   "normal": "ad3428e4cc608f7f52c3.mp3",
+   "slow": "ad3428e4cc608f7f52c3.slow.mp3"
+  },
+  "회사": {
+   "voice": "male",
+   "normal": "f060418bb55834879ca8.mp3",
+   "slow": "f060418bb55834879ca8.slow.mp3"
+  },
+  "회의": {
+   "voice": "male",
+   "normal": "f98371529c761cebe1a9.mp3",
+   "slow": "f98371529c761cebe1a9.slow.mp3"
+  },
+  "발표": {
+   "voice": "male",
+   "normal": "61872d700e015405d4e8.mp3",
+   "slow": "61872d700e015405d4e8.slow.mp3"
+  },
+  "면접": {
+   "voice": "male",
+   "normal": "dd93683632c5cfcff847.mp3",
+   "slow": "dd93683632c5cfcff847.slow.mp3"
+  },
+  "행사": {
+   "voice": "male",
+   "normal": "b4231e265971f269e5e6.mp3",
+   "slow": "b4231e265971f269e5e6.slow.mp3"
+  },
+  "여행": {
+   "voice": "male",
+   "normal": "861806e9e1d5aa7d0d5f.mp3",
+   "slow": "861806e9e1d5aa7d0d5f.slow.mp3"
+  },
+  "소풍": {
+   "voice": "male",
+   "normal": "40fb71d1948006c8cde9.mp3",
+   "slow": "40fb71d1948006c8cde9.slow.mp3"
+  },
+  "졸업식": {
+   "voice": "male",
+   "normal": "804cb55ddbf1002f76c3.mp3",
+   "slow": "804cb55ddbf1002f76c3.slow.mp3"
+  },
+  "입학식": {
+   "voice": "male",
+   "normal": "439383660266d12e6857.mp3",
+   "slow": "439383660266d12e6857.slow.mp3"
+  },
+  "공연": {
+   "voice": "male",
+   "normal": "e5e423ac5549f1d638a2.mp3",
+   "slow": "e5e423ac5549f1d638a2.slow.mp3"
+  },
+  "축제": {
+   "voice": "male",
+   "normal": "a330aa56d918f0ace3b5.mp3",
+   "slow": "a330aa56d918f0ace3b5.slow.mp3"
+  },
+  "연필": {
+   "voice": "male",
+   "normal": "678804f3f8e1fa51eda9.mp3",
+   "slow": "678804f3f8e1fa51eda9.slow.mp3"
+  },
+  "볼펜": {
+   "voice": "male",
+   "normal": "9e333a7f5952eedc4718.mp3",
+   "slow": "9e333a7f5952eedc4718.slow.mp3"
+  },
+  "노트": {
+   "voice": "male",
+   "normal": "291a681c86fa351b47d5.mp3",
+   "slow": "291a681c86fa351b47d5.slow.mp3"
+  },
+  "종이": {
+   "voice": "male",
+   "normal": "8b3858ce737c69ac5f61.mp3",
+   "slow": "8b3858ce737c69ac5f61.slow.mp3"
+  },
+  "가위": {
+   "voice": "male",
+   "normal": "e0336b44d7a84ce90aa9.mp3",
+   "slow": "e0336b44d7a84ce90aa9.slow.mp3"
+  },
+  "사전": {
+   "voice": "male",
+   "normal": "00ac9998068944f5f104.mp3",
+   "slow": "00ac9998068944f5f104.slow.mp3"
+  },
+  "교과서": {
+   "voice": "male",
+   "normal": "23ae0ab3d51ed123a1d5.mp3",
+   "slow": "23ae0ab3d51ed123a1d5.slow.mp3"
+  },
+  "지우개": {
+   "voice": "male",
+   "normal": "c3a0a84305b6829fa3a8.mp3",
+   "slow": "c3a0a84305b6829fa3a8.slow.mp3"
+  },
+  "노트북": {
+   "voice": "male",
+   "normal": "ce9c7a61e2a2e3af9fa2.mp3",
+   "slow": "ce9c7a61e2a2e3af9fa2.slow.mp3"
+  },
+  "휴대폰": {
+   "voice": "male",
+   "normal": "eaa27b32cdc1823f7786.mp3",
+   "slow": "eaa27b32cdc1823f7786.slow.mp3"
   },
   "김밥 한 줄 주세요.": {
    "voice": "male",
@@ -3946,705 +4116,1005 @@
    "normal": "4e3bbd53075eae898f90.mp3",
    "slow": "4e3bbd53075eae898f90.slow.mp3"
   },
-  "아메리카노 한 잔 주세요.": {
+  "아메리카노는 아이스로 주세요.": {
    "voice": "male",
-   "normal": "56cc662228868523805e.mp3",
-   "slow": "56cc662228868523805e.slow.mp3"
+   "normal": "041adaf6328b5a0b7979.mp3",
+   "slow": "041adaf6328b5a0b7979.slow.mp3"
   },
-  "라테 한 잔 주세요.": {
+  "라테에 우유 대신 두유를 넣어 주실 수 있어요?": {
    "voice": "male",
-   "normal": "c7eb2030dec61118f0d2.mp3",
-   "slow": "c7eb2030dec61118f0d2.slow.mp3"
+   "normal": "06fcdad5342648694148.mp3",
+   "slow": "06fcdad5342648694148.slow.mp3"
   },
-  "카푸치노 한 잔 주세요.": {
+  "카푸치노 위에 계피 가루 좀 뿌려 주세요.": {
    "voice": "male",
-   "normal": "6fd85f37960f53187be0.mp3",
-   "slow": "6fd85f37960f53187be0.slow.mp3"
+   "normal": "101ea18d0bb9619e8317.mp3",
+   "slow": "101ea18d0bb9619e8317.slow.mp3"
   },
-  "콜드브루 한 잔 주세요.": {
+  "여기 콜드브루도 디카페인으로 돼요?": {
    "voice": "male",
-   "normal": "b06e7776b6e120eb9e7f.mp3",
-   "slow": "b06e7776b6e120eb9e7f.slow.mp3"
+   "normal": "eb6709c460e50d9ca0f5.mp3",
+   "slow": "eb6709c460e50d9ca0f5.slow.mp3"
   },
-  "녹차 한 잔 주세요.": {
+  "점심을 먹고 따뜻한 녹차를 마셨어요.": {
    "voice": "male",
-   "normal": "2f84cc683fae30537f3f.mp3",
-   "slow": "2f84cc683fae30537f3f.slow.mp3"
+   "normal": "01beecc408db491851ba.mp3",
+   "slow": "01beecc408db491851ba.slow.mp3"
   },
-  "홍차 한 잔 주세요.": {
+  "홍차에 레몬을 넣어도 돼요?": {
    "voice": "male",
-   "normal": "b07ef6b6e908ff92a6b8.mp3",
-   "slow": "b07ef6b6e908ff92a6b8.slow.mp3"
+   "normal": "f0df4752e8aba255418c.mp3",
+   "slow": "f0df4752e8aba255418c.slow.mp3"
   },
-  "유자차 한 잔 주세요.": {
+  "밖이 추워서 유자차를 시켰어요.": {
    "voice": "male",
-   "normal": "ef11cfd8666f175a46cb.mp3",
-   "slow": "ef11cfd8666f175a46cb.slow.mp3"
+   "normal": "379958901619a9c7b006.mp3",
+   "slow": "379958901619a9c7b006.slow.mp3"
   },
-  "생강차 한 잔 주세요.": {
+  "목이 칼칼해서 생강차를 마시고 싶어요.": {
    "voice": "male",
-   "normal": "31a7bac710dedba50b20.mp3",
-   "slow": "31a7bac710dedba50b20.slow.mp3"
+   "normal": "cdff26b1f2172c9b6a1b.mp3",
+   "slow": "cdff26b1f2172c9b6a1b.slow.mp3"
   },
-  "레모네이드 한 잔 주세요.": {
+  "레모네이드는 덜 달게 해 주세요.": {
    "voice": "male",
-   "normal": "ad62227d3869dff9302a.mp3",
-   "slow": "ad62227d3869dff9302a.slow.mp3"
+   "normal": "276c29f835ef78a736c6.mp3",
+   "slow": "276c29f835ef78a736c6.slow.mp3"
   },
-  "주스 한 잔 주세요.": {
+  "주스는 어떤 종류가 있어요?": {
    "voice": "male",
-   "normal": "d186634e66c9e3cae7c5.mp3",
-   "slow": "d186634e66c9e3cae7c5.slow.mp3"
+   "normal": "536959e5f327d8cc1eea.mp3",
+   "slow": "536959e5f327d8cc1eea.slow.mp3"
   },
-  "얼음 좀 더 주세요.": {
+  "얼음은 조금만 넣어 주세요.": {
    "voice": "male",
-   "normal": "160f89d1f52e9ae2b18f.mp3",
-   "slow": "160f89d1f52e9ae2b18f.slow.mp3"
+   "normal": "aab2ab9c3671a4042649.mp3",
+   "slow": "aab2ab9c3671a4042649.slow.mp3"
   },
-  "설탕 좀 더 주세요.": {
+  "설탕은 빼 주세요.": {
    "voice": "male",
-   "normal": "176dac8d02d9c92f014b.mp3",
-   "slow": "176dac8d02d9c92f014b.slow.mp3"
+   "normal": "b2feff66faf8f95ca24a.mp3",
+   "slow": "b2feff66faf8f95ca24a.slow.mp3"
   },
-  "꿀 좀 더 주세요.": {
+  "이 차에 꿀이 들어가요?": {
    "voice": "male",
-   "normal": "9440a2db4de655a64583.mp3",
-   "slow": "9440a2db4de655a64583.slow.mp3"
+   "normal": "8815c87ff07a7315302d.mp3",
+   "slow": "8815c87ff07a7315302d.slow.mp3"
   },
-  "우유 좀 더 주세요.": {
+  "우유를 따로 주실 수 있어요?": {
    "voice": "male",
-   "normal": "fab2658074fb3cd44ae8.mp3",
-   "slow": "fab2658074fb3cd44ae8.slow.mp3"
+   "normal": "9cfe8935ff3926737dae.mp3",
+   "slow": "9cfe8935ff3926737dae.slow.mp3"
   },
-  "두유 좀 더 주세요.": {
+  "두유로 바꾸면 추가 요금이 있어요?": {
    "voice": "male",
-   "normal": "ca8c99688a99ead86662.mp3",
-   "slow": "ca8c99688a99ead86662.slow.mp3"
+   "normal": "1e54d54d1418a3f891f8.mp3",
+   "slow": "1e54d54d1418a3f891f8.slow.mp3"
   },
-  "크림 좀 더 주세요.": {
+  "커피 위에 올라간 크림이 맛있어요.": {
    "voice": "male",
-   "normal": "4ac824156b4567cc6850.mp3",
-   "slow": "4ac824156b4567cc6850.slow.mp3"
+   "normal": "8f71c3af2916445c239a.mp3",
+   "slow": "8f71c3af2916445c239a.slow.mp3"
   },
-  "뜨거운 물 좀 더 주세요.": {
+  "여기서 뜨거운 물을 받을 수 있어요?": {
    "voice": "male",
-   "normal": "c851ab4f2aa7a6e904c3.mp3",
-   "slow": "c851ab4f2aa7a6e904c3.slow.mp3"
+   "normal": "1754195f1369df2075f7.mp3",
+   "slow": "1754195f1369df2075f7.slow.mp3"
   },
-  "찬물 좀 더 주세요.": {
+  "찬물 말고 미지근한 물로 주세요.": {
    "voice": "male",
-   "normal": "ea049ef283734dd2e94c.mp3",
-   "slow": "ea049ef283734dd2e94c.slow.mp3"
+   "normal": "aba514c7377a7e34f3d2.mp3",
+   "slow": "aba514c7377a7e34f3d2.slow.mp3"
   },
-  "냅킨 좀 더 주세요.": {
+  "커피를 좀 흘렸는데 냅킨이 어디 있어요?": {
    "voice": "male",
-   "normal": "e572a9ffb6e92976592c.mp3",
-   "slow": "e572a9ffb6e92976592c.slow.mp3"
+   "normal": "016c727deb1eb8f25e3f.mp3",
+   "slow": "016c727deb1eb8f25e3f.slow.mp3"
   },
-  "빨대 좀 더 주세요.": {
+  "빨대는 안 주셔도 돼요.": {
    "voice": "male",
-   "normal": "a64bf644d49b24723e61.mp3",
-   "slow": "a64bf644d49b24723e61.slow.mp3"
+   "normal": "fd613fb95745b8f002d4.mp3",
+   "slow": "fd613fb95745b8f002d4.slow.mp3"
   },
-  "오늘 점심은 불고기예요.": {
+  "불고기 2인분이랑 밥 한 공기 주세요.": {
    "voice": "male",
-   "normal": "5120ba4f8b47ed6627d2.mp3",
-   "slow": "5120ba4f8b47ed6627d2.slow.mp3"
+   "normal": "19d0038d96457ca8e8d5.mp3",
+   "slow": "19d0038d96457ca8e8d5.slow.mp3"
   },
-  "오늘 점심은 찌개예요.": {
+  "고기를 시키면 찌개도 나와요?": {
    "voice": "male",
-   "normal": "006951f79f8c6a933b0b.mp3",
-   "slow": "006951f79f8c6a933b0b.slow.mp3"
+   "normal": "8e7a29d7c2f3df0bc0a0.mp3",
+   "slow": "8e7a29d7c2f3df0bc0a0.slow.mp3"
   },
-  "오늘 점심은 비빔국수예요.": {
+  "비빔국수는 많이 매워요?": {
    "voice": "male",
-   "normal": "f216231697cf44194ced.mp3",
-   "slow": "f216231697cf44194ced.slow.mp3"
+   "normal": "6a008f49e3d058d3bc72.mp3",
+   "slow": "6a008f49e3d058d3bc72.slow.mp3"
   },
-  "오늘 점심은 김치찌개예요.": {
+  "김치찌개에 돼지고기가 들어가요?": {
    "voice": "male",
-   "normal": "c97a5abb0c9651562ee6.mp3",
-   "slow": "c97a5abb0c9651562ee6.slow.mp3"
+   "normal": "9974166ddba9d74a901a.mp3",
+   "slow": "9974166ddba9d74a901a.slow.mp3"
   },
-  "오늘 점심은 잡채예요.": {
+  "잡채를 조금 더 먹어도 돼요?": {
    "voice": "male",
-   "normal": "10f16ba669036c0bd940.mp3",
-   "slow": "10f16ba669036c0bd940.slow.mp3"
+   "normal": "c82e9531f8c6c46a7e8c.mp3",
+   "slow": "c82e9531f8c6c46a7e8c.slow.mp3"
   },
-  "오늘 점심은 칼국수예요.": {
+  "비 오는 날에는 뜨거운 칼국수가 생각나요.": {
    "voice": "male",
-   "normal": "8c7bae6019f20e5fe35b.mp3",
-   "slow": "8c7bae6019f20e5fe35b.slow.mp3"
+   "normal": "64df6b74004b8d5421b9.mp3",
+   "slow": "64df6b74004b8d5421b9.slow.mp3"
   },
-  "오늘 점심은 카레예요.": {
+  "카레를 밥 위에 부어 주세요.": {
    "voice": "male",
-   "normal": "468118764adc4a0ffef9.mp3",
-   "slow": "468118764adc4a0ffef9.slow.mp3"
+   "normal": "5f2fc774cc9ac490706e.mp3",
+   "slow": "5f2fc774cc9ac490706e.slow.mp3"
   },
-  "오늘 점심은 두부예요.": {
+  "찌개에 두부를 좀 더 넣어 주세요.": {
    "voice": "male",
-   "normal": "f21750bfd0feefd83cb7.mp3",
-   "slow": "f21750bfd0feefd83cb7.slow.mp3"
+   "normal": "b04bfdb13f8c075d8081.mp3",
+   "slow": "b04bfdb13f8c075d8081.slow.mp3"
   },
-  "오늘 점심은 샌드위치예요.": {
+  "기차에서 먹을 샌드위치를 샀어요.": {
    "voice": "male",
-   "normal": "fa5483e94be4eaa13e19.mp3",
-   "slow": "fa5483e94be4eaa13e19.slow.mp3"
+   "normal": "0a22f28101551f812639.mp3",
+   "slow": "0a22f28101551f812639.slow.mp3"
   },
-  "오늘 점심은 피자예요.": {
+  "피자 한 판을 둘이 나눠 먹었어요.": {
    "voice": "male",
-   "normal": "56a8aeac877bc409d1b1.mp3",
-   "slow": "56a8aeac877bc409d1b1.slow.mp3"
+   "normal": "e13854bb11924c5bc57a.mp3",
+   "slow": "e13854bb11924c5bc57a.slow.mp3"
   },
-  "저는 삼겹살을 좋아해요.": {
+  "삼겹살은 어디서 먹을까요?": {
    "voice": "male",
-   "normal": "7b2cc748abf0339579ee.mp3",
-   "slow": "7b2cc748abf0339579ee.slow.mp3"
+   "normal": "58b53f46ad4fecb19009.mp3",
+   "slow": "58b53f46ad4fecb19009.slow.mp3"
   },
-  "저는 비빔밥을 좋아해요.": {
+  "비빔밥에 고추장을 얼마나 넣어요?": {
    "voice": "male",
-   "normal": "94f4dc43a8af766ef50d.mp3",
-   "slow": "94f4dc43a8af766ef50d.slow.mp3"
+   "normal": "84e34d94c4ded5d67da9.mp3",
+   "slow": "84e34d94c4ded5d67da9.slow.mp3"
   },
-  "저는 김치전을 좋아해요.": {
+  "김치전 한 장 더 시킬까요?": {
    "voice": "male",
-   "normal": "10c8238c0e23e248d8a7.mp3",
-   "slow": "10c8238c0e23e248d8a7.slow.mp3"
+   "normal": "e53573d776f1c2d34b98.mp3",
+   "slow": "e53573d776f1c2d34b98.slow.mp3"
   },
-  "저는 냉면을 좋아해요.": {
+  "고기를 먹고 나서 냉면을 시켰어요.": {
    "voice": "male",
-   "normal": "f778c879bb56d96db457.mp3",
-   "slow": "f778c879bb56d96db457.slow.mp3"
+   "normal": "28538f2691fd5d35b077.mp3",
+   "slow": "28538f2691fd5d35b077.slow.mp3"
   },
-  "저는 라면을 좋아해요.": {
+  "한강에서 라면을 끓여 먹었어요.": {
    "voice": "male",
-   "normal": "b8b2a66f30777cdae2de.mp3",
-   "slow": "b8b2a66f30777cdae2de.slow.mp3"
+   "normal": "8cc03497e32e9bc7bb7f.mp3",
+   "slow": "8cc03497e32e9bc7bb7f.slow.mp3"
   },
-  "저는 치킨을 좋아해요.": {
+  "치킨 한 마리 배달해 주세요.": {
    "voice": "male",
-   "normal": "87676d9e3c9c20bb83ad.mp3",
-   "slow": "87676d9e3c9c20bb83ad.slow.mp3"
+   "normal": "2bc0932214c40a98e9be.mp3",
+   "slow": "2bc0932214c40a98e9be.slow.mp3"
   },
-  "저는 계란을 좋아해요.": {
+  "계란은 완전히 익혀 주세요.": {
    "voice": "male",
-   "normal": "4e12b84b418f471162ac.mp3",
-   "slow": "4e12b84b418f471162ac.slow.mp3"
+   "normal": "b3b62744511f261fd4be.mp3",
+   "slow": "b3b62744511f261fd4be.slow.mp3"
   },
-  "저는 생선을 좋아해요.": {
+  "이 생선은 가시가 많아요?": {
    "voice": "male",
-   "normal": "c1f359597f55df9ddcdf.mp3",
-   "slow": "c1f359597f55df9ddcdf.slow.mp3"
+   "normal": "2447a79f43beb02a28d8.mp3",
+   "slow": "2447a79f43beb02a28d8.slow.mp3"
   },
-  "저는 소금을 좋아해요.": {
+  "국에 소금을 조금만 넣어 보세요.": {
    "voice": "male",
-   "normal": "6e910c225ab2031737af.mp3",
-   "slow": "6e910c225ab2031737af.slow.mp3"
+   "normal": "6c1718627b3467cb26d0.mp3",
+   "slow": "6c1718627b3467cb26d0.slow.mp3"
   },
-  "저는 빵을 좋아해요.": {
+  "이 빵은 오늘 아침에 구우셨어요?": {
    "voice": "male",
-   "normal": "0866fb60716342f55d16.mp3",
-   "slow": "0866fb60716342f55d16.slow.mp3"
+   "normal": "3065b7c0c4867e26e6a5.mp3",
+   "slow": "3065b7c0c4867e26e6a5.slow.mp3"
   },
-  "사과 한 개만 주세요.": {
+  "사과 세 개에 얼마예요?": {
    "voice": "male",
-   "normal": "995c0d04dcca61be85df.mp3",
-   "slow": "995c0d04dcca61be85df.slow.mp3"
+   "normal": "56ff594a445faea9e388.mp3",
+   "slow": "56ff594a445faea9e388.slow.mp3"
   },
-  "딸기 한 개만 주세요.": {
+  "딸기 한 팩 주세요.": {
    "voice": "male",
-   "normal": "14e73063070f12f5607e.mp3",
-   "slow": "14e73063070f12f5607e.slow.mp3"
+   "normal": "4a3f1d58031194ebbfb6.mp3",
+   "slow": "4a3f1d58031194ebbfb6.slow.mp3"
   },
-  "복숭아 한 개만 주세요.": {
+  "오늘 먹을 건데 잘 익은 복숭아로 골라 주세요.": {
    "voice": "male",
-   "normal": "5e41733eb58595416652.mp3",
-   "slow": "5e41733eb58595416652.slow.mp3"
+   "normal": "2f76b9921127ddad89ea.mp3",
+   "slow": "2f76b9921127ddad89ea.slow.mp3"
   },
-  "바나나 한 개만 주세요.": {
+  "바나나 한 송이를 사서 친구들과 나눴어요.": {
    "voice": "male",
-   "normal": "2e81e0e14f5ce9a0cd13.mp3",
-   "slow": "2e81e0e14f5ce9a0cd13.slow.mp3"
+   "normal": "abb71145403ffbc54fdb.mp3",
+   "slow": "abb71145403ffbc54fdb.slow.mp3"
   },
-  "감 한 개만 주세요.": {
+  "이 감은 떫지 않아요?": {
    "voice": "male",
-   "normal": "0c7734343598028368c9.mp3",
-   "slow": "0c7734343598028368c9.slow.mp3"
+   "normal": "915e13e602528e1d26da.mp3",
+   "slow": "915e13e602528e1d26da.slow.mp3"
   },
-  "귤 한 개만 주세요.": {
+  "제주도에서 온 귤이 정말 달아요.": {
    "voice": "male",
-   "normal": "887e7ea6d4aea1bee0a4.mp3",
-   "slow": "887e7ea6d4aea1bee0a4.slow.mp3"
+   "normal": "eedc1887cbfe172914fc.mp3",
+   "slow": "eedc1887cbfe172914fc.slow.mp3"
   },
-  "수박 한 개만 주세요.": {
+  "수박 반 통만 살 수 있어요?": {
    "voice": "male",
-   "normal": "4c6ad1a103975fab2917.mp3",
-   "slow": "4c6ad1a103975fab2917.slow.mp3"
+   "normal": "8bfb6aba81cb0fc987e9.mp3",
+   "slow": "8bfb6aba81cb0fc987e9.slow.mp3"
   },
-  "배 한 개만 주세요.": {
+  "한국 배는 크고 아삭해요.": {
    "voice": "male",
-   "normal": "b111413598da685f7961.mp3",
-   "slow": "b111413598da685f7961.slow.mp3"
+   "normal": "b3def2ad0d896985a14c.mp3",
+   "slow": "b3def2ad0d896985a14c.slow.mp3"
   },
-  "토마토 한 개만 주세요.": {
+  "토마토는 한 상자에 얼마예요?": {
    "voice": "male",
-   "normal": "3d0163b1ef6045d8ae70.mp3",
-   "slow": "3d0163b1ef6045d8ae70.slow.mp3"
+   "normal": "389a8069518499db764a.mp3",
+   "slow": "389a8069518499db764a.slow.mp3"
   },
-  "오이 한 개만 주세요.": {
+  "김밥에 오이는 빼 주세요.": {
    "voice": "male",
-   "normal": "affbe37d5eb6e2a74b91.mp3",
-   "slow": "affbe37d5eb6e2a74b91.slow.mp3"
+   "normal": "6bec670d927a710c419d.mp3",
+   "slow": "6bec670d927a710c419d.slow.mp3"
   },
-  "여기서 도시락도 팔아요?": {
+  "이 도시락 좀 데워 주시겠어요?": {
    "voice": "male",
-   "normal": "dd06803e2d34f8408f66.mp3",
-   "slow": "dd06803e2d34f8408f66.slow.mp3"
+   "normal": "72644b08b31042a3ccad.mp3",
+   "slow": "72644b08b31042a3ccad.slow.mp3"
   },
-  "여기서 삼각김밥도 팔아요?": {
+  "아침에 편의점에서 삼각김밥 두 개를 샀어요.": {
    "voice": "male",
-   "normal": "6a315a5cf5b7cd5acf8d.mp3",
-   "slow": "6a315a5cf5b7cd5acf8d.slow.mp3"
+   "normal": "1fa7ff4c850d2776973c.mp3",
+   "slow": "1fa7ff4c850d2776973c.slow.mp3"
   },
-  "여기서 컵라면도 팔아요?": {
+  "컵라면에 물을 어디까지 부어요?": {
    "voice": "male",
-   "normal": "a3140e87e430e361c245.mp3",
-   "slow": "a3140e87e430e361c245.slow.mp3"
+   "normal": "65859f218c0ed9426c58.mp3",
+   "slow": "65859f218c0ed9426c58.slow.mp3"
   },
-  "여기서 과자도 팔아요?": {
+  "한국 과자 중에 뭐가 제일 맛있어요?": {
    "voice": "male",
-   "normal": "6596dfe5037a7c0ed1bc.mp3",
-   "slow": "6596dfe5037a7c0ed1bc.slow.mp3"
+   "normal": "90c996915ea388266b80.mp3",
+   "slow": "90c996915ea388266b80.slow.mp3"
   },
-  "여기서 초콜릿도 팔아요?": {
+  "이 초콜릿에 견과류가 들어 있어요?": {
    "voice": "male",
-   "normal": "5d24b12184b3b05ab556.mp3",
-   "slow": "5d24b12184b3b05ab556.slow.mp3"
+   "normal": "3edba17c6933c3f12824.mp3",
+   "slow": "3edba17c6933c3f12824.slow.mp3"
   },
-  "여기서 껌도 팔아요?": {
+  "비행기를 타기 전에 껌을 샀어요.": {
    "voice": "male",
-   "normal": "0ac12542df92e481489d.mp3",
-   "slow": "0ac12542df92e481489d.slow.mp3"
+   "normal": "8294a7a8d8b296ffcefd.mp3",
+   "slow": "8294a7a8d8b296ffcefd.slow.mp3"
   },
-  "여기서 아이스크림도 팔아요?": {
+  "녹차 맛 아이스크림 하나 주세요.": {
    "voice": "male",
-   "normal": "59298a11c6a48bbf169b.mp3",
-   "slow": "59298a11c6a48bbf169b.slow.mp3"
+   "normal": "8b1d3ea66151e4a554d3.mp3",
+   "slow": "8b1d3ea66151e4a554d3.slow.mp3"
   },
-  "여기서 생수도 팔아요?": {
+  "작은 생수 두 병 주세요.": {
    "voice": "male",
-   "normal": "89eb1ecc8f2b78cfcefc.mp3",
-   "slow": "89eb1ecc8f2b78cfcefc.slow.mp3"
+   "normal": "52a51054b1f2b296ca10.mp3",
+   "slow": "52a51054b1f2b296ca10.slow.mp3"
   },
-  "여기서 탄산수도 팔아요?": {
+  "탄산수에 레몬 한 조각만 넣어 주세요.": {
    "voice": "male",
-   "normal": "e0727fe8368da3e8e00f.mp3",
-   "slow": "e0727fe8368da3e8e00f.slow.mp3"
+   "normal": "441a2b2d1d2de147a306.mp3",
+   "slow": "441a2b2d1d2de147a306.slow.mp3"
   },
-  "여기서 맥주도 팔아요?": {
+  "맥주 한 잔 더 하실래요?": {
    "voice": "male",
-   "normal": "51540b6b098e324170fa.mp3",
-   "slow": "51540b6b098e324170fa.slow.mp3"
+   "normal": "1949e4bd59cb0331d1b8.mp3",
+   "slow": "1949e4bd59cb0331d1b8.slow.mp3"
   },
-  "우산 어디에 있어요?": {
+  "지하철에 우산을 두고 내렸어요.": {
    "voice": "male",
-   "normal": "c1711ca15ade912c0687.mp3",
-   "slow": "c1711ca15ade912c0687.slow.mp3"
+   "normal": "72e4895d2f3e4d0b6a12.mp3",
+   "slow": "72e4895d2f3e4d0b6a12.slow.mp3"
   },
-  "마스크 어디에 있어요?": {
+  "마스크 한 장만 살 수 있어요?": {
    "voice": "male",
-   "normal": "7a6719452948bd14d858.mp3",
-   "slow": "7a6719452948bd14d858.slow.mp3"
+   "normal": "27afbecb70bc3f37e58b.mp3",
+   "slow": "27afbecb70bc3f37e58b.slow.mp3"
   },
-  "물티슈 어디에 있어요?": {
+  "물티슈로 테이블을 닦았어요.": {
    "voice": "male",
-   "normal": "41939a327b3f8a3e3140.mp3",
-   "slow": "41939a327b3f8a3e3140.slow.mp3"
+   "normal": "d86e0fd86fe215d9b054.mp3",
+   "slow": "d86e0fd86fe215d9b054.slow.mp3"
   },
-  "휴지 어디에 있어요?": {
+  "화장실에 휴지가 없어요.": {
    "voice": "male",
-   "normal": "2b7c481f7dfc45e3d2f1.mp3",
-   "slow": "2b7c481f7dfc45e3d2f1.slow.mp3"
+   "normal": "a9c0023bd3445f63e997.mp3",
+   "slow": "a9c0023bd3445f63e997.slow.mp3"
   },
-  "건전지 어디에 있어요?": {
+  "이 리모컨에는 어떤 건전지가 들어가요?": {
    "voice": "male",
-   "normal": "87007ff9f6e6a8351068.mp3",
-   "slow": "87007ff9f6e6a8351068.slow.mp3"
+   "normal": "39cd9737501ce7a9d066.mp3",
+   "slow": "39cd9737501ce7a9d066.slow.mp3"
   },
-  "충전기 어디에 있어요?": {
+  "휴대폰 충전기 좀 빌릴 수 있을까요?": {
    "voice": "male",
-   "normal": "7813df36f84e08efc7f2.mp3",
-   "slow": "7813df36f84e08efc7f2.slow.mp3"
+   "normal": "cbe52f78f6f18cbd42d8.mp3",
+   "slow": "cbe52f78f6f18cbd42d8.slow.mp3"
   },
-  "비누 어디에 있어요?": {
+  "세면대 옆에 비누가 있어요.": {
    "voice": "male",
-   "normal": "e6719ec02f1dd865267a.mp3",
-   "slow": "e6719ec02f1dd865267a.slow.mp3"
+   "normal": "d36a2b0d3564e59e02f3.mp3",
+   "slow": "d36a2b0d3564e59e02f3.slow.mp3"
   },
-  "칫솔 어디에 있어요?": {
+  "칫솔을 집에 두고 와서 하나 샀어요.": {
    "voice": "male",
-   "normal": "33229d865c62541342ee.mp3",
-   "slow": "33229d865c62541342ee.slow.mp3"
+   "normal": "eb8c61a69d000828717c.mp3",
+   "slow": "eb8c61a69d000828717c.slow.mp3"
   },
-  "치약 어디에 있어요?": {
+  "여행용 치약은 어디에 있어요?": {
    "voice": "male",
-   "normal": "55882c7a892a475e707a.mp3",
-   "slow": "55882c7a892a475e707a.slow.mp3"
+   "normal": "c1d4882fadb4a1d14a9d.mp3",
+   "slow": "c1d4882fadb4a1d14a9d.slow.mp3"
   },
-  "샴푸 어디에 있어요?": {
+  "샴푸랑 린스가 따로 있어요?": {
    "voice": "male",
-   "normal": "ce73a765a3d4a1949b09.mp3",
-   "slow": "ce73a765a3d4a1949b09.slow.mp3"
+   "normal": "f7378ba66e785c979d32.mp3",
+   "slow": "f7378ba66e785c979d32.slow.mp3"
   },
-  "공항까지 가 주세요.": {
+  "공항까지 택시로 얼마나 걸려요?": {
    "voice": "male",
-   "normal": "b923f60a5e36f82f35c0.mp3",
-   "slow": "b923f60a5e36f82f35c0.slow.mp3"
+   "normal": "509fc7876c5616249c64.mp3",
+   "slow": "509fc7876c5616249c64.slow.mp3"
   },
-  "호텔까지 가 주세요.": {
+  "이 호텔 정문 앞에 세워 주세요.": {
    "voice": "male",
-   "normal": "319f3297e6cb24d1f4a9.mp3",
-   "slow": "319f3297e6cb24d1f4a9.slow.mp3"
+   "normal": "970406f0725fbc096176.mp3",
+   "slow": "970406f0725fbc096176.slow.mp3"
   },
-  "병원까지 가 주세요.": {
+  "가까운 병원으로 가 주세요.": {
    "voice": "male",
-   "normal": "43de8a874ce625fb7125.mp3",
-   "slow": "43de8a874ce625fb7125.slow.mp3"
+   "normal": "17c66cbc84c62d5c1f19.mp3",
+   "slow": "17c66cbc84c62d5c1f19.slow.mp3"
   },
-  "백화점까지 가 주세요.": {
+  "백화점 앞에서 친구를 만나기로 했어요.": {
    "voice": "male",
-   "normal": "896f698a3447bfc61d35.mp3",
-   "slow": "896f698a3447bfc61d35.slow.mp3"
+   "normal": "0dea613ee61024a3cfb5.mp3",
+   "slow": "0dea613ee61024a3cfb5.slow.mp3"
   },
-  "은행까지 가 주세요.": {
+  "이 근처에 환전할 수 있는 은행이 있어요?": {
    "voice": "male",
-   "normal": "ac2c5bf3390bf499460d.mp3",
-   "slow": "ac2c5bf3390bf499460d.slow.mp3"
+   "normal": "e5d6542069c12da4dbc7.mp3",
+   "slow": "e5d6542069c12da4dbc7.slow.mp3"
   },
-  "우체국까지 가 주세요.": {
+  "우체국에서 집으로 엽서를 보냈어요.": {
    "voice": "male",
-   "normal": "540d20b9fb30484ba3ac.mp3",
-   "slow": "540d20b9fb30484ba3ac.slow.mp3"
+   "normal": "df1c85da4f4b2101040e.mp3",
+   "slow": "df1c85da4f4b2101040e.slow.mp3"
   },
-  "경찰서까지 가 주세요.": {
+  "지갑을 잃어버려서 경찰서에 갔어요.": {
    "voice": "male",
-   "normal": "2a9c296cb482b870aa8d.mp3",
-   "slow": "2a9c296cb482b870aa8d.slow.mp3"
+   "normal": "692c98c891ab790c56c7.mp3",
+   "slow": "692c98c891ab790c56c7.slow.mp3"
   },
-  "버스 정류장까지 가 주세요.": {
+  "공항 가는 버스 정류장이 어디예요?": {
    "voice": "male",
-   "normal": "1d0139ab1deec8f0e4bf.mp3",
-   "slow": "1d0139ab1deec8f0e4bf.slow.mp3"
+   "normal": "9e2149a6ec108204c2ef.mp3",
+   "slow": "9e2149a6ec108204c2ef.slow.mp3"
   },
-  "터미널까지 가 주세요.": {
+  "어느 터미널에서 내리면 돼요?": {
    "voice": "male",
-   "normal": "d9800f02ab84dd33ae0b.mp3",
-   "slow": "d9800f02ab84dd33ae0b.slow.mp3"
+   "normal": "cb6c2b71345d610bca65.mp3",
+   "slow": "cb6c2b71345d610bca65.slow.mp3"
   },
-  "기차역까지 가 주세요.": {
+  "기차역까지 걸어서 갈 수 있어요?": {
    "voice": "male",
-   "normal": "40d7a0a161278c0dd2de.mp3",
-   "slow": "40d7a0a161278c0dd2de.slow.mp3"
+   "normal": "2108fecfeed4a787aa2a.mp3",
+   "slow": "2108fecfeed4a787aa2a.slow.mp3"
   },
-  "사거리에서 내려 주세요.": {
+  "다음 사거리에서 오른쪽으로 가 주세요.": {
    "voice": "male",
-   "normal": "9fb6481c2e6dd3f1df8d.mp3",
-   "slow": "9fb6481c2e6dd3f1df8d.slow.mp3"
+   "normal": "c20bdb8fe6c2ca3cf681.mp3",
+   "slow": "c20bdb8fe6c2ca3cf681.slow.mp3"
   },
-  "횡단보도에서 내려 주세요.": {
+  "횡단보도를 건너면 바로 약국이 보여요.": {
    "voice": "male",
-   "normal": "1e1f9a99b540dc8339ad.mp3",
-   "slow": "1e1f9a99b540dc8339ad.slow.mp3"
+   "normal": "0ab306054cfd99280fc4.mp3",
+   "slow": "0ab306054cfd99280fc4.slow.mp3"
   },
-  "신호등 앞에서 내려 주세요.": {
+  "저기 신호등 앞에서 내려 주세요.": {
    "voice": "male",
-   "normal": "9ce864203489a7209b66.mp3",
-   "slow": "9ce864203489a7209b66.slow.mp3"
+   "normal": "94be271fc4ead2f2841b.mp3",
+   "slow": "94be271fc4ead2f2841b.slow.mp3"
   },
-  "정문에서 내려 주세요.": {
+  "정문이 닫혀 있어서 옆으로 돌아갔어요.": {
    "voice": "male",
-   "normal": "a2e2cd8db3c89fb369e6.mp3",
-   "slow": "a2e2cd8db3c89fb369e6.slow.mp3"
+   "normal": "2a1b4f0b42bafc3c0849.mp3",
+   "slow": "2a1b4f0b42bafc3c0849.slow.mp3"
   },
-  "후문에서 내려 주세요.": {
+  "택시가 후문에서 기다리고 있어요.": {
    "voice": "male",
-   "normal": "c7e3fbc0527522040a54.mp3",
-   "slow": "c7e3fbc0527522040a54.slow.mp3"
+   "normal": "1095318197be82361a05.mp3",
+   "slow": "1095318197be82361a05.slow.mp3"
   },
-  "입구에서 내려 주세요.": {
+  "지하철역 입구에서 뵐게요.": {
    "voice": "male",
-   "normal": "11c1c4fc68156a898438.mp3",
-   "slow": "11c1c4fc68156a898438.slow.mp3"
+   "normal": "9c7471c08e0da93226e2.mp3",
+   "slow": "9c7471c08e0da93226e2.slow.mp3"
   },
-  "건너편에서 내려 주세요.": {
+  "길 건너편에 편의점이 하나 있어요.": {
    "voice": "male",
-   "normal": "558877bba52862e9235f.mp3",
-   "slow": "558877bba52862e9235f.slow.mp3"
+   "normal": "32ae7a39cfe41e5e29c0.mp3",
+   "slow": "32ae7a39cfe41e5e29c0.slow.mp3"
   },
-  "모퉁이에서 내려 주세요.": {
+  "모퉁이를 돌면 카페가 나와요.": {
    "voice": "male",
-   "normal": "9625a2382fb913b2c378.mp3",
-   "slow": "9625a2382fb913b2c378.slow.mp3"
+   "normal": "931b16701b8b05dd9822.mp3",
+   "slow": "931b16701b8b05dd9822.slow.mp3"
   },
-  "주차장에서 내려 주세요.": {
+  "주차장에 자리가 남아 있어요?": {
    "voice": "male",
-   "normal": "e3fcefea1269356245d6.mp3",
-   "slow": "e3fcefea1269356245d6.slow.mp3"
+   "normal": "7e898c8389d71df216f0.mp3",
+   "slow": "7e898c8389d71df216f0.slow.mp3"
   },
-  "큰길에서 내려 주세요.": {
+  "골목 말고 큰길로 가 주세요.": {
    "voice": "male",
-   "normal": "d609addc1fb29a9564fb.mp3",
-   "slow": "d609addc1fb29a9564fb.slow.mp3"
+   "normal": "123a6e0a63b68764ed8b.mp3",
+   "slow": "123a6e0a63b68764ed8b.slow.mp3"
   },
-  "승강장 어디예요?": {
+  "부산행 열차는 몇 번 승강장에서 타요?": {
    "voice": "male",
-   "normal": "1b0eab744f7c2be6c120.mp3",
-   "slow": "1b0eab744f7c2be6c120.slow.mp3"
+   "normal": "a2eeb9b0be777eb5b057.mp3",
+   "slow": "a2eeb9b0be777eb5b057.slow.mp3"
   },
-  "개찰구 어디예요?": {
+  "개찰구에서 교통카드가 안 찍혀요.": {
    "voice": "male",
-   "normal": "2c9d6d970d5d1c0c65ce.mp3",
-   "slow": "2c9d6d970d5d1c0c65ce.slow.mp3"
+   "normal": "689ac888ccfe92c12316.mp3",
+   "slow": "689ac888ccfe92c12316.slow.mp3"
   },
-  "매표소 어디예요?": {
+  "현장 표는 저쪽 매표소에서 사세요.": {
    "voice": "male",
-   "normal": "bb572a13a88af6d096e2.mp3",
-   "slow": "bb572a13a88af6d096e2.slow.mp3"
+   "normal": "ec7adc5294006858ff6a.mp3",
+   "slow": "ec7adc5294006858ff6a.slow.mp3"
   },
-  "계단 어디예요?": {
+  "짐이 많아서 계단으로 올라가기 힘들어요.": {
    "voice": "male",
-   "normal": "80aec2d74f6012e990bb.mp3",
-   "slow": "80aec2d74f6012e990bb.slow.mp3"
+   "normal": "a5b8e8d41de0ce96bf4a.mp3",
+   "slow": "a5b8e8d41de0ce96bf4a.slow.mp3"
   },
-  "에스컬레이터 어디예요?": {
+  "에스컬레이터를 타고 한 층 내려가세요.": {
    "voice": "male",
-   "normal": "fd5933779cf98ac34b19.mp3",
-   "slow": "fd5933779cf98ac34b19.slow.mp3"
+   "normal": "7657c8573f0e88ba0718.mp3",
+   "slow": "7657c8573f0e88ba0718.slow.mp3"
   },
-  "안내소 어디예요?": {
+  "안내소에서 한국어 지도를 받았어요.": {
    "voice": "male",
-   "normal": "75777e61788cabc329f3.mp3",
-   "slow": "75777e61788cabc329f3.slow.mp3"
+   "normal": "f10ee07167717ee35291.mp3",
+   "slow": "f10ee07167717ee35291.slow.mp3"
   },
-  "보관함 어디예요?": {
+  "이 보관함에 큰 가방도 들어가요?": {
    "voice": "male",
-   "normal": "35be2b507d3f6e638ec5.mp3",
-   "slow": "35be2b507d3f6e638ec5.slow.mp3"
+   "normal": "cf432d77305ed773d053.mp3",
+   "slow": "cf432d77305ed773d053.slow.mp3"
   },
-  "환승역 어디예요?": {
+  "다음 역이 환승역이에요?": {
    "voice": "male",
-   "normal": "b9aff9e9b6eecee5ca72.mp3",
-   "slow": "b9aff9e9b6eecee5ca72.slow.mp3"
+   "normal": "d42f4722fed07ae2bb13.mp3",
+   "slow": "d42f4722fed07ae2bb13.slow.mp3"
   },
-  "종점 어디예요?": {
+  "이 버스는 종점까지 얼마나 걸려요?": {
    "voice": "male",
-   "normal": "141f670e1333c6237170.mp3",
-   "slow": "141f670e1333c6237170.slow.mp3"
+   "normal": "3ed2d2ca2447bf9e4580.mp3",
+   "slow": "3ed2d2ca2447bf9e4580.slow.mp3"
   },
-  "택시 승강장 어디예요?": {
+  "택시 승강장은 몇 번 출구 쪽이에요?": {
    "voice": "male",
-   "normal": "2589e9a4a3cf6cadf510.mp3",
-   "slow": "2589e9a4a3cf6cadf510.slow.mp3"
+   "normal": "35504afb20ba6dedf19a.mp3",
+   "slow": "35504afb20ba6dedf19a.slow.mp3"
   },
-  "수건 있어요?": {
+  "수건 두 장 더 주실 수 있어요?": {
    "voice": "male",
-   "normal": "b5b47c3ea62334558d6a.mp3",
-   "slow": "b5b47c3ea62334558d6a.slow.mp3"
+   "normal": "be450bf69119c3c82829.mp3",
+   "slow": "be450bf69119c3c82829.slow.mp3"
   },
-  "베개 있어요?": {
+  "조금 낮은 베개로 바꿔 주세요.": {
    "voice": "male",
-   "normal": "8f9df34511f255a355a7.mp3",
-   "slow": "8f9df34511f255a355a7.slow.mp3"
+   "normal": "fa63028d3e55cc66e440.mp3",
+   "slow": "fa63028d3e55cc66e440.slow.mp3"
   },
-  "이불 있어요?": {
+  "밤에 추워서 이불을 하나 더 부탁했어요.": {
    "voice": "male",
-   "normal": "41c6a6a974a2a15363ec.mp3",
-   "slow": "41c6a6a974a2a15363ec.slow.mp3"
+   "normal": "53d32adc11b6568390e2.mp3",
+   "slow": "53d32adc11b6568390e2.slow.mp3"
   },
-  "침대 있어요?": {
+  "침대가 두 개 있는 방으로 바꿀 수 있을까요?": {
    "voice": "male",
-   "normal": "2fd05abb957f10c02c23.mp3",
-   "slow": "2fd05abb957f10c02c23.slow.mp3"
+   "normal": "7e580a637cfd539e5cad.mp3",
+   "slow": "7e580a637cfd539e5cad.slow.mp3"
   },
-  "냉장고 있어요?": {
+  "냉장고에 있는 물은 무료예요?": {
    "voice": "male",
-   "normal": "04db0e6578bea0978765.mp3",
-   "slow": "04db0e6578bea0978765.slow.mp3"
+   "normal": "36f633d66393b0e7c10d.mp3",
+   "slow": "36f633d66393b0e7c10d.slow.mp3"
   },
-  "세탁기 있어요?": {
+  "세탁기는 몇 층에 있어요?": {
    "voice": "male",
-   "normal": "fa1ddba5f877d856d4ec.mp3",
-   "slow": "fa1ddba5f877d856d4ec.slow.mp3"
+   "normal": "eaa72388295c18259b40.mp3",
+   "slow": "eaa72388295c18259b40.slow.mp3"
   },
-  "드라이기 있어요?": {
+  "방에 있는 드라이기가 안 돼요.": {
    "voice": "male",
-   "normal": "2e18d3b879270e72d2fb.mp3",
-   "slow": "2e18d3b879270e72d2fb.slow.mp3"
+   "normal": "4b0a8845836744ed02e7.mp3",
+   "slow": "4b0a8845836744ed02e7.slow.mp3"
   },
-  "옷걸이 있어요?": {
+  "옷걸이 몇 개만 더 가져다주세요.": {
    "voice": "male",
-   "normal": "81cfc4274ce017ff23e4.mp3",
-   "slow": "81cfc4274ce017ff23e4.slow.mp3"
+   "normal": "caa6f8d31521374cbf1a.mp3",
+   "slow": "caa6f8d31521374cbf1a.slow.mp3"
   },
-  "열쇠 있어요?": {
+  "방 열쇠를 안에 두고 나왔어요.": {
    "voice": "male",
-   "normal": "10b1ca6dc387654b5286.mp3",
-   "slow": "10b1ca6dc387654b5286.slow.mp3"
+   "normal": "1de1f8ec7061ab71c54e.mp3",
+   "slow": "1de1f8ec7061ab71c54e.slow.mp3"
   },
-  "콘센트 있어요?": {
+  "침대 옆에 콘센트가 있나요?": {
    "voice": "male",
-   "normal": "fde0f76b3713d1ffec2e.mp3",
-   "slow": "fde0f76b3713d1ffec2e.slow.mp3"
+   "normal": "8ea55f0a5afa6d38dc1c.mp3",
+   "slow": "8ea55f0a5afa6d38dc1c.slow.mp3"
   },
-  "머리 쪽이 아파요.": {
+  "머리가 아파요.": {
    "voice": "male",
-   "normal": "605f21effd9d8a4024fe.mp3",
-   "slow": "605f21effd9d8a4024fe.slow.mp3"
+   "normal": "906c0ece75f5c06296a7.mp3",
+   "slow": "906c0ece75f5c06296a7.slow.mp3"
   },
-  "목 쪽이 아파요.": {
+  "목이 아파요.": {
    "voice": "male",
-   "normal": "423c4bf632a08aa3ce82.mp3",
-   "slow": "423c4bf632a08aa3ce82.slow.mp3"
+   "normal": "c4e053f52a5c0aef49ef.mp3",
+   "slow": "c4e053f52a5c0aef49ef.slow.mp3"
   },
-  "어깨 쪽이 아파요.": {
+  "가방을 오래 메고 다녔더니 어깨가 아파요.": {
    "voice": "male",
-   "normal": "978c0863d0e07ab0a12c.mp3",
-   "slow": "978c0863d0e07ab0a12c.slow.mp3"
+   "normal": "e5e11d119e40e47f00be.mp3",
+   "slow": "e5e11d119e40e47f00be.slow.mp3"
   },
-  "허리 쪽이 아파요.": {
+  "비행기에 오래 앉아 있어서 허리가 뻐근해요.": {
    "voice": "male",
-   "normal": "f6d1ed7fdff74c180dfe.mp3",
-   "slow": "f6d1ed7fdff74c180dfe.slow.mp3"
+   "normal": "d70d2fdb6a3bd00e9505.mp3",
+   "slow": "d70d2fdb6a3bd00e9505.slow.mp3"
   },
-  "무릎 쪽이 아파요.": {
+  "계단을 내려갈 때 무릎이 아파요.": {
    "voice": "male",
-   "normal": "82b763ba8ef42ec3badd.mp3",
-   "slow": "82b763ba8ef42ec3badd.slow.mp3"
+   "normal": "d01a75ad48a87e919632.mp3",
+   "slow": "d01a75ad48a87e919632.slow.mp3"
   },
-  "발목 쪽이 아파요.": {
+  "길을 걷다가 발목을 삐었어요.": {
    "voice": "male",
-   "normal": "f6381f80cdf014d0cf4a.mp3",
-   "slow": "f6381f80cdf014d0cf4a.slow.mp3"
+   "normal": "c9832ad177fd5e7becb0.mp3",
+   "slow": "c9832ad177fd5e7becb0.slow.mp3"
   },
-  "팔 쪽이 아파요.": {
+  "오른팔이 잘 안 올라가요.": {
    "voice": "male",
-   "normal": "6f4a2a4f436eec4943db.mp3",
-   "slow": "6f4a2a4f436eec4943db.slow.mp3"
+   "normal": "fc843bbe038028135438.mp3",
+   "slow": "fc843bbe038028135438.slow.mp3"
   },
-  "손목 쪽이 아파요.": {
+  "손목이 조금 부었어요.": {
    "voice": "male",
-   "normal": "1dff3deb8d75d60dc1b2.mp3",
-   "slow": "1dff3deb8d75d60dc1b2.slow.mp3"
+   "normal": "060dcca5cebb82c6bd1b.mp3",
+   "slow": "060dcca5cebb82c6bd1b.slow.mp3"
   },
-  "귀 쪽이 아파요.": {
+  "비행기에서 내린 뒤로 귀가 먹먹해요.": {
    "voice": "male",
-   "normal": "d0825bc6b092c80eecc0.mp3",
-   "slow": "d0825bc6b092c80eecc0.slow.mp3"
+   "normal": "e6b720fdd21339576925.mp3",
+   "slow": "e6b720fdd21339576925.slow.mp3"
   },
-  "눈 쪽이 아파요.": {
+  "눈이 아파요.": {
    "voice": "male",
-   "normal": "688905c3ea70b231f1e6.mp3",
-   "slow": "688905c3ea70b231f1e6.slow.mp3"
+   "normal": "1286b46df29961269b6b.mp3",
+   "slow": "1286b46df29961269b6b.slow.mp3"
   },
-  "약 좀 보여 주세요.": {
+  "이 약은 언제 먹으면 돼요?": {
    "voice": "male",
-   "normal": "77a609c7db4c105ef17b.mp3",
-   "slow": "77a609c7db4c105ef17b.slow.mp3"
+   "normal": "1ec6d9259acd911804cd.mp3",
+   "slow": "1ec6d9259acd911804cd.slow.mp3"
   },
-  "감기약 좀 보여 주세요.": {
+  "졸리지 않는 감기약이 있나요?": {
    "voice": "male",
-   "normal": "d3f920417ff9d7446f25.mp3",
-   "slow": "d3f920417ff9d7446f25.slow.mp3"
+   "normal": "376b33d225eac3addf29.mp3",
+   "slow": "376b33d225eac3addf29.slow.mp3"
   },
-  "소화제 좀 보여 주세요.": {
+  "소화제를 찾고 있어요.": {
    "voice": "male",
-   "normal": "6fc976ddca538a3fd960.mp3",
-   "slow": "6fc976ddca538a3fd960.slow.mp3"
+   "normal": "617ce394b3aa612006f4.mp3",
+   "slow": "617ce394b3aa612006f4.slow.mp3"
   },
-  "진통제 좀 보여 주세요.": {
+  "이 진통제는 처방전이 필요해요?": {
    "voice": "male",
-   "normal": "0cd897e57662fc75e945.mp3",
-   "slow": "0cd897e57662fc75e945.slow.mp3"
+   "normal": "68dd120a36502dac4029.mp3",
+   "slow": "68dd120a36502dac4029.slow.mp3"
   },
-  "반창고 좀 보여 주세요.": {
+  "손가락에 붙일 작은 반창고가 필요해요.": {
    "voice": "male",
-   "normal": "30a31b4a4ab93052c5f2.mp3",
-   "slow": "30a31b4a4ab93052c5f2.slow.mp3"
+   "normal": "3da1209df586ae3b5c95.mp3",
+   "slow": "3da1209df586ae3b5c95.slow.mp3"
   },
-  "연고 좀 보여 주세요.": {
+  "이 연고는 어떻게 발라요?": {
    "voice": "male",
-   "normal": "1b12daec40600eccdb6e.mp3",
-   "slow": "1b12daec40600eccdb6e.slow.mp3"
+   "normal": "03df8299889b00087e4b.mp3",
+   "slow": "03df8299889b00087e4b.slow.mp3"
   },
-  "체온계 좀 보여 주세요.": {
+  "체온계를 빌릴 수 있을까요?": {
    "voice": "male",
-   "normal": "e4eb2786bce0c4981d23.mp3",
-   "slow": "e4eb2786bce0c4981d23.slow.mp3"
+   "normal": "49104f77807440ecb248.mp3",
+   "slow": "49104f77807440ecb248.slow.mp3"
   },
-  "처방전 좀 보여 주세요.": {
+  "처방전 여기 있어요.": {
    "voice": "male",
-   "normal": "afa94f511f0193a9f3d5.mp3",
-   "slow": "afa94f511f0193a9f3d5.slow.mp3"
+   "normal": "af82eb06b8eac689755e.mp3",
+   "slow": "af82eb06b8eac689755e.slow.mp3"
   },
-  "설명서 좀 보여 주세요.": {
+  "이 약의 설명서를 같이 주시겠어요?": {
    "voice": "male",
-   "normal": "f1b19ff3d80ad40250e7.mp3",
-   "slow": "f1b19ff3d80ad40250e7.slow.mp3"
+   "normal": "dbb6887ac96889d6af6a.mp3",
+   "slow": "dbb6887ac96889d6af6a.slow.mp3"
   },
-  "안약 좀 보여 주세요.": {
+  "렌즈를 끼고 쓸 수 있는 안약이 있어요?": {
    "voice": "male",
-   "normal": "3b25e119ca5df282d620.mp3",
-   "slow": "3b25e119ca5df282d620.slow.mp3"
+   "normal": "18dc8029639c32e4e6a9.mp3",
+   "slow": "18dc8029639c32e4e6a9.slow.mp3"
   },
-  "엄마한테 전화했어요.": {
+  "서울에 도착하자마자 엄마한테 전화했어요.": {
    "voice": "male",
-   "normal": "189f08bc7ec5c9ad75cc.mp3",
-   "slow": "189f08bc7ec5c9ad75cc.slow.mp3"
+   "normal": "b1e1e2443afd8e657789.mp3",
+   "slow": "b1e1e2443afd8e657789.slow.mp3"
   },
-  "아빠한테 전화했어요.": {
+  "아빠가 좋아하는 커피를 샀어요.": {
    "voice": "male",
-   "normal": "1811a5b5d29ea87efbc1.mp3",
-   "slow": "1811a5b5d29ea87efbc1.slow.mp3"
+   "normal": "e6169cbe8862db8da2b3.mp3",
+   "slow": "e6169cbe8862db8da2b3.slow.mp3"
   },
-  "할머니한테 전화했어요.": {
+  "할머니께 서울 사진을 보내 드렸어요.": {
    "voice": "male",
-   "normal": "6f60c43387e2fb4f020b.mp3",
-   "slow": "6f60c43387e2fb4f020b.slow.mp3"
+   "normal": "a2f567029417ba939594.mp3",
+   "slow": "a2f567029417ba939594.slow.mp3"
   },
-  "할아버지한테 전화했어요.": {
+  "할아버지랑 한강을 따라 걸었어요.": {
    "voice": "male",
-   "normal": "e504e88145c83a0bda8c.mp3",
-   "slow": "e504e88145c83a0bda8c.slow.mp3"
+   "normal": "7eeee7b7e51016ce2c8b.mp3",
+   "slow": "7eeee7b7e51016ce2c8b.slow.mp3"
   },
-  "동생한테 전화했어요.": {
+  "동생이 공항에 마중 나왔어요.": {
    "voice": "male",
-   "normal": "dbcbd1d08596fc5b7f5c.mp3",
-   "slow": "dbcbd1d08596fc5b7f5c.slow.mp3"
+   "normal": "e28b624ccf9a69579533.mp3",
+   "slow": "e28b624ccf9a69579533.slow.mp3"
   },
-  "친구한테 전화했어요.": {
+  "오랜만에 친구를 만나서 정말 반가웠어요.": {
    "voice": "male",
-   "normal": "767edb106d9e23dbec7e.mp3",
-   "slow": "767edb106d9e23dbec7e.slow.mp3"
+   "normal": "1570e17154080ae643b8.mp3",
+   "slow": "1570e17154080ae643b8.slow.mp3"
   },
-  "사촌한테 전화했어요.": {
+  "사촌이 맛있는 냉면집을 알려 줬어요.": {
    "voice": "male",
-   "normal": "6fc6d962c315e7fd0d83.mp3",
-   "slow": "6fc6d962c315e7fd0d83.slow.mp3"
+   "normal": "87085f11a1af5d0d7ca6.mp3",
+   "slow": "87085f11a1af5d0d7ca6.slow.mp3"
   },
-  "삼촌한테 전화했어요.": {
+  "삼촌 댁에서 하룻밤 잤어요.": {
    "voice": "male",
-   "normal": "e1bdb80c2b5e48a8cb24.mp3",
-   "slow": "e1bdb80c2b5e48a8cb24.slow.mp3"
+   "normal": "8a266eac38cbffb28a08.mp3",
+   "slow": "8a266eac38cbffb28a08.slow.mp3"
   },
-  "이모한테 전화했어요.": {
+  "이모랑 시장에 가서 과일을 샀어요.": {
    "voice": "male",
-   "normal": "c8690e42b25617d4cdf7.mp3",
-   "slow": "c8690e42b25617d4cdf7.slow.mp3"
+   "normal": "9a02ba40d34cb57b8d42.mp3",
+   "slow": "9a02ba40d34cb57b8d42.slow.mp3"
   },
-  "조카한테 전화했어요.": {
+  "조카한테 줄 선물을 고르고 있어요.": {
    "voice": "male",
-   "normal": "7af1e486024705fa2002.mp3",
-   "slow": "7af1e486024705fa2002.slow.mp3"
+   "normal": "beeb3aebe67e9af57c90.mp3",
+   "slow": "beeb3aebe67e9af57c90.slow.mp3"
+  },
+  "체크아웃은 몇 시까지예요?": {
+   "voice": "male",
+   "normal": "268bf0ea67cd977d6cd6.mp3",
+   "slow": "268bf0ea67cd977d6cd6.slow.mp3"
+  },
+  "체크인 전에 짐 보관이 가능할까요?": {
+   "voice": "male",
+   "normal": "eb6f92563fe6899d9b31.mp3",
+   "slow": "eb6f92563fe6899d9b31.slow.mp3"
+  },
+  "객실 요금에 조식이 포함돼 있나요?": {
+   "voice": "male",
+   "normal": "cfeba90366a7ab697c8b.mp3",
+   "slow": "cfeba90366a7ab697c8b.slow.mp3"
+  },
+  "와이파이 비밀번호를 알려 주세요.": {
+   "voice": "male",
+   "normal": "83545f19948999a6d29c.mp3",
+   "slow": "83545f19948999a6d29c.slow.mp3"
+  },
+  "프런트에 택시를 불러 달라고 했어요.": {
+   "voice": "male",
+   "normal": "13e0e51bfe198595ed4c.mp3",
+   "slow": "13e0e51bfe198595ed4c.slow.mp3"
+  },
+  "한강이 보이는 객실이 남아 있나요?": {
+   "voice": "male",
+   "normal": "d4c25a70e335b33953e7.mp3",
+   "slow": "d4c25a70e335b33953e7.slow.mp3"
+  },
+  "숙박을 하루 더 연장하고 싶어요.": {
+   "voice": "male",
+   "normal": "0a7f337a7c8e197040f9.mp3",
+   "slow": "0a7f337a7c8e197040f9.slow.mp3"
+  },
+  "서울역에서 부산 가는 KTX를 탔어요.": {
+   "voice": "male",
+   "normal": "00d70d1c150bc0823a1e.mp3",
+   "slow": "00d70d1c150bc0823a1e.slow.mp3"
+  },
+  "강릉까지 왕복으로 예매하고 싶어요.": {
+   "voice": "male",
+   "normal": "90dfc76f1bde6ab82901.mp3",
+   "slow": "90dfc76f1bde6ab82901.slow.mp3"
+  },
+  "대전까지 편도 한 장 주세요.": {
+   "voice": "male",
+   "normal": "7065a121151f635fdff5.mp3",
+   "slow": "7065a121151f635fdff5.slow.mp3"
+  },
+  "창가 쪽 좌석으로 바꿀 수 있나요?": {
+   "voice": "male",
+   "normal": "017c20c313a1298aa388.mp3",
+   "slow": "017c20c313a1298aa388.slow.mp3"
+  },
+  "출발 시간이 바뀌었어요.": {
+   "voice": "male",
+   "normal": "a1093f7a0f312049e7e8.mp3",
+   "slow": "a1093f7a0f312049e7e8.slow.mp3"
+  },
+  "서울역 도착 예정 시간이 언제예요?": {
+   "voice": "male",
+   "normal": "f7a62ea18576dc28e761.mp3",
+   "slow": "f7a62ea18576dc28e761.slow.mp3"
+  },
+  "공항에 가려고 첫차를 탔어요.": {
+   "voice": "male",
+   "normal": "1119ed75f57bf6bc586b.mp3",
+   "slow": "1119ed75f57bf6bc586b.slow.mp3"
+  },
+  "주말에는 운영 시간이 달라요?": {
+   "voice": "male",
+   "normal": "461b6c03446290d50580.mp3",
+   "slow": "461b6c03446290d50580.slow.mp3"
+  },
+  "오늘이 박물관 휴관일인 줄 몰랐어요.": {
+   "voice": "male",
+   "normal": "5ee77d9b055e88db453b.mp3",
+   "slow": "5ee77d9b055e88db453b.slow.mp3"
+  },
+  "인사동에서 가족에게 줄 기념품을 샀어요.": {
+   "voice": "male",
+   "normal": "3f422a219a5b90dc46c7.mp3",
+   "slow": "3f422a219a5b90dc46c7.slow.mp3"
+  },
+  "한강은 바람이 불어서 더 추워요.": {
+   "voice": "male",
+   "normal": "cff18552017eea6b7bc5.mp3",
+   "slow": "cff18552017eea6b7bc5.slow.mp3"
+  },
+  "오늘은 미세먼지가 심해서 실내에 있을 거예요.": {
+   "voice": "male",
+   "normal": "2a685da7412a7ac17d46.mp3",
+   "slow": "2a685da7412a7ac17d46.slow.mp3"
+  },
+  "서울에 눈이 오면 사진을 찍고 싶어요.": {
+   "voice": "male",
+   "normal": "89feb6f9226001df5e7a.mp3",
+   "slow": "89feb6f9226001df5e7a.slow.mp3"
+  },
+  "대박! 여기서 서울이 다 보이네!": {
+   "voice": "male",
+   "normal": "13e3087121277045b7e3.mp3",
+   "slow": "13e3087121277045b7e3.slow.mp3"
+  },
+  "진짜요? 입장료가 무료예요?": {
+   "voice": "male",
+   "normal": "e7b8543ad7c654d88bff.mp3",
+   "slow": "e7b8543ad7c654d88bff.slow.mp3"
+  },
+  "그러니까요. 저도 그렇게 생각해요.": {
+   "voice": "male",
+   "normal": "cdd01b70b4a89d9b8ec5.mp3",
+   "slow": "cdd01b70b4a89d9b8ec5.slow.mp3"
+  },
+  "벌써 돌아가야 한다니 아쉬워요.": {
+   "voice": "male",
+   "normal": "665ec935b477479f7a8e.mp3",
+   "slow": "665ec935b477479f7a8e.slow.mp3"
+  },
+  "로봇이 음식을 가져다줘서 신기했어요.": {
+   "voice": "male",
+   "normal": "9d94243d87ca03bf0ba7.mp3",
+   "slow": "9d94243d87ca03bf0ba7.slow.mp3"
+  },
+  "호텔까지 배달해 주실 수 있어요?": {
+   "voice": "male",
+   "normal": "a354e8bfab1d3fe7e313.mp3",
+   "slow": "a354e8bfab1d3fe7e313.slow.mp3"
+  },
+  "찜질방에서 식혜를 마셨어요.": {
+   "voice": "male",
+   "normal": "ec84e91e10d3e2ea6f24.mp3",
+   "slow": "ec84e91e10d3e2ea6f24.slow.mp3"
+  },
+  "계좌이체로 결제해도 될까요?": {
+   "voice": "male",
+   "normal": "bc8449250c86c3241de0.mp3",
+   "slow": "bc8449250c86c3241de0.slow.mp3"
+  },
+  "영수증이 없어도 환불받을 수 있나요?": {
+   "voice": "male",
+   "normal": "eba60fc27e2dfa8e6f3e.mp3",
+   "slow": "eba60fc27e2dfa8e6f3e.slow.mp3"
+  },
+  "한 사이즈 큰 걸로 교환하고 싶어요.": {
+   "voice": "male",
+   "normal": "3186cff1507790549810.mp3",
+   "slow": "3186cff1507790549810.slow.mp3"
+  },
+  "성수동에는 예쁜 카페가 많아요.": {
+   "voice": "male",
+   "normal": "a3df4019da7b2c074e1d.mp3",
+   "slow": "a3df4019da7b2c074e1d.slow.mp3"
+  },
+  "홍대에서 길거리 공연을 봤어요.": {
+   "voice": "male",
+   "normal": "5b17fba579275083a515.mp3",
+   "slow": "5b17fba579275083a515.slow.mp3"
+  },
+  "명동에서 뭐 먹을까요?": {
+   "voice": "male",
+   "normal": "7db16c3552cec52c3a61.mp3",
+   "slow": "7db16c3552cec52c3a61.slow.mp3"
+  },
+  "퇴근 시간에 강남은 차가 많이 막혀요.": {
+   "voice": "male",
+   "normal": "04f2bf3b68b46fbc3568.mp3",
+   "slow": "04f2bf3b68b46fbc3568.slow.mp3"
+  },
+  "서울숲에서 같이 산책할래요?": {
+   "voice": "male",
+   "normal": "0cae656dae8493d373df.mp3",
+   "slow": "0cae656dae8493d373df.slow.mp3"
+  },
+  "여의도에서 자전거를 빌렸어요.": {
+   "voice": "male",
+   "normal": "9f6f142d91f07988e6ae.mp3",
+   "slow": "9f6f142d91f07988e6ae.slow.mp3"
+  },
+  "이태원에 가려면 어디서 갈아타요?": {
+   "voice": "male",
+   "normal": "8f1162ebe73f85bc74ad.mp3",
+   "slow": "8f1162ebe73f85bc74ad.slow.mp3"
+  },
+  "신촌에서 친구랑 저녁을 먹기로 했어요.": {
+   "voice": "male",
+   "normal": "80c4655c6282eb81ff7a.mp3",
+   "slow": "80c4655c6282eb81ff7a.slow.mp3"
+  },
+  "한남동에서 작은 전시회를 찾았어요.": {
+   "voice": "male",
+   "normal": "cac115f67c7676797ff5.mp3",
+   "slow": "cac115f67c7676797ff5.slow.mp3"
+  },
+  "광장시장에 가면 빈대떡을 꼭 먹어 보고 싶어요.": {
+   "voice": "male",
+   "normal": "c5eb266d96ebc14b8887.mp3",
+   "slow": "c5eb266d96ebc14b8887.slow.mp3"
+  },
+  "이번 주말에 북한산으로 등산 가요.": {
+   "voice": "male",
+   "normal": "4d2fca053db17ae180cf.mp3",
+   "slow": "4d2fca053db17ae180cf.slow.mp3"
+  },
+  "호텔에서 아침마다 수영을 했어요.": {
+   "voice": "male",
+   "normal": "0eef3b749cc0a5e9b74e.mp3",
+   "slow": "0eef3b749cc0a5e9b74e.slow.mp3"
+  },
+  "여행 중에도 가볍게 운동해요.": {
+   "voice": "male",
+   "normal": "8b929d2a1d589f245a62.mp3",
+   "slow": "8b929d2a1d589f245a62.slow.mp3"
+  },
+  "쇼핑을 다 하고 나서 커피 한잔할까요?": {
+   "voice": "male",
+   "normal": "83cf261aadd8f9a43d8d.mp3",
+   "slow": "83cf261aadd8f9a43d8d.slow.mp3"
+  },
+  "이 영화는 영어 자막이 있어요?": {
+   "voice": "male",
+   "normal": "56b5b69b3c77e3421571.mp3",
+   "slow": "56b5b69b3c77e3421571.slow.mp3"
+  },
+  "잠실에서 야구 경기를 보고 싶어요.": {
+   "voice": "male",
+   "normal": "292be4ca30c7b55e9130.mp3",
+   "slow": "292be4ca30c7b55e9130.slow.mp3"
+  },
+  "저녁에 친구들이랑 축구를 했어요.": {
+   "voice": "male",
+   "normal": "61807f3dbc3930f01791.mp3",
+   "slow": "61807f3dbc3930f01791.slow.mp3"
+  },
+  "테니스 코트를 미리 예약해야 해요?": {
+   "voice": "male",
+   "normal": "774042f6dd3f9aa00701.mp3",
+   "slow": "774042f6dd3f9aa00701.slow.mp3"
+  },
+  "저녁 먹고 노래방에 갈까요?": {
+   "voice": "male",
+   "normal": "21ae686bca62cbc65bad.mp3",
+   "slow": "21ae686bca62cbc65bad.slow.mp3"
+  },
+  "캠핑을 갈 때는 뭘 챙겨야 해요?": {
+   "voice": "male",
+   "normal": "52e8de36cbd46912212c.mp3",
+   "slow": "52e8de36cbd46912212c.slow.mp3"
+  },
+  "혹시 여기 지갑을 두고 갔나요?": {
+   "voice": "male",
+   "normal": "2c4bbe2625c22ae051a8.mp3",
+   "slow": "2c4bbe2625c22ae051a8.slow.mp3"
+  },
+  "현금으로 내면 좀 더 싸요?": {
+   "voice": "male",
+   "normal": "d3de6b50dce7b82ff4c3.mp3",
+   "slow": "d3de6b50dce7b82ff4c3.slow.mp3"
+  },
+  "해외에서 발급받은 카드도 돼요?": {
+   "voice": "male",
+   "normal": "2671838c34859d79a6be.mp3",
+   "slow": "2671838c34859d79a6be.slow.mp3"
+  },
+  "동전으로 바꿔 주실 수 있어요?": {
+   "voice": "male",
+   "normal": "91ffaf9e6e287ff16032.mp3",
+   "slow": "91ffaf9e6e287ff16032.slow.mp3"
+  },
+  "신분증 대신 여권을 보여 드려도 될까요?": {
+   "voice": "male",
+   "normal": "d0792d6af5d0e25d242a.mp3",
+   "slow": "d0792d6af5d0e25d242a.slow.mp3"
+  },
+  "서울 가는 비행기 표를 어제 샀어요.": {
+   "voice": "male",
+   "normal": "53724d000ce6bd94a694.mp3",
+   "slow": "53724d000ce6bd94a694.slow.mp3"
+  },
+  "안경을 벗으면 작은 글씨가 잘 안 보여요.": {
+   "voice": "male",
+   "normal": "ee795bfb5a80196e0d78.mp3",
+   "slow": "ee795bfb5a80196e0d78.slow.mp3"
+  },
+  "햇빛이 강해서 선글라스를 꼈어요.": {
+   "voice": "male",
+   "normal": "b530b72456db94eada09.mp3",
+   "slow": "b530b72456db94eada09.slow.mp3"
+  },
+  "이 모자 한번 써 봐도 돼요?": {
+   "voice": "male",
+   "normal": "8a90be617883bc460290.mp3",
+   "slow": "8a90be617883bc460290.slow.mp3"
+  },
+  "이어폰을 끼고 지하철에서 한국어를 연습해요.": {
+   "voice": "male",
+   "normal": "1a1592d080cd585f5228.mp3",
+   "slow": "1a1592d080cd585f5228.slow.mp3"
   },
   "교실에서 만나요.": {
    "voice": "male",
@@ -4795,156 +5265,6 @@
    "voice": "male",
    "normal": "138044866759fa466a0f.mp3",
    "slow": "138044866759fa466a0f.slow.mp3"
-  },
-  "성수동에 가 봤어요?": {
-   "voice": "male",
-   "normal": "3da6d75f1715ce68ec12.mp3",
-   "slow": "3da6d75f1715ce68ec12.slow.mp3"
-  },
-  "홍대에 가 봤어요?": {
-   "voice": "male",
-   "normal": "24275114b8539102503f.mp3",
-   "slow": "24275114b8539102503f.slow.mp3"
-  },
-  "명동에 가 봤어요?": {
-   "voice": "male",
-   "normal": "209210c89cd8b7a0f4f2.mp3",
-   "slow": "209210c89cd8b7a0f4f2.slow.mp3"
-  },
-  "강남에 가 봤어요?": {
-   "voice": "male",
-   "normal": "972beec501a447e68ee4.mp3",
-   "slow": "972beec501a447e68ee4.slow.mp3"
-  },
-  "서울숲에 가 봤어요?": {
-   "voice": "male",
-   "normal": "b7723180d40dd3a566b9.mp3",
-   "slow": "b7723180d40dd3a566b9.slow.mp3"
-  },
-  "여의도에 가 봤어요?": {
-   "voice": "male",
-   "normal": "072ea88c35d03f019407.mp3",
-   "slow": "072ea88c35d03f019407.slow.mp3"
-  },
-  "이태원에 가 봤어요?": {
-   "voice": "male",
-   "normal": "4101b23c187dd77685a6.mp3",
-   "slow": "4101b23c187dd77685a6.slow.mp3"
-  },
-  "신촌에 가 봤어요?": {
-   "voice": "male",
-   "normal": "191b1a51edc15a247005.mp3",
-   "slow": "191b1a51edc15a247005.slow.mp3"
-  },
-  "한남동에 가 봤어요?": {
-   "voice": "male",
-   "normal": "dbad91d68e2e6be8f071.mp3",
-   "slow": "dbad91d68e2e6be8f071.slow.mp3"
-  },
-  "광장시장에 가 봤어요?": {
-   "voice": "male",
-   "normal": "216ecf94f3f4e8c21c2f.mp3",
-   "slow": "216ecf94f3f4e8c21c2f.slow.mp3"
-  },
-  "주말에 등산 어때요?": {
-   "voice": "male",
-   "normal": "6f63d6a6e60388433a21.mp3",
-   "slow": "6f63d6a6e60388433a21.slow.mp3"
-  },
-  "주말에 수영 어때요?": {
-   "voice": "male",
-   "normal": "2e105c0e0bffa1e64d84.mp3",
-   "slow": "2e105c0e0bffa1e64d84.slow.mp3"
-  },
-  "주말에 운동 어때요?": {
-   "voice": "male",
-   "normal": "191f3d7b8aade2718f1f.mp3",
-   "slow": "191f3d7b8aade2718f1f.slow.mp3"
-  },
-  "주말에 쇼핑 어때요?": {
-   "voice": "male",
-   "normal": "811778be786143d37258.mp3",
-   "slow": "811778be786143d37258.slow.mp3"
-  },
-  "주말에 영화 어때요?": {
-   "voice": "male",
-   "normal": "6604cbc0e032f0682180.mp3",
-   "slow": "6604cbc0e032f0682180.slow.mp3"
-  },
-  "주말에 야구 어때요?": {
-   "voice": "male",
-   "normal": "c225542fd808adee4b34.mp3",
-   "slow": "c225542fd808adee4b34.slow.mp3"
-  },
-  "주말에 축구 어때요?": {
-   "voice": "male",
-   "normal": "fc51ec239a0541cb75d4.mp3",
-   "slow": "fc51ec239a0541cb75d4.slow.mp3"
-  },
-  "주말에 테니스 어때요?": {
-   "voice": "male",
-   "normal": "0f15d4cbdd202b51f3af.mp3",
-   "slow": "0f15d4cbdd202b51f3af.slow.mp3"
-  },
-  "주말에 노래방 어때요?": {
-   "voice": "male",
-   "normal": "73dfdd91c672c8eeb5ae.mp3",
-   "slow": "73dfdd91c672c8eeb5ae.slow.mp3"
-  },
-  "주말에 캠핑 어때요?": {
-   "voice": "male",
-   "normal": "839fc8f10b04555487fe.mp3",
-   "slow": "839fc8f10b04555487fe.slow.mp3"
-  },
-  "지갑도 챙겼어요?": {
-   "voice": "male",
-   "normal": "548c77626154d2e13e7b.mp3",
-   "slow": "548c77626154d2e13e7b.slow.mp3"
-  },
-  "현금도 챙겼어요?": {
-   "voice": "male",
-   "normal": "b695c69527d9037111d8.mp3",
-   "slow": "b695c69527d9037111d8.slow.mp3"
-  },
-  "카드도 챙겼어요?": {
-   "voice": "male",
-   "normal": "e82ad18d7140495a5f82.mp3",
-   "slow": "e82ad18d7140495a5f82.slow.mp3"
-  },
-  "동전도 챙겼어요?": {
-   "voice": "male",
-   "normal": "c9bc1e21b36dab81c060.mp3",
-   "slow": "c9bc1e21b36dab81c060.slow.mp3"
-  },
-  "신분증도 챙겼어요?": {
-   "voice": "male",
-   "normal": "9225e6401e04fd34ea39.mp3",
-   "slow": "9225e6401e04fd34ea39.slow.mp3"
-  },
-  "비행기 표도 챙겼어요?": {
-   "voice": "male",
-   "normal": "7400ad0bc15a86bb4c05.mp3",
-   "slow": "7400ad0bc15a86bb4c05.slow.mp3"
-  },
-  "안경도 챙겼어요?": {
-   "voice": "male",
-   "normal": "aaa37621aab469d9b539.mp3",
-   "slow": "aaa37621aab469d9b539.slow.mp3"
-  },
-  "선글라스도 챙겼어요?": {
-   "voice": "male",
-   "normal": "edb1c8cf0b1f33502ec1.mp3",
-   "slow": "edb1c8cf0b1f33502ec1.slow.mp3"
-  },
-  "모자도 챙겼어요?": {
-   "voice": "male",
-   "normal": "f5341549f1c10679b11a.mp3",
-   "slow": "f5341549f1c10679b11a.slow.mp3"
-  },
-  "이어폰도 챙겼어요?": {
-   "voice": "male",
-   "normal": "8d7fd8daeb20a6d51338.mp3",
-   "slow": "8d7fd8daeb20a6d51338.slow.mp3"
   },
   "저는 커피를 좋아해요.": {
    "voice": "male",
