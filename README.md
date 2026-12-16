@@ -26,3 +26,7 @@ Any static file server can serve this folder. For example, run `python3 -m http.
 ## Content
 
 Grammar entries live in `grammar.js`; vocabulary entries live in `vocabulary.js`; Freddie examples live in `freddie-examples.js`. Keep all content bundled locally so search and examples keep working offline.
+
+## v2 development
+
+Run `npm ci` and `npx playwright install chromium webkit` for local tooling. The site still ships as plain files. `npm run preview` starts localhost on port 8019. Run `npm run bump` after changing app files to refresh the offline file list. `npm run smoke` exercises the offline study flow. Regenerate the tiger icons with `node scripts/icons.mjs`.

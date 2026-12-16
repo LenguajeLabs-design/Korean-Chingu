@@ -1,5 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="128" fill="#406c52"/>
-  <path d="M117 147h278v43H117zm0 88h183v41H117zm0 86h278v42H117z" fill="#f5f5f0" opacity=".3"/>
-  <text x="256" y="338" fill="#fffefa" font-family="sans-serif" font-size="196" font-weight="700" text-anchor="middle">친</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <title>Korean Chingu • The talking tiger</title>
+  <defs>
+    <linearGradient id="forest" x2=".65" y2="1">
+      <stop stop-color="#215346"/><stop offset="1" stop-color="#0b302a"/>
+    </linearGradient>
+    <linearGradient id="fur" x2="0" y2="1">
+      <stop stop-color="#ffbf58"/><stop offset="1" stop-color="#ee8737"/>
+    </linearGradient>
+    <g id="ear">
+      <circle cx="130" cy="148" r="57" fill="#ffb64d"/>
+      <circle cx="130" cy="148" r="33" fill="#193a30"/>
+    </g>
+    <g id="side" fill="#15362e">
+      <path d="M79 221q45 4 69 25-32 9-72-1zm-3 54q37-2 59 11-22 14-49 16z"/>
+      <path d="M154 203q16-26 44-13" stroke="#fff1ce" stroke-width="17" stroke-linecap="round" fill="none"/>
+      <rect x="168" y="215" width="28" height="40" rx="14"/>
+      <ellipse cx="148" cy="269" rx="21" ry="10" fill="#db6131"/>
+    </g>
+  </defs>
+  <rect width="512" height="512" fill="url(#forest)"/>
+  <use href="#ear"/><use href="#ear" transform="translate(512) scale(-1 1)"/>
+  <path d="M76 260C76 165 148 102 256 102s180 63 180 158c0 86-70 132-180 132q-21 0-43-3l-76 37q-10 4-8-7l10-54q-63-34-63-105" fill="url(#fur)"/>
+  <path d="M76 260q32 53 103 27 22-39 77-39t77 39q71 26 103-27c0 86-70 132-180 132q-21 0-43-3l-76 37q-10 4-8-7l10-54q-63-34-63-105" fill="#fff2d6"/>
+  <path fill="#15362e" d="M236 102h40l-9 74q-11 23-22 0zm-58 12 32-9 6 49q-3 14-15 5zm156 0-32-9-6 49q3 14 15 5z"/>
+  <use href="#side"/><use href="#side" transform="translate(512) scale(-1 1)"/>
+  <path d="M232 271q-7-13 24-13t24 13q-6 16-24 22-18-6-24-22" fill="#15362e"/>
+  <path d="M256 288v14m-53 6q22 25 53-6 31 31 53 6" stroke="#15362e" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

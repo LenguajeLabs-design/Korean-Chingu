@@ -1,59 +1,29 @@
-const CACHE_NAME = "korean-chingu-v32";
-const APP_FILES = [
-  "./index.html?v=32",
-  "./styles.css?v=32",
-  "./app.js?v=32",
-  "./firebase-config.js?v=32",
-  "./firebase-sync.js?v=32",
-  "./grammar.js?v=28",
-  "./vocabulary.js?v=28",
-  "./freddie-examples.js?v=28",
-  "./exam-rounds.js?v=28",
-  "./manifest.webmanifest?v=28",
-  "./icon.svg?v=28",
-  "./assets/seoul-route-map.jpg?v=28",
-  "./assets/royal-seoul-map.jpg?v=28",
-  "./assets/downtown-seoul-map.jpg?v=28",
-  "./assets/river-seoul-map.jpg?v=28",
-  "./assets/gangnam-seoul-map.jpg?v=28",
-  "./assets/everyday-seoul-map.jpg?v=28",
-  "./assets/seodaemun-route-map.jpg?v=28",
-  "./assets/eastern-parks-map.jpg?v=28",
-  "./assets/suwon-fortress-map.jpg?v=28"
-];
+importScripts("./version.js");
+const CACHE_NAME = "korean-chingu-v" + APP_VERSION;
+const scope = self.registration.scope;
+const files = new Set(APP_FILES.map(path => new URL(path, scope).href));
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_FILES))
-      .then(() => self.skipWaiting())
-  );
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE_NAME)
+    .then(cache => cache.addAll([...files].map(url => new Request(url, {cache: "reload"}))))
+    .then(() => self.skipWaiting()));
 });
 
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys
+    .filter(key => /^korean-chingu-v[0-9]+$/.test(key) && key !== CACHE_NAME)
+    .map(key => caches.delete(key))))
+    .then(() => self.clients.claim()));
 });
 
-self.addEventListener("fetch", (event) => {
+self.addEventListener("fetch", event => {
   const request = event.request;
-  if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-
-  if (request.mode === "navigate") {
-    event.respondWith(fetch(request, { cache: "no-cache" }).catch(() => caches.match("./index.html?v=32")));
-    return;
+  if (request.method !== "GET" || !request.url.startsWith(scope)) return;
+  const url = new URL(request.url);
+  if (url.href.split("?")[0] === scope || request.mode === "navigate" && url.pathname.endsWith("/index.html")) {
+    url.href = new URL("index.html", scope).href;
   }
-
-  event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request).then((response) => {
-      if (response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-      }
-      return response;
-    }))
-  );
+  url.search = "";
+  if (!files.has(url.href)) return;
+  event.respondWith(caches.open(CACHE_NAME).then(async cache => (await cache.match(url.href)) || fetch(request)));
 });

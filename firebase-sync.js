@@ -1,4 +1,4 @@
-import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js?v=32";
+import { firebaseConfig, isFirebaseConfigured } from "./firebase-config.js";
 
 const sdkVersion = "12.19.0";
 const sdkBase = `https://www.gstatic.com/firebasejs/${sdkVersion}`;

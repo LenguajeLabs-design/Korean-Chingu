@@ -8,9 +8,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Chingu" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="manifest" href="./manifest.webmanifest?v=28" />
-    <link rel="icon" href="./icon.svg?v=28" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="./icon.svg?v=28" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
     <script>
       try {
         const savedTheme = localStorage.getItem("korean-chingu-theme-v1");
@@ -30,14 +30,14 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=32" />
+    <link rel="stylesheet" href="./styles.css" />
     <title>Korean Chingu · TOPIK study</title>
   </head>
   <body>
     <div class="app-shell">
       <header class="topbar">
         <a class="brand" href="./" aria-label="Korean Chingu home">
-          <span class="brand-mark" aria-hidden="true">친</span>
+          <img class="brand-mark" src="./icon.svg" alt="" />
           <span class="brand-name">korean <b>chingu</b></span>
         </a>
         <div class="topbar-actions">
@@ -138,7 +138,7 @@
             <section class="route-board" aria-labelledby="practice-title">
               <nav class="map-chapter-picker" id="map-chapter-picker" aria-label="Choose an illustrated Seoul route" tabindex="0"></nav>
               <div class="route-scene">
-                <img class="route-scene-art" id="route-scene-art" src="./assets/seoul-route-map.jpg?v=28" alt="Illustrated Seoul scene with city buildings, park trees, the Han River, and a tiger with a backpack." />
+                <picture><source id="route-webp" type="image/webp" srcset="./assets/seoul-route-map.webp" /><img class="route-scene-art" id="route-scene-art" src="./assets/seoul-route-map.jpg" alt="Illustrated Seoul scene with city buildings, park trees, the Han River, and a tiger with a backpack." /></picture>
                 <div class="route-scene-copy">
                   <p class="eyebrow" id="route-map-eyebrow">SEOUL ROUTE · MAP 01 OF 06</p>
                   <h1 class="practice-title" id="practice-title">A day around Seoul</h1>
@@ -262,7 +262,7 @@
                 <div><p class="section-label">HELPFUL EXAMPLE</p><p class="helpful-korean" id="results-example-korean" lang="ko"></p><p class="helpful-translation" id="results-example-translation"></p></div>
               </div>
             </div>
-            <div class="stamp-reveal" id="results-stamp"><div class="stamp-postage"><img src="./assets/seoul-route-map.jpg?v=28" alt="" /><span>SEOUL</span></div><span class="stamp-copy"><small id="results-stamp-kicker">YOU EARNED A STAMP</small><strong id="results-stamp-name"></strong><em id="results-stamp-meta">MAP 01 · STOP 1 OF 5</em></span></div>
+            <div class="stamp-reveal" id="results-stamp"><div class="stamp-postage"><img src="./assets/seoul-route-map.webp" alt="" /><span>SEOUL</span></div><span class="stamp-copy"><small id="results-stamp-kicker">YOU EARNED A STAMP</small><strong id="results-stamp-name"></strong><em id="results-stamp-meta">MAP 01 · STOP 1 OF 5</em></span></div>
             <div class="results-actions">
               <button class="primary-button" id="play-again" type="button">Review these words <span aria-hidden="true">→</span></button>
               <button class="text-button" id="return-practice-home" type="button">Back to route</button>
@@ -441,6 +441,7 @@
       </div>
     </dialog>
 
-    <script type="module" src="./app.js?v=32"></script>
+    <script src="./version.js"></script>
+    <script type="module">import("./app.js?v=" + APP_VERSION)</script>
   </body>
 </html>
