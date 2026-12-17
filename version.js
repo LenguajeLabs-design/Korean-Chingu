@@ -1,5 +1,5 @@
 // Generated with npm run bump
-const APP_VERSION = 39;
+const APP_VERSION = 40;
 const APP_FILES = [
   "app.js",
   "assets/downtown-seoul-map.webp",

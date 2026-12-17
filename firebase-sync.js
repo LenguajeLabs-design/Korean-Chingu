@@ -16,7 +16,10 @@ function loadFirebaseSdk() {
       import(`${sdkBase}/firebase-app.js`),
       import(`${sdkBase}/firebase-auth.js`),
       import(`${sdkBase}/firebase-firestore.js`)
-    ]).then(([app, auth, firestore]) => ({ app, auth, firestore }));
+    ]).then(([app, auth, firestore]) => ({ app, auth, firestore })).catch(error => {
+      sdkPromise = null;
+      throw error;
+    });
   }
   return sdkPromise;
 }
@@ -47,14 +50,14 @@ export function createFirebaseSync() {
 
   async function start({ onUser, onProgress, onError }) {
     const { auth, authSdk, db, firestoreSdk } = await getServices();
-    await authSdk.getRedirectResult(auth).catch((error) => onError?.(error));
+    await auth.authStateReady();
     stopAuthListener?.();
     stopAuthListener = authSdk.onAuthStateChanged(auth, (user) => {
       currentUser = user;
       stopProgressListener?.();
       stopProgressListener = null;
-      onUser?.(user ? { uid: user.uid, email: user.email, displayName: user.displayName } : null);
-      if (!user) return;
+      const accepted = onUser?.(user ? { uid: user.uid, email: user.email, displayName: user.displayName } : null);
+      if (!user || accepted === false) return;
       const ref = progressDocument(db, firestoreSdk, user.uid);
       stopProgressListener = firestoreSdk.onSnapshot(ref, (snapshot) => {
         onProgress?.(snapshot.exists() ? snapshot.data().progress || null : null);
@@ -69,9 +72,10 @@ export function createFirebaseSync() {
     };
   }
 
-  async function signIn() {
-    const { auth, authSdk } = await getServices();
-    await authSdk.signInWithRedirect(auth, new authSdk.GoogleAuthProvider());
+  // Start from the tap itself. Waiting for imports here loses user activation on mobile.
+  function signIn() {
+    const { auth, authSdk } = services;
+    return authSdk.signInWithPopup(auth, new authSdk.GoogleAuthProvider());
   }
 
   async function signOut() {
@@ -79,9 +83,9 @@ export function createFirebaseSync() {
     await authSdk.signOut(auth);
   }
 
-  async function saveProgress(localProgress, mergeProgress) {
+  async function saveProgress(localProgress, mergeProgress, expectedUid) {
     const { db, firestoreSdk } = await getServices();
-    if (!currentUser) throw new Error("Sign in before syncing progress.");
+    if (!currentUser || currentUser.uid !== expectedUid || services.auth.currentUser?.uid !== expectedUid) throw new Error("Your sign-in changed.");
     const ref = progressDocument(db, firestoreSdk, currentUser.uid);
     return firestoreSdk.runTransaction(db, async (transaction) => {
       const snapshot = await transaction.get(ref);

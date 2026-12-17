@@ -938,3 +938,13 @@ dialog::backdrop { background: rgba(21, 31, 25, .37); backdrop-filter: blur(3px)
 
 .brand-mark { width: 39px; height: 39px; border-radius: 12px; }
 .route-scene picture { display: block; width: 100%; height: 100%; }
+
+.sync-dialog .sync-live-status { font-size:14px; line-height:1.45; color:var(--ink); margin:12px 0; }
+.sync-connect-button:disabled { cursor:wait; }
+.sync-button { position:relative; }
+.sync-button.is-connected::after,.sync-button.is-paused::after {
+  content:""; position:absolute; right:2px; top:1px; width:10px; height:10px;
+  border:2px solid var(--paper); border-radius:50%; background:#409462;
+}
+.sync-button.is-paused::after { background:#c88432; }
+.sync-dialog .sync-status-card small { font-size:13px; }

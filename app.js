@@ -98,6 +98,9 @@ let syncClient = null;
 let syncUser = null;
 let syncInitPromise = null;
 let syncUnsubscribe = null;
+let signingIn = false;
+let syncState = "idle";
+let syncConfirmed = false;
 let syncSaveTimer = null;
 let syncSavePromise = null;
 let syncSaveQueued = false;
@@ -1038,22 +1041,32 @@ function renderSyncDialog() {
   document.querySelector("#sync-offline-panel").hidden = connected;
   document.querySelector("#sync-connected-panel").hidden = !connected;
   document.querySelector("#sync-not-now").hidden = connected;
-  syncButton.classList.toggle("is-connected", connected);
-  syncButton.querySelector("span").textContent = connected ? "On" : "Sync";
-  syncButton.setAttribute("aria-label", connected ? "Sync is on. Manage account sync" : "Sync progress across devices");
-  syncButton.title = connected ? "Manage Google account sync" : "Sync progress across devices";
-  connectButton.disabled = !isFirebaseConfigured;
-  connectButton.querySelector("span:nth-child(2)").textContent = isFirebaseConfigured ? "Continue with Google" : "Google sync setup is finishing";
+  syncDialog.setAttribute("aria-labelledby", connected ? "sync-connected-title" : "sync-title");
+  const paused = connected && (syncState === "error" || !navigator.onLine);
+  const active = connected && syncConfirmed && !paused;
+  syncButton.classList.toggle("is-connected", active);
+  syncButton.classList.toggle("is-paused", paused);
+  syncButton.querySelector("span").textContent = paused ? "Paused" : active ? "On" : connected ? "Saving" : "Sync";
+  syncButton.title = paused ? "Sync paused. Check account sync" : active ? "Sync is on. Manage account sync" : "Sync progress across devices";
+  syncButton.setAttribute("aria-label", syncButton.title);
+  connectButton.disabled = !isFirebaseConfigured || !!syncInitPromise || signingIn || !navigator.onLine;
+  connectButton.querySelector("span:nth-child(2)").textContent = !navigator.onLine ? "Offline" : signingIn ?
+    "Waiting for Google…" : syncInitPromise ? "Preparing Google…" : syncUnsubscribe ? "Continue with Google" : "Retry connection";
+  document.querySelector("#sync-now").disabled = syncState === "syncing" || !navigator.onLine;
+  const note = document.querySelector("#google-note");
+  note.textContent = syncMessage || "Google will open in a separate window. Return here to confirm your first sync.";
+  note.hidden = connected;
   if (connected) {
     document.querySelector("#sync-account-label").textContent = syncUser.displayName || syncUser.email || "Connected with Google";
   }
   const liveStatus = document.querySelector("#sync-live-status");
   liveStatus.textContent = syncMessage;
-  liveStatus.hidden = !syncMessage;
+  liveStatus.hidden = !connected || !syncMessage;
   renderSyncStorageNotes();
 }
 
 function setSyncStatus(title, copy, state = "ready", message = "") {
+  syncState = state;
   const card = document.querySelector(".sync-status-card");
   card.classList.toggle("is-syncing", state === "syncing");
   card.classList.toggle("is-error", state === "error");
@@ -1079,15 +1092,21 @@ async function syncNow() {
     syncSaveQueued = true;
     return syncSavePromise;
   }
+  const uid = syncUser.uid;
+  const client = syncClient;
+  const stillConnected = () => syncIsEnabled && syncUser?.uid === uid && syncClient === client;
   syncSavePromise = (async () => {
     setSyncStatus("Syncing your progress…", "Your offline changes are being combined with your account.", "syncing");
-    const merged = await syncClient.saveProgress(collectProgressSnapshot(), mergeProgressSnapshots);
+    const merged = await client.saveProgress(collectProgressSnapshot(), mergeProgressSnapshots, uid);
+    if (!stillConnected()) return;
     applySyncedProgress(merged);
+    syncConfirmed = true;
     setSyncStatus("Synced just now", "Your progress is up to date across your devices.", "ready");
   })();
   try {
     await syncSavePromise;
   } catch (error) {
+    if (!stillConnected()) return;
     const message = error?.code === "permission-denied"
       ? "Your account is signed in, but the progress database rules are not ready yet."
       : "Your progress is safe on this device. We’ll try again when sync is available.";
@@ -1101,94 +1120,106 @@ async function syncNow() {
   }
 }
 
-async function initializeProgressSync() {
-  if (!syncIsEnabled || !navigator.onLine) return;
+function googleError(error) {
+  const messages = {
+    "auth/popup-blocked": "Your browser blocked Google. Allow pop-ups for this site, then tap Continue with Google again.",
+    "auth/popup-closed-by-user": "The Google window closed before sign-in finished. Tap Continue with Google to try again.",
+    "auth/cancelled-popup-request": "Sign-in was interrupted. Please try again.",
+    "auth/unauthorized-domain": "This address isn’t enabled for Google sign-in. Open Chingu on its GitHub Pages site.",
+    "auth/operation-not-allowed": "Google sign-in is disabled for this project.",
+    "auth/web-storage-unsupported": "This browser can’t save your sign-in. Try a regular Safari or Chrome tab.",
+    "auth/network-request-failed": "Google couldn’t connect. Check your internet connection and try again.",
+    "auth/invalid-api-key": "Google couldn’t verify this app’s configuration."
+  };
+  return messages[error?.code] || "Couldn’t reach Google sign-in. Check your connection and retry. Your progress stays on this device.";
+}
+
+function initializeProgressSync() {
   if (syncInitPromise) return syncInitPromise;
+  if (!navigator.onLine || !isFirebaseConfigured || syncUnsubscribe) return;
+  syncMessage = "";
   syncInitPromise = (async () => {
-    const { createFirebaseSync } = await import("./firebase-sync.js");
-    syncClient = createFirebaseSync();
-    if (!syncClient.configured) {
-      setSyncStatus("Sync setup is not finished", "Your saved progress remains on this device.", "error", "Google account sync is not configured yet. Local study and offline access still work.");
-      return;
-    }
-    syncUnsubscribe = await syncClient.start({
-      onUser: (user) => {
-        if (user) {
-          let existingOwner = "";
-          try { existingOwner = localStorage.getItem(syncOwnerKey) || ""; } catch {}
-          if (existingOwner && existingOwner !== user.uid) {
-            syncUser = null;
-            syncIsEnabled = false;
-            try { localStorage.setItem(syncEnabledKey, "false"); } catch {}
-            syncMessage = "This browser was last synced with a different Google account. Sign in with that account to keep its progress separate.";
-            syncClient.signOut();
-            renderSyncDialog();
-            return;
-          }
-          syncUser = user;
-          syncIsEnabled = true;
-          try {
-            localStorage.setItem(syncEnabledKey, "true");
-            localStorage.setItem(syncOwnerKey, user.uid);
-          } catch {}
-          setSyncStatus("Connecting your progress…", "Bringing this device up to date.", "syncing");
-          syncNow();
-        } else {
+    const {createFirebaseSync} = await import("./firebase-sync.js");
+    const client = createFirebaseSync();
+    syncClient = client;
+    syncUnsubscribe = await client.start({
+      onUser: user => {
+        if (syncClient !== client) return false;
+        syncConfirmed = false;
+        if (!user) {
           syncUser = null;
+          if (syncIsEnabled && !signingIn) syncMessage = "Sign in again to reconnect this device. Your saved progress is still here.";
           renderSyncDialog();
+          return;
         }
+        // Opening the dialog may prepare Firebase, but must never enable sync by itself.
+        if (!syncIsEnabled && !signingIn) return false;
+        let owner = "";
+        try { owner = localStorage.getItem(syncOwnerKey) || ""; } catch {}
+        if (owner && owner !== user.uid) {
+          syncUser = null;
+          syncIsEnabled = false;
+          try { localStorage.setItem(syncEnabledKey,"false"); } catch {}
+          syncMessage = "Please choose the Google account previously used here. Your progress hasn’t been shared with this account.";
+          client.signOut().catch(() => {});
+          renderSyncDialog();
+          return false;
+        }
+        syncUser = user;
+        syncIsEnabled = true;
+        try {
+          localStorage.setItem(syncOwnerKey,user.uid);
+          localStorage.setItem(syncEnabledKey,"true");
+        } catch {}
+        syncNow();
+        return true;
       },
-      onProgress: (remoteProgress) => {
-        if (!syncUser) return;
-        const localProgress = collectProgressSnapshot();
-        const merged = mergeProgressSnapshots(remoteProgress, localProgress);
+      onProgress: remote => {
+        if (!syncUser || syncClient !== client) return;
+        const merged = mergeProgressSnapshots(remote,collectProgressSnapshot());
         applySyncedProgress(merged);
-        if (stableJson(merged) !== stableJson(remoteProgress)) syncNow();
+        if (stableJson(merged) !== stableJson(remote)) syncNow();
       },
-      onError: (error) => {
-        const message = error?.code === "permission-denied"
-          ? "The database access rules need setup before progress can sync."
-          : "Your progress stays on this device. Try syncing again when you’re online.";
-        setSyncStatus("Sync paused", message, "error", message);
+      onError: error => {
+        if (syncClient !== client) return;
+        const message = error?.code === "permission-denied" ?
+          "Your account couldn’t access its progress. Try Sync now." : "Couldn’t refresh progress. Your changes are saved here.";
+        setSyncStatus("Sync paused",message,"error",message);
       }
     });
-  })().catch((error) => {
+  })().catch(error => {
     syncClient = null;
-    setSyncStatus("Couldn’t start sync", "Your progress is still saved on this device.", "error", error?.message || "Connect to the internet and try again.");
+    syncMessage = googleError(error);
   }).finally(() => {
     syncInitPromise = null;
+    renderSyncDialog();
   });
+  renderSyncDialog();
   return syncInitPromise;
 }
 
 async function connectProgressSync() {
-  if (!navigator.onLine) {
-    setSyncStatus("You’re offline", "Connect once to turn on account sync. Your local progress is safe.", "error", "Account setup needs an internet connection. You can keep studying offline.");
-    return;
-  }
+  if (signingIn || syncInitPromise || !navigator.onLine) return;
+  if (!syncUnsubscribe) return initializeProgressSync();
+  signingIn = true;
+  syncMessage = "Finish signing in with Google in the new window.";
+  renderSyncDialog();
   try {
-    const { createFirebaseSync } = await import("./firebase-sync.js");
-    syncClient = createFirebaseSync();
-    if (!syncClient.configured) {
-      setSyncStatus("Sync setup is not finished", "Your saved progress remains on this device.", "error", "The Firebase project needs its final account and database settings before Google sign-in can start.");
-      return;
-    }
-    syncIsEnabled = true;
-    try { localStorage.setItem(syncEnabledKey, "true"); } catch {}
-    await initializeProgressSync();
     await syncClient.signIn();
+    // The auth observer owns the account check and first sync.
   } catch (error) {
-    const message = error?.code === "auth/unauthorized-domain"
-      ? "This site still needs to be added to Firebase’s approved sign-in domains."
-      : "Google sign-in didn’t finish. Your progress is still safe on this device.";
-    setSyncStatus("Couldn’t connect", message, "error", message);
+    if (!syncUser) syncMessage = googleError(error);
+  } finally {
+    signingIn = false;
+    renderSyncDialog();
   }
 }
 
 syncButton.addEventListener("click", () => {
+  if (!navigator.onLine && !syncUser) syncMessage = "Connect to the internet to sign in. Your progress is saved here.";
   renderSyncDialog();
   syncDialog.showModal();
-  if (syncIsEnabled && !syncUser) initializeProgressSync();
+  initializeProgressSync();
 });
 document.querySelector("#close-sync").addEventListener("click", () => syncDialog.close());
 document.querySelector("#sync-not-now").addEventListener("click", () => syncDialog.close());
@@ -1200,24 +1231,34 @@ document.querySelector("#sync-sign-out").addEventListener("click", async () => {
     syncIsEnabled = false;
     syncUser = null;
     try { localStorage.setItem(syncEnabledKey, "false"); } catch {}
+    syncConfirmed = false;
+    clearTimeout(syncSaveTimer);
     if (syncUnsubscribe) syncUnsubscribe();
     syncUnsubscribe = null;
     await syncClient?.signOut();
+    syncClient = null;
     setSyncStatus("Sync is off on this device", "Your Google account copy remains available when you sign in again.", "ready", "This device keeps its local study data and still works offline.");
   } catch {
     syncIsEnabled = false;
     syncUser = null;
     try { localStorage.setItem(syncEnabledKey, "false"); } catch {}
     await syncClient?.signOut().catch(() => {});
+    syncClient = null;
     renderSyncDialog();
   }
 });
 
 window.addEventListener("online", () => {
-  if (syncIsEnabled) initializeProgressSync();
+  if (syncUser) syncNow();
+  else if (syncIsEnabled || syncDialog.open) {
+    syncMessage = "";
+    initializeProgressSync();
+    renderSyncDialog();
+  }
 });
 window.addEventListener("offline", () => {
   if (syncUser) setSyncStatus("Saved on this device", "You’re offline. Progress will sync when you’re back online.", "ready");
+  else renderSyncDialog();
 });
 
 function answerQuestion(selectedId) {

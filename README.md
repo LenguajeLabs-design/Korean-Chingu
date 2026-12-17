@@ -13,7 +13,7 @@ The app uses no remote fonts or images; the illustrated Seoul routes are bundled
 
 ### Optional account sync
 
-Account sync uses Google sign-in and Cloud Firestore. The Firebase SDK is loaded only when a learner chooses to connect; the study guide itself keeps working offline. Synced data is limited to route stamps, completed grammar, saved grammar and words, word and phrase review schedules, Korean text size, and theme. Freddie topics and personal context stay in the browser on that device. Google may process synced progress; Firebase Analytics is not enabled.
+Account sync uses Google sign-in and Cloud Firestore. Opening Sync prepares the Firebase SDK. Tap Continue with Google to open a separate sign-in window, then look for **Synced just now** after the first confirmed save. The SDK also loads when restoring a connected session. Local study works offline. Synced data is limited to route stamps, completed grammar, saved grammar and words, word and phrase review schedules, Korean text size, and theme. Freddie topics and personal context stay in the browser on that device. Google may process synced progress; Firebase Analytics is not enabled.
 
 Before enabling account sync, fill the public web-app values in `firebase-config.js`, enable Google as an Authentication provider, add the GitHub Pages domain to Firebase's authorized domains, create a Firestore database, and publish `firestore.rules`. The rules restrict each progress document to its signed-in owner. Never put a Firebase service-account key in this static site.
 

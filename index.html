@@ -494,12 +494,13 @@
             </ul>
           </section>
           <p class="sync-privacy-note"><b>Freddie stays yours.</b> Personal context and Freddie topics stay on this device. The guide still works offline; progress syncs when you’re online.</p>
-          <button class="primary-button sync-connect-button" id="sync-connect" type="button"><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span><span aria-hidden="true">→</span></button>
+          <p id="google-note" class="sync-live-status" role="status" aria-live="polite" hidden></p>
+          <button class="primary-button sync-connect-button" id="sync-connect" type="button" disabled><span class="google-mark" aria-hidden="true">G</span><span>Continue with Google</span><span aria-hidden="true">→</span></button>
           <p class="sync-disclosure">Synced progress is stored in Firebase and linked to your Google account. Google can process this progress data. No analytics are enabled.</p>
         </div>
         <div id="sync-connected-panel" hidden>
           <p class="section-label sync-connected-label">ACCOUNT SYNC</p>
-          <h2>Keep your learning in step.</h2>
+          <h2 id="sync-connected-title">Keep your learning in step.</h2>
           <p class="install-lead" id="sync-account-label">Connected with Google</p>
           <div class="sync-status-card" role="status" aria-live="polite">
             <span class="sync-status-dot" aria-hidden="true"></span>
