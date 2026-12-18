@@ -1,5 +1,5 @@
 {
- "bytes": 62800704,
+ "bytes": 66436128,
  "clips": {
   "드시고 가세요?": {
    "voice": "female",
@@ -1270,6 +1270,366 @@
    "voice": "male",
    "normal": "c6f5422812b96bc0a833.mp3",
    "slow": "c6f5422812b96bc0a833.slow.mp3"
+  },
+  "요즘 어디에 살아요?": {
+   "voice": "female",
+   "normal": "70c575a8d7af3be5a4cf.mp3",
+   "slow": "70c575a8d7af3be5a4cf.slow.mp3"
+  },
+  "지금은 중국에 살아요.": {
+   "voice": "male",
+   "normal": "4769c88e980fe809bf43.mp3",
+   "slow": "4769c88e980fe809bf43.slow.mp3"
+  },
+  "중국 생활은 어때요?": {
+   "voice": "female",
+   "normal": "7c7aeae2375c6b27ae71.mp3",
+   "slow": "7c7aeae2375c6b27ae71.slow.mp3"
+  },
+  "이제는 많이 익숙해졌어요.": {
+   "voice": "male",
+   "normal": "c9dd594973027efe7941.mp3",
+   "slow": "c9dd594973027efe7941.slow.mp3"
+  },
+  "아침에 어떻게 출근하세요?": {
+   "voice": "female",
+   "normal": "1e39a21d8494a5ade6da.mp3",
+   "slow": "1e39a21d8494a5ade6da.slow.mp3"
+  },
+  "보통 지하철로 출근해요.": {
+   "voice": "male",
+   "normal": "9b5567732af7d1b7356c.mp3",
+   "slow": "9b5567732af7d1b7356c.slow.mp3"
+  },
+  "동네에 뭐가 있어요?": {
+   "voice": "female",
+   "normal": "ded16d447c2a7c6e3585.mp3",
+   "slow": "ded16d447c2a7c6e3585.slow.mp3"
+  },
+  "집 근처에 작은 시장이 있어요.": {
+   "voice": "male",
+   "normal": "ec54c8bda373ae100c8f.mp3",
+   "slow": "ec54c8bda373ae100c8f.slow.mp3"
+  },
+  "중국에서는 보통 어떻게 결제해요?": {
+   "voice": "female",
+   "normal": "ac9542af51277583f04a.mp3",
+   "slow": "ac9542af51277583f04a.slow.mp3"
+  },
+  "대부분 휴대폰으로 결제해요.": {
+   "voice": "male",
+   "normal": "517ebcf3e5d0becbdc5e.mp3",
+   "slow": "517ebcf3e5d0becbdc5e.slow.mp3"
+  },
+  "주말에는 주로 뭘 해요?": {
+   "voice": "female",
+   "normal": "ec631dcfb43265978155.mp3",
+   "slow": "ec631dcfb43265978155.slow.mp3"
+  },
+  "가끔 안 가 본 동네를 구경해요.": {
+   "voice": "male",
+   "normal": "fb1469fc2b5c009b7803.mp3",
+   "slow": "fb1469fc2b5c009b7803.slow.mp3"
+  },
+  "중국에서 무슨 일을 하세요?": {
+   "voice": "female",
+   "normal": "d46d649e437f8fb38157.mp3",
+   "slow": "d46d649e437f8fb38157.slow.mp3"
+  },
+  "중국에 있는 국제학교에서 일해요.": {
+   "voice": "male",
+   "normal": "648b12a1b7f42dd210c2.mp3",
+   "slow": "648b12a1b7f42dd210c2.slow.mp3"
+  },
+  "학교에서는 주로 어떤 언어를 써요?": {
+   "voice": "female",
+   "normal": "1e9a7bf2bd1c1b0a5415.mp3",
+   "slow": "1e9a7bf2bd1c1b0a5415.slow.mp3"
+  },
+  "영어도 쓰고 중국어도 써요.": {
+   "voice": "male",
+   "normal": "404e989960e63f8850f8.mp3",
+   "slow": "404e989960e63f8850f8.slow.mp3"
+  },
+  "학생들은 어디에서 왔어요?": {
+   "voice": "female",
+   "normal": "b4bd7aba8eb9e23b80cd.mp3",
+   "slow": "b4bd7aba8eb9e23b80cd.slow.mp3"
+  },
+  "여러 나라에서 온 학생들이 있어요.": {
+   "voice": "male",
+   "normal": "29763616f1596fa3db83.mp3",
+   "slow": "29763616f1596fa3db83.slow.mp3"
+  },
+  "오늘 수업은 어땠어요?": {
+   "voice": "female",
+   "normal": "93cd676e2fd72320b75c.mp3",
+   "slow": "93cd676e2fd72320b75c.slow.mp3"
+  },
+  "학생들이 모둠 활동을 좋아했어요.": {
+   "voice": "male",
+   "normal": "d4072c5b141ea6988479.mp3",
+   "slow": "d4072c5b141ea6988479.slow.mp3"
+  },
+  "내일 수업 준비는 다 하셨어요?": {
+   "voice": "female",
+   "normal": "87b872b5770b55a7fb1c.mp3",
+   "slow": "87b872b5770b55a7fb1c.slow.mp3"
+  },
+  "아직 수업 자료를 만들고 있어요.": {
+   "voice": "male",
+   "normal": "63728157c82545a7d4df.mp3",
+   "slow": "63728157c82545a7d4df.slow.mp3"
+  },
+  "점심시간에 잠깐 볼 수 있을까요?": {
+   "voice": "female",
+   "normal": "ae1d8278a5bf03fc6833.mp3",
+   "slow": "ae1d8278a5bf03fc6833.slow.mp3"
+  },
+  "네, 다음 수업을 같이 준비해요.": {
+   "voice": "male",
+   "normal": "942e250d8be41e4d2945.mp3",
+   "slow": "942e250d8be41e4d2945.slow.mp3"
+  },
+  "요즘 퇴근하고 뭐 하세요?": {
+   "voice": "female",
+   "normal": "054080b4043d5087fe98.mp3",
+   "slow": "054080b4043d5087fe98.slow.mp3"
+  },
+  "인공지능으로 선생님들을 위한 앱을 만들어요.": {
+   "voice": "male",
+   "normal": "b065d96a52f30fa8a88e.mp3",
+   "slow": "b065d96a52f30fa8a88e.slow.mp3"
+  },
+  "어떤 문제를 해결하고 싶으세요?": {
+   "voice": "female",
+   "normal": "916bd96c7b68fd52eea4.mp3",
+   "slow": "916bd96c7b68fd52eea4.slow.mp3"
+  },
+  "수업 준비 시간을 줄이고 싶어요.": {
+   "voice": "male",
+   "normal": "8c949312edae75fb6186.mp3",
+   "slow": "8c949312edae75fb6186.slow.mp3"
+  },
+  "이 앱으로 뭘 할 수 있어요?": {
+   "voice": "female",
+   "normal": "4282e82a1abb35b7de7d.mp3",
+   "slow": "4282e82a1abb35b7de7d.slow.mp3"
+  },
+  "단어를 넣으면 퀴즈를 만들 수 있어요.": {
+   "voice": "male",
+   "normal": "b80c718caec517562822.mp3",
+   "slow": "b80c718caec517562822.slow.mp3"
+  },
+  "인공지능이 코드를 다 짜 줘요?": {
+   "voice": "female",
+   "normal": "1b0772e1fb990ab09c29.mp3",
+   "slow": "1b0772e1fb990ab09c29.slow.mp3"
+  },
+  "초안은 맡기고 제가 직접 테스트해요.": {
+   "voice": "male",
+   "normal": "c21e8fdd52431cfb15ba.mp3",
+   "slow": "c21e8fdd52431cfb15ba.slow.mp3"
+  },
+  "제가 먼저 써 봐도 될까요?": {
+   "voice": "female",
+   "normal": "8f9afaf9efef59d1bd15.mp3",
+   "slow": "8f9afaf9efef59d1bd15.slow.mp3"
+  },
+  "써 보시고 불편한 점을 알려 주세요.": {
+   "voice": "male",
+   "normal": "deb80ddf86131e8bd371.mp3",
+   "slow": "deb80ddf86131e8bd371.slow.mp3"
+  },
+  "다음에는 어떤 기능을 넣을 거예요?": {
+   "voice": "female",
+   "normal": "ec77902bd67e39bdbb3b.mp3",
+   "slow": "ec77902bd67e39bdbb3b.slow.mp3"
+  },
+  "인터넷 없이도 쓸 수 있게 할 거예요.": {
+   "voice": "male",
+   "normal": "d354375545a07bfd5be2.mp3",
+   "slow": "d354375545a07bfd5be2.slow.mp3"
+  },
+  "요즘 무슨 외국어를 배워요?": {
+   "voice": "female",
+   "normal": "865deee878ed29d566f9.mp3",
+   "slow": "865deee878ed29d566f9.slow.mp3"
+  },
+  "요즘 중국어를 공부하고 있어요.": {
+   "voice": "male",
+   "normal": "69e5dd380fc01f4898fd.mp3",
+   "slow": "69e5dd380fc01f4898fd.slow.mp3"
+  },
+  "중국어에서 뭐가 제일 어려워요?": {
+   "voice": "female",
+   "normal": "c919e14b43582c6b0745.mp3",
+   "slow": "c919e14b43582c6b0745.slow.mp3"
+  },
+  "성조를 구별하는 게 제일 어려워요.": {
+   "voice": "male",
+   "normal": "65249f4cc59c27ac90c4.mp3",
+   "slow": "65249f4cc59c27ac90c4.slow.mp3"
+  },
+  "발음은 어떻게 연습하세요?": {
+   "voice": "female",
+   "normal": "ab1f0278986b72cda759.mp3",
+   "slow": "ab1f0278986b72cda759.slow.mp3"
+  },
+  "짧은 문장을 듣고 따라 해요.": {
+   "voice": "male",
+   "normal": "8fb38507a2d8bdf5c200.mp3",
+   "slow": "8fb38507a2d8bdf5c200.slow.mp3"
+  },
+  "한자는 어떻게 외워요?": {
+   "voice": "female",
+   "normal": "780a7c75fb8600012638.mp3",
+   "slow": "780a7c75fb8600012638.slow.mp3"
+  },
+  "간판에서 본 단어를 적어 둬요.": {
+   "voice": "male",
+   "normal": "64e87ca0c7c4b216dbf4.mp3",
+   "slow": "64e87ca0c7c4b216dbf4.slow.mp3"
+  },
+  "오늘 중국어를 써 봤어요?": {
+   "voice": "female",
+   "normal": "dddeed6e9a3ec0271944.mp3",
+   "slow": "dddeed6e9a3ec0271944.slow.mp3"
+  },
+  "오늘은 중국어로 커피를 주문했어요.": {
+   "voice": "male",
+   "normal": "82f375045e6e27aab797.mp3",
+   "slow": "82f375045e6e27aab797.slow.mp3"
+  },
+  "말이 너무 빠르면 어떻게 해요?": {
+   "voice": "female",
+   "normal": "10b096e2bac1d5aa2134.mp3",
+   "slow": "10b096e2bac1d5aa2134.slow.mp3"
+  },
+  "천천히 말해 달라고 부탁해요.": {
+   "voice": "male",
+   "normal": "46ef43907f4d380ab9e2.mp3",
+   "slow": "46ef43907f4d380ab9e2.slow.mp3"
+  },
+  "한국어를 왜 다시 공부하세요?": {
+   "voice": "female",
+   "normal": "0bd8df5724fd01356be6.mp3",
+   "slow": "0bd8df5724fd01356be6.slow.mp3"
+  },
+  "친구들과 편하게 이야기하고 싶어요.": {
+   "voice": "male",
+   "normal": "684f5ae3838c537bd732.mp3",
+   "slow": "684f5ae3838c537bd732.slow.mp3"
+  },
+  "한국어가 아직도 잘 들려요?": {
+   "voice": "female",
+   "normal": "1e0c67f70491e429d2e3.mp3",
+   "slow": "1e0c67f70491e429d2e3.slow.mp3"
+  },
+  "듣기는 괜찮은데 말하기가 어려워요.": {
+   "voice": "male",
+   "normal": "ec64f70c7b0df5fa5c79.mp3",
+   "slow": "ec64f70c7b0df5fa5c79.slow.mp3"
+  },
+  "전에 한국에서 사셨어요?": {
+   "voice": "female",
+   "normal": "aec4ffc883559aef0e10.mp3",
+   "slow": "aec4ffc883559aef0e10.slow.mp3"
+  },
+  "네, 예전에 한국에서 살았어요.": {
+   "voice": "male",
+   "normal": "4388f7ad8c5a6e1861e4.mp3",
+   "slow": "4388f7ad8c5a6e1861e4.slow.mp3"
+  },
+  "요즘은 언제 연습하세요?": {
+   "voice": "female",
+   "normal": "b2e65967e97d5b194ead.mp3",
+   "slow": "b2e65967e97d5b194ead.slow.mp3"
+  },
+  "지하철에서 틈틈이 연습해요.": {
+   "voice": "male",
+   "normal": "df2659b53da908f0d52d.mp3",
+   "slow": "df2659b53da908f0d52d.slow.mp3"
+  },
+  "단어가 생각이 안 나면 어떡해요?": {
+   "voice": "female",
+   "normal": "9b6eaa0bc48ab06e199e.mp3",
+   "slow": "9b6eaa0bc48ab06e199e.slow.mp3"
+  },
+  "아는 말로 다시 설명해 봐요.": {
+   "voice": "male",
+   "normal": "6e24e3d4a22b8f802c55.mp3",
+   "slow": "6e24e3d4a22b8f802c55.slow.mp3"
+  },
+  "제가 틀린 부분을 고쳐 드릴까요?": {
+   "voice": "female",
+   "normal": "e201808afc93594ea774.mp3",
+   "slow": "e201808afc93594ea774.slow.mp3"
+  },
+  "네, 더 자연스러운 표현을 알려 주세요.": {
+   "voice": "male",
+   "normal": "ef0b39df743c542b3f88.mp3",
+   "slow": "ef0b39df743c542b3f88.slow.mp3"
+  },
+  "인공지능을 공부에 어떻게 활용하세요?": {
+   "voice": "female",
+   "normal": "0b1f57e28e859a59fb18.mp3",
+   "slow": "0b1f57e28e859a59fb18.slow.mp3"
+  },
+  "제 일상에 맞는 예문을 만들어 달라고 해요.": {
+   "voice": "male",
+   "normal": "7f71dccfd944d0179fb1.mp3",
+   "slow": "7f71dccfd944d0179fb1.slow.mp3"
+  },
+  "오늘은 어떤 연습을 해 볼까요?": {
+   "voice": "female",
+   "normal": "ac6f88e1f50c694c8f1e.mp3",
+   "slow": "ac6f88e1f50c694c8f1e.slow.mp3"
+  },
+  "한국어로 한 번에 한 문제씩 내 주세요.": {
+   "voice": "male",
+   "normal": "6497e6c47de59fc71e51.mp3",
+   "slow": "6497e6c47de59fc71e51.slow.mp3"
+  },
+  "바로 정답을 알려 드릴까요?": {
+   "voice": "female",
+   "normal": "b5ab4159b5d6e4db9009.mp3",
+   "slow": "b5ab4159b5d6e4db9009.slow.mp3"
+  },
+  "먼저 힌트만 조금 주세요.": {
+   "voice": "male",
+   "normal": "c59aca67d6eeb1584532.mp3",
+   "slow": "c59aca67d6eeb1584532.slow.mp3"
+  },
+  "어떤 부분을 고쳐 드릴까요?": {
+   "voice": "female",
+   "normal": "cea8ce009a45baae17a5.mp3",
+   "slow": "cea8ce009a45baae17a5.slow.mp3"
+  },
+  "이 문장이 왜 어색한지 설명해 주세요.": {
+   "voice": "male",
+   "normal": "d1b5b2b20c280ba49a8b.mp3",
+   "slow": "d1b5b2b20c280ba49a8b.slow.mp3"
+  },
+  "답이 맞는지 어떻게 확인해요?": {
+   "voice": "female",
+   "normal": "e686b8e764f74137b4bd.mp3",
+   "slow": "e686b8e764f74137b4bd.slow.mp3"
+  },
+  "사전에 나온 예문과 비교해 봐요.": {
+   "voice": "male",
+   "normal": "3831e19f56ee5e109d30.mp3",
+   "slow": "3831e19f56ee5e109d30.slow.mp3"
+  },
+  "내일은 뭘 복습할까요?": {
+   "voice": "female",
+   "normal": "032f5a2192f4d914a042.mp3",
+   "slow": "032f5a2192f4d914a042.slow.mp3"
+  },
+  "오늘 틀린 문제를 다시 내 주세요.": {
+   "voice": "male",
+   "normal": "8f5cf96a2a749a8fa531.mp3",
+   "slow": "8f5cf96a2a749a8fa531.slow.mp3"
   },
   "천오백 원": {
    "voice": "female",
@@ -3220,6 +3580,96 @@
    "voice": "male",
    "normal": "2889eac6bacd52b25832.mp3",
    "slow": "2889eac6bacd52b25832.slow.mp3"
+  },
+  "중국": {
+   "voice": "male",
+   "normal": "8b65b07b00ae02303a91.mp3",
+   "slow": "8b65b07b00ae02303a91.slow.mp3"
+  },
+  "생활": {
+   "voice": "male",
+   "normal": "87afd79a3f509bd92a0e.mp3",
+   "slow": "87afd79a3f509bd92a0e.slow.mp3"
+  },
+  "동네": {
+   "voice": "male",
+   "normal": "53b8fe45128c0fa43c5c.mp3",
+   "slow": "53b8fe45128c0fa43c5c.slow.mp3"
+  },
+  "국제학교": {
+   "voice": "male",
+   "normal": "4a0d13506d9bbdd54779.mp3",
+   "slow": "4a0d13506d9bbdd54779.slow.mp3"
+  },
+  "학생": {
+   "voice": "male",
+   "normal": "766bf45bbbe7c9822274.mp3",
+   "slow": "766bf45bbbe7c9822274.slow.mp3"
+  },
+  "수업 자료": {
+   "voice": "male",
+   "normal": "8c44ffdc9ed32eb03bee.mp3",
+   "slow": "8c44ffdc9ed32eb03bee.slow.mp3"
+  },
+  "앱": {
+   "voice": "male",
+   "normal": "ff66ba0defbc964493da.mp3",
+   "slow": "ff66ba0defbc964493da.slow.mp3"
+  },
+  "코드": {
+   "voice": "male",
+   "normal": "1af62762123a03cbbcb3.mp3",
+   "slow": "1af62762123a03cbbcb3.slow.mp3"
+  },
+  "기능": {
+   "voice": "male",
+   "normal": "ec5cfd25b356e2701030.mp3",
+   "slow": "ec5cfd25b356e2701030.slow.mp3"
+  },
+  "성조": {
+   "voice": "male",
+   "normal": "0d80b440eb318af23560.mp3",
+   "slow": "0d80b440eb318af23560.slow.mp3"
+  },
+  "중국어": {
+   "voice": "male",
+   "normal": "4090d11ba05d52b40404.mp3",
+   "slow": "4090d11ba05d52b40404.slow.mp3"
+  },
+  "한자": {
+   "voice": "male",
+   "normal": "031973434838c159aa0f.mp3",
+   "slow": "031973434838c159aa0f.slow.mp3"
+  },
+  "한국어": {
+   "voice": "male",
+   "normal": "45556393c4c3fa302b58.mp3",
+   "slow": "45556393c4c3fa302b58.slow.mp3"
+  },
+  "말하기": {
+   "voice": "male",
+   "normal": "b1bfb57580078bcfd06b.mp3",
+   "slow": "b1bfb57580078bcfd06b.slow.mp3"
+  },
+  "표현": {
+   "voice": "male",
+   "normal": "99dc4c67d05b0edc7c30.mp3",
+   "slow": "99dc4c67d05b0edc7c30.slow.mp3"
+  },
+  "인공지능": {
+   "voice": "male",
+   "normal": "b36f82f72b613c803819.mp3",
+   "slow": "b36f82f72b613c803819.slow.mp3"
+  },
+  "예문": {
+   "voice": "male",
+   "normal": "59e52f3e0031e59a3f8b.mp3",
+   "slow": "59e52f3e0031e59a3f8b.slow.mp3"
+  },
+  "힌트": {
+   "voice": "male",
+   "normal": "71c78b030134c279190c.mp3",
+   "slow": "71c78b030134c279190c.slow.mp3"
   },
   "교실": {
    "voice": "male",
@@ -5866,30 +6316,25 @@
    "normal": "9febab73260744829311.mp3",
    "slow": "9febab73260744829311.slow.mp3"
   },
-  "집에서 기타를 연습해요.": {
-   "voice": "male",
-   "normal": "7399f94a91d17d82ced9.mp3",
-   "slow": "7399f94a91d17d82ced9.slow.mp3"
-  },
   "회사 동료와 지하철로 출근해요.": {
    "voice": "male",
    "normal": "6caa3368037cadc8b6da.mp3",
    "slow": "6caa3368037cadc8b6da.slow.mp3"
   },
-  "퇴근하고 친구와 저녁을 먹어요.": {
+  "퇴근하고 선생님들을 위한 앱을 만들어요.": {
    "voice": "male",
-   "normal": "38cafc54965b36af48eb.mp3",
-   "slow": "38cafc54965b36af48eb.slow.mp3"
+   "normal": "ccf3c50465df71a382d2.mp3",
+   "slow": "ccf3c50465df71a382d2.slow.mp3"
   },
   "지하철이 너무 복잡해서 버스를 탔어요.": {
    "voice": "male",
    "normal": "0568e658237c05f2763c.mp3",
    "slow": "0568e658237c05f2763c.slow.mp3"
   },
-  "출근길은 복잡하지만 팟캐스트를 들으면 괜찮아요.": {
+  "중국어 성조는 어렵지만 매일 조금씩 연습해요.": {
    "voice": "male",
-   "normal": "f2666ea84ad00626cd9c.mp3",
-   "slow": "f2666ea84ad00626cd9c.slow.mp3"
+   "normal": "fd12ef98e846090ff587.mp3",
+   "slow": "fd12ef98e846090ff587.slow.mp3"
   },
   "이 근처에 맛있는 국숫집을 추천해 주세요.": {
    "voice": "male",
@@ -5900,11 +6345,6 @@
    "voice": "male",
    "normal": "7edae5322f2680f10002.mp3",
    "slow": "7edae5322f2680f10002.slow.mp3"
-  },
-  "지하철 앱에서 환승 경로를 확인할 수 있어요.": {
-   "voice": "male",
-   "normal": "b4717ebc7031dc977b87.mp3",
-   "slow": "b4717ebc7031dc977b87.slow.mp3"
   },
   "시간이 있으면 점심시간에 회사 근처를 걸어요.": {
    "voice": "male",
@@ -6306,11 +6746,6 @@
    "normal": "a037fac120e643369c28.mp3",
    "slow": "a037fac120e643369c28.slow.mp3"
   },
-  "동료와 점심을 먹으며 학교 이야기를 했어요.": {
-   "voice": "male",
-   "normal": "774ac4bca356c9a282a8.mp3",
-   "slow": "774ac4bca356c9a282a8.slow.mp3"
-  },
   "동료에게 한국어 수업이 어땠는지 이야기했어요.": {
    "voice": "male",
    "normal": "ed38ad9c9ee616b804b9.mp3",
@@ -6321,10 +6756,10 @@
    "normal": "698903e76ffa90694f42.mp3",
    "slow": "698903e76ffa90694f42.slow.mp3"
   },
-  "출근 전 카페에서 한국어를 공부해요.": {
+  "인공지능을 활용해서 중국어와 한국어를 공부해요.": {
    "voice": "male",
-   "normal": "0e740c663b9ea1a989a3.mp3",
-   "slow": "0e740c663b9ea1a989a3.slow.mp3"
+   "normal": "325c16fd2b5f4df89d92.mp3",
+   "slow": "325c16fd2b5f4df89d92.slow.mp3"
   },
   "서울에서 발견한 작은 카페를 가족에게 소개했어요.": {
    "voice": "male",

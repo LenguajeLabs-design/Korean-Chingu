@@ -5,6 +5,26 @@ import {reviewIds} from "../state/review.js";
 
 const $ = id => document.getElementById(id);
 const choices = $("scene-choice");
+const everyday = scenes.filter(scene => scene.everyday);
+const seoul = scenes.filter(scene => !scene.everyday);
+const requestedSet = new URLSearchParams(location.search).get("play");
+let completed = [];
+
+export function chooseScene(id, remember = true) {
+  const isEveryday = everyday.some(scene => scene.id === id);
+  const set = isEveryday ? everyday : seoul;
+  $("everyday-group").setAttribute("aria-pressed",String(isEveryday));
+  $("seoul-group").setAttribute("aria-pressed",String(!isEveryday));
+  choices.replaceChildren(...set.map(({title,id}) => new Option((completed.includes(id) ? "✓ " : "") + title,id)));
+  if (set.some(scene => scene.id === id)) choices.value = id;
+  if (remember) setOption("scene", choices.value);
+  caption();
+}
+
+export function nextEveryday(id) {
+  const position = everyday.findIndex(s => s.id === id);
+  return position < 0 ? null : everyday[(position+1) % everyday.length];
+}
 
 export function tripHome(progress,stamps) {
   const {today,streak,xp,trip} = stats(settings.departure);
@@ -12,10 +32,9 @@ export function tripHome(progress,stamps) {
   $("daily-total").textContent = Math.min(today,3) + "/3";
   $("daily-ring").style.setProperty("--progress",Math.min(today,3)*120+"deg");
   $("daily-ring").setAttribute("aria-label",today+" missions today. Goal of 3.");
-  const selected = choices.value || settings.scene;
-  choices.replaceChildren(...scenes.map(({title,id}) => new Option((stamps.includes(id) ? "✓ " : "")+title,id)));
-  if (scenes.some(s => s.id === selected)) choices.value = selected;
-  caption();
+  completed = stamps;
+  const start = requestedSet === "freddie" ? everyday[0].id : settings.scene;
+  chooseScene(choices.value || start,false);
   const due = reviewIds(progress).length;
   $("due-review").textContent = "Review now · " + due + " due";
   $("due-review").disabled = !due;
@@ -26,7 +45,8 @@ export function tripHome(progress,stamps) {
 }
 function caption() {
   const scene = scenes.find(s => s.id === choices.value);
-  $("scene-caption").textContent = scene.description + " · 3 min";
+  const stampInfo = scene.everyday ? " · " + everyday.filter(s => completed.includes(s.id)).length + "/" + everyday.length + " stamps" : "";
+  $("scene-caption").textContent = scene.description + " · 3 min" + stampInfo;
 }
 function show(phrase) {
   stop();
@@ -39,9 +59,10 @@ function drawBook() {
   const query = $("phrase-search").value.trim().normalize("NFKC").toLowerCase();
   const list = $("book-list");
   list.replaceChildren();
-  for (const scene of [...scenes, {title:"Prices",role:"Price",lines:prices}]) {
+  const ordered = everyday.some(s => s.id === choices.value) ? [...everyday,...seoul] : scenes;
+  for (const scene of [...ordered, {title:"Prices",role:"Price",lines:prices}]) {
     const lines = scene.lines || scene.pairs.flatMap(p => [p.prompt,p.answer]);
-    const matches = lines.filter(line => [scene.title,scene.role,line.korean,line.translation].join(" ").normalize("NFKC").toLowerCase().includes(query));
+    const matches = lines.filter(line => [scene.title,scene.role,line.korean,line.translation,scene.everyday ? "Freddie’s day" : ""].join(" ").normalize("NFKC").toLowerCase().includes(query));
     if (!matches.length) continue;
     const group = document.createElement("details");
     group.open = !!query;
@@ -76,6 +97,12 @@ function drawBook() {
 }
 
 export function setupTrip(start,review) {
+  function switchSet(set) {
+    if (set.some(s => s.id === choices.value)) return;
+    chooseScene((set.find(s => !completed.includes(s.id)) || set[0]).id);
+  }
+  $("everyday-group").onclick = () => switchSet(everyday);
+  $("seoul-group").onclick = () => switchSet(seoul);
   choices.onchange = () => {setOption("scene",choices.value); caption();};
   $("play-scene").onclick = () => start(choices.value,true);
   $("warm-up").onclick = () => review("warm");

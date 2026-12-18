@@ -1,3 +1,4 @@
+import { everydayScenes } from "./everyday-korean.js";
 import { continuations } from "./city-lines.js";
 // Every dialogue is a set of listening prompts and replies, paired by intent.
 // English cues make multiple perfectly polite replies distinguishable.
@@ -70,10 +71,11 @@ export const scenes = [
     ["밥은 잘 챙겨 먹어요?", "Are you eating properly?", "Say you had dinner with friends.", "친구들과 저녁을 먹었어요.", "I ate dinner with friends."],
     ["주말에는 뭐 할 거예요?", "What are you doing this weekend?", "You’re heading to Suwon.", "수원에 다녀올 거예요.", "I’m taking a trip to Suwon."],
     ["언제 다시 전화할 거예요?", "When will you call again?", "Promise a call tomorrow night.", "내일 저녁에 전화할게요.", "I’ll call tomorrow evening."]
-  ]]
+  ]],
+  ...everydayScenes
 ].map(([id, title, description, role, focus, rows]) => ({
-  id, title, description, role, focus, review: true,
-  pairs: [...rows,...continuations[id]].map(([line, meaning, cue, reply, translation, style], index) => {
+  id, title, description, role, focus, review: true, everyday: everydayScenes.some(([key])=>key===id),
+  pairs: [...rows,...(continuations[id] || [])].map(([line, meaning, cue, reply, translation, style], index) => {
     const key = id + "-" + index;
     const answer = {id: key + "-you", korean: reply, translation, speaker: "you", register: style || (/습니다[.!?]?$/.test(reply) ? "formal" : "polite"), tokens: reply.split(" "), review: true};
     const speaker = role === "Announcement" ? "announcement" : "staff";

@@ -1,3 +1,4 @@
+import { everydayWords } from "./everyday-korean.js";
 import { previousWords } from "./previous-words.js";
 import { travelWords } from "./travel-words.js";
 export const vocabulary = [
@@ -601,7 +602,8 @@ export const vocabulary = [
     id: "yeoksa", form: "역사", romanization: "yeoksa", meaning: "History", partOfSpeech: "noun", level: 2, category: "Art & culture",
     example: "여행을 하며 그 도시의 역사를 배워요.", translation: "I learn about a city's history while traveling.", note: ""
   },
-  ...travelWords
+  ...travelWords,
+  ...everydayWords
 ];
 
 // New learners see the current deck. Saved items and review histories can still resolve earlier IDs.

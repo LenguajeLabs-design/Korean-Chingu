@@ -1,3 +1,4 @@
+import { everydayMissions } from "../everyday-korean.js";
 import { scenes } from "../phrases.js";
 import { examRounds } from "../exam-rounds.js";
 import { vocabulary } from "../vocabulary.js";
@@ -47,7 +48,8 @@ export const routeMissions = [
   { id: "paldalmun-gate", location: "Paldalmun Gate", mapSubtitle: "The south gate of Hwaseong", title: "Find the southern gate", description: "Meet near the gate and check where the fortress trail begins.", category: "Suwon heritage", contexts: ["seoul", "friends", "study"], wordIds: ["paldalmun", "hwaseong-fortress", "yeoksa", "sajin", "geotda"], bonus: true },
   { id: "suwon-market", location: "A market in old Suwon", mapSubtitle: "A traditional market break", title: "Choose a market snack", description: "Check the price, pick something warm, and save room for the walk.", category: "Day trips & food", contexts: ["food", "friends", "seoul"], wordIds: ["sijang", "eolma", "mandu", "sada", "gimbap"], bonus: true },
   { id: "suwon-haenggung", location: "Hwaseong Haenggung", mapSubtitle: "The temporary palace", title: "Step into the palace courtyard", description: "Explore the royal grounds and notice one detail worth remembering.", category: "Suwon heritage", contexts: ["seoul", "hobbies", "study"], wordIds: ["suwon-haenggung", "hanbok", "gung", "gwanramhada", "sajin"], bonus: true },
-  { id: "banghwasuryujeong", location: "Banghwasuryujeong Pavilion", mapSubtitle: "A pond-side pause", title: "Take in the pavilion view", description: "Slow down beside Yongyeon Pond and describe the view from the pavilion.", category: "Suwon heritage", contexts: ["seoul", "hobbies", "friends"], wordIds: ["banghwasuryujeong", "jeonmang", "punggyeong", "sanchaek", "mul"], bonus: true }
+  { id: "banghwasuryujeong", location: "Banghwasuryujeong Pavilion", mapSubtitle: "A pond-side pause", title: "Take in the pavilion view", description: "Slow down beside Yongyeon Pond and describe the view from the pavilion.", category: "Suwon heritage", contexts: ["seoul", "hobbies", "friends"], wordIds: ["banghwasuryujeong", "jeonmang", "punggyeong", "sanchaek", "mul"], bonus: true },
+  ...everydayMissions
 ];
 for (const mission of routeMissions) {
   const scene = scenes.find(scene => scene.id === mission.id);

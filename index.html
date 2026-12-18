@@ -149,7 +149,7 @@
               <div class="talk-home-top">
                 <div>
                   <p class="section-label" id="day-stats">DAILY PRACTICE</p>
-                  <h2 id="talk-heading">Seoul conversations</h2>
+                  <h2 id="talk-heading">Conversations</h2>
                 </div>
                 <div id="daily-ring"><span id="daily-total"></span></div>
               </div>
@@ -158,6 +158,10 @@
                 <span><strong id="pack-action">Download audio</strong><small id="pack-hint">Wi-Fi recommended</small></span>
                 <span id="pack-percent" hidden></span>
               </button>
+              <div class="scene-groups" role="group" aria-label="Choose a set of conversations">
+                <button id="seoul-group" type="button" aria-pressed="true">Seoul</button>
+                <button id="everyday-group" type="button" aria-pressed="false">Freddie’s day</button>
+              </div>
               <div class="talk-picker">
                 <select id="scene-choice" aria-label="Choose a conversation"></select>
                 <button type="button" id="play-scene" class="primary-button">Play →</button>

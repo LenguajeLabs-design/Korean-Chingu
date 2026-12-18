@@ -1,3 +1,4 @@
+import { everydayMissions } from "../../everyday-korean.js";
 import { catalog } from "../catalog.js";
 import { prices, scenes } from "../../phrases.js";
 import { particles } from "./particle.js";
@@ -5,6 +6,8 @@ import { question } from "./choices.js";
 import { plays } from "../../state/activity.js";
 import { reviewIds } from "../../state/review.js";
 import { shuffle } from "./words.js";
+
+const sceneWords = new Map(everydayMissions.map(mission => [mission.id,mission.wordIds]));
 
 function exampleQuestion(type, item, example) {
   const text = item.form ? example(item) : item;
@@ -25,6 +28,9 @@ function dialogue(scene, number) {
   if (price) {
     const options = prices.filter(p => price < 6000 ? p.amount < 9000 : p.amount >= 8000);
     questions.push(question("price", number ? shuffle(options)[0] : prices.find(p => p.amount === price)));
+  } else if (scene.everyday) {
+    const words = sceneWords.get(scene.id);
+    questions.push(question("listen-korean", catalog.get(words[number % words.length])));
   } else questions.push(question("listen-korean", catalog.get(scene.focus)));
   questions.push(question("say-it", next.answer, {cue:next.cue}));
   return questions;

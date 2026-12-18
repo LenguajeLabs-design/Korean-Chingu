@@ -1,4 +1,4 @@
-import { setupTrip, tripHome } from "./ui/trip.js";
+import { setupTrip, tripHome, chooseScene, nextEveryday } from "./ui/trip.js";
 import { renderStep } from "./practice/mission.js";
 import { routeRound, reviewRound, wordSet } from "./practice/questions/rounds.js";
 import { catalog, korean } from "./practice/catalog.js";
@@ -9,7 +9,7 @@ import { schedule, reviewIds } from "./state/review.js";
 import { soundButton, setupDownloads, settings, play, controls } from "./audio.js";
 import { listenRow, sentence } from "./ui/listen.js";
 import { silence } from "./ui/record.js";
-import { routeMissions, mapChapters, mappedMissionIds, getMissionDifficulty, getMissionsByDifficulty, makeRoutePath, makeRouteSegment } from "./practice/map.js";
+import { routeMissions, mapChapters, getMissionDifficulty, getMissionsByDifficulty, makeRoutePath, makeRouteSegment } from "./practice/map.js";
 import { searchableText } from "./library.js";
 import { syncEnabledKey, syncDeviceKey, syncOwnerKey, savedSyncStateKey, preferenceSyncStateKey, savedKeys, freddieModeKey, wordProgressKey, freddieContextKey, practiceFreddieKey, themePreferenceKey, koreanTextSizeKey, routeStampsKey, activeMapKey, grammarProgressKey, contextLabels, defaultFreddieContexts, readRouteStamps, readSaved, readSavedSyncState, readSyncEnabled, getSyncDeviceId, readFreddieMode, readPracticeFreddieEnabled, readFreddieContexts, readWordProgress, readGrammarProgress } from "./state/storage.js";
 import { getWordDeviceRecords, aggregateWordDeviceRecords, mergeVersionedMaps, mergeWordProgressMaps, mergeProgressSnapshots } from "./sync.js";
@@ -556,6 +556,7 @@ function getMapMissions(mapId = activeMapId) {
 
 function getMissionMapLabel(mission) {
   const chapter = mapChapters.find((candidate) => candidate.missionIds.includes(mission.id));
+  if (mission.everyday) return "FREDDIE’S DAY · " + mission.title.toUpperCase();
   if (!chapter) return `TOPIK ${getMissionDifficulty(mission)} · EXAM PRACTICE`;
   const mapIndex = mapChapters.indexOf(chapter) + 1;
   const stopIndex = chapter.missionIds.indexOf(mission.id) + 1;
@@ -670,7 +671,7 @@ function renderRouteOverview() {
     row.append(button);
     return row;
   }));
-  const bonusMissions = getMissionsByDifficulty(routeMissions.filter((mission) => !mappedMissionIds.has(mission.id)));
+  const bonusMissions = getMissionsByDifficulty(routeMissions.filter(mission => mission.questions));
   const groups = [1, 2].map((difficulty) => {
     const missions = bonusMissions.filter((mission) => getMissionDifficulty(mission) === difficulty);
     if (!missions.length) return null;
@@ -1379,7 +1380,7 @@ function finishMixedResults(mission) {
     extra.append(row);
   }
   list.after(extra);
-  const action = due ? "Review now" : review === "set" ? "More words" : review ? "Two-minute warm-up" : "Next stop";
+  const action = due ? "Review now" : mission?.everyday ? "Next conversation" : review === "set" ? "More words" : review ? "Two-minute warm-up" : "Next stop";
   setArrowButtonLabel(document.querySelector("#play-again"), action);
 }
 
@@ -1397,6 +1398,10 @@ function finishMission() {
   document.querySelector("#results-helpful-example").hidden = false;
   const stamp = document.querySelector("#results-stamp");
   stamp.hidden = !mission;
+  const personal = Boolean(mission?.everyday);
+  stamp.querySelector(".stamp-postage span").textContent = personal ? "CHINGU" : "SEOUL";
+  document.querySelector(".results-hero").classList.toggle("personal-round",personal);
+  document.querySelector("#return-practice-home").textContent = personal ? "Back to conversations" : "Back to route";
   const stampEarned = Boolean(mission && !routeStamps.includes(mission.id));
   stamp.classList.toggle("fresh",stampEarned);
   if (stampEarned) {
@@ -1426,7 +1431,7 @@ function finishMission() {
     mapImage.onerror = () => { mapImage.onerror = null; mapImage.src = currentMap.image; };
     document.querySelector(".results-hero").style.setProperty("--results-map-art", `url("${mapImage.src}")`);
   } else {
-    document.querySelector("#results-stamp .stamp-postage img").src = "./assets/seoul-route-map.webp";
+    document.querySelector("#results-stamp .stamp-postage img").src = personal ? "./assets/tiger-cheer.svg" : "./assets/seoul-route-map.webp";
     document.querySelector(".results-hero").style.removeProperty("--results-map-art");
   }
   if (mixed) {
@@ -1450,7 +1455,7 @@ function finishMission() {
   document.querySelector("#results-example-translation").textContent = helpfulExample.translation;
   const summary = document.querySelector("#results-summary");
   const nextMission = getSuggestedMission();
-  const examMissions = getMissionsByDifficulty(routeMissions.filter((candidate) => !mappedMissionIds.has(candidate.id)));
+  const examMissions = getMissionsByDifficulty(routeMissions.filter(mission => mission.questions));
   const nextExamMission = examMissions.find((candidate) => !routeStamps.includes(candidate.id));
   const currentMapComplete = currentMap && getMapMissions(currentMap.id).every((candidate) => routeStamps.includes(candidate.id));
   if (dueItems.length) {
@@ -1728,11 +1733,16 @@ document.querySelector("#answer-options").addEventListener("click", (event) => {
 document.querySelector("#play-again").addEventListener("click", () => {
   if (missionSession?.mode === "talk") {
     if (reviewIds(wordProgress).length) return startReview("due");
+    const next = nextEveryday(missionSession.missionId);
+    if (next) {
+      chooseScene(next.id);
+      return startMission(next.id,true);
+    }
     if (missionSession.review === "set") return beginMixed(wordSet(getVisibleItems(),getMissionExample),null,"set");
     if (missionSession.review) return startReview("warm");
     return startMission(getSuggestedMission().id);
   }
-  const examMissions = getMissionsByDifficulty(routeMissions.filter((candidate) => !mappedMissionIds.has(candidate.id)));
+  const examMissions = getMissionsByDifficulty(routeMissions.filter(mission => mission.questions));
   const nextExamMission = examMissions.find((candidate) => !routeStamps.includes(candidate.id));
   const missionId = getNeedsPracticeItems().length
     ? missionSession?.missionId

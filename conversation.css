@@ -186,3 +186,10 @@ input[data-sound]:checked::before { transform:translateX(14px); }
 .audio-banner strong { display:block; font-size:15px; line-height:1.28; }
 .audio-banner small { display:block; font-size:13px; margin-top:3px; color:var(--soft); line-height:1.35; }
 #pack-percent { margin-left:auto; font-size:16px; font-variant-numeric:tabular-nums; font-weight:650; }
+
+.scene-groups { display:flex; gap:3px; padding:4px; margin-top:16px; background:#081e2240; border-radius:15px; }
+.scene-groups button { flex:1; padding:0 6px; min-height:44px; border-radius:12px; color:var(--soft); font-weight:600; font-size:15px; border:none; background:transparent; cursor:pointer; }
+.scene-groups button[aria-pressed="true"] { color:#183b30; background:#f7f4ea; box-shadow:0 1px 4px #00170d1a; }
+.scene-groups + .talk-picker { margin-top:12px; }
+:root .results-hero.personal-round { background:radial-gradient(circle at 92% 0%,var(--green-wash),transparent 65%),var(--surface); }
+:root .personal-round :is(h1,.results-score,.results-summary,.eyebrow) { color:var(--ink); }
