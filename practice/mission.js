@@ -3,6 +3,7 @@ import { silence, shadow } from "../ui/record.js";
 import { sentence } from "../ui/listen.js";
 import { effect } from "../ui/effects.js";
 import { buildSentence } from "./questions/build.js";
+import { numberChoices } from "./shortcuts.js";
 import { korean } from "./catalog.js";
 
 const $ = selector => document.querySelector(selector);
@@ -20,6 +21,7 @@ function line(text) {
 function action(text, handler, style = "sub-action") {
   const b = node("button", style, text);
   b.type = "button";
+  if (b.classList.contains("next-question-button")) b.setAttribute("aria-keyshortcuts", "Enter");
   b.onclick = handler;
   return b;
 }
@@ -85,6 +87,7 @@ function revealSpeech(root,q,grade) {
         grade(key.toLowerCase());
       }));
     }
+    numberChoices(rating);
     root.append(node("p","talk-caption","How did that feel?"), rating);
     play(q.line);
   }, "primary-button next-question-button");
@@ -107,6 +110,7 @@ function showChoices(root,q,grade) {
     if (q.ko) button.lang = "ko";
     list.append(button);
   }
+  numberChoices(list);
   root.append(list);
 }
 

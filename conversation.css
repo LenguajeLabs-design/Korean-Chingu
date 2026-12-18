@@ -193,3 +193,42 @@ input[data-sound]:checked::before { transform:translateX(14px); }
 .scene-groups + .talk-picker { margin-top:12px; }
 :root .results-hero.personal-round { background:radial-gradient(circle at 92% 0%,var(--green-wash),transparent 65%),var(--surface); }
 :root .personal-round :is(h1,.results-score,.results-summary,.eyebrow) { color:var(--ink); }
+
+/* Keep touch targets unchanged. Key hints never become part of an answer's text. */
+@media (min-width: 640px) and (any-pointer: fine) {
+  #mission-play .answer-option[aria-keyshortcuts]:not(.is-correct, .is-incorrect)::before,
+  #mission-play :is(.chip-bank, .talk-ratings) [aria-keyshortcuts]::before,
+  #mission-play .next-question-button:enabled::after {
+    content: attr(aria-keyshortcuts) / "";
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    color: inherit;
+    font: 600 14px/1 system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: normal;
+  }
+  #mission-play .answer-option[aria-keyshortcuts]:not(.is-correct, .is-incorrect)::before {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  #mission-play .answer-option:disabled:not(.is-correct, .is-incorrect)::before { opacity: .45; }
+  #mission-play .next-question-button:enabled::after { font-size: 13px; padding-inline: 8px; }
+  #mission-play .chip-tray [aria-keyshortcuts="Backspace"]:enabled::after {
+    content: "⌫" / "";
+    color: var(--ink-soft);
+    font-size: 17px;
+  }
+  #mission-play button:focus-visible { outline-color: var(--green); }
+}

@@ -1,3 +1,4 @@
+import { numberChoices } from "../shortcuts.js";
 import { shuffle } from "./words.js";
 
 export function buildSentence(root, text, onGrade) {
@@ -13,6 +14,7 @@ export function buildSentence(root, text, onGrade) {
   note.setAttribute("role","status");
   const check = document.createElement("button");
   check.className = "primary-button next-question-button";
+  check.setAttribute("aria-keyshortcuts", "Enter");
   check.textContent = "Check sentence";
   let retried = false;
   function render() {
@@ -20,6 +22,8 @@ export function buildSentence(root, text, onGrade) {
     tray.replaceChildren(...filled.map((button,index) => {
       const chip = button.cloneNode(true);
       chip.disabled = false;
+      chip.removeAttribute("aria-keyshortcuts");
+      if (index === filled.length - 1) chip.setAttribute("aria-keyshortcuts", "Backspace");
       chip.onclick = () => {
         filled.splice(index,1);
         button.disabled = false;
@@ -45,6 +49,7 @@ export function buildSentence(root, text, onGrade) {
     };
     bank.append(chip);
   }
+  numberChoices(bank);
   check.onclick = () => {
     const bad = filled.findIndex((chip,i) => chip.textContent !== tokens[i]);
     if (bad !== -1 && !retried) {

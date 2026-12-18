@@ -1,4 +1,5 @@
 import { setupTrip, tripHome, chooseScene, nextEveryday } from "./ui/trip.js";
+import { numberChoices, handleRoundKey } from "./practice/shortcuts.js";
 import { renderStep } from "./practice/mission.js";
 import { routeRound, reviewRound, wordSet } from "./practice/questions/rounds.js";
 import { catalog, korean } from "./practice/catalog.js";
@@ -926,6 +927,7 @@ function renderMissionQuestion() {
     button.append(label);
     return button;
   }));
+  numberChoices(optionContainer);
 
   const feedback = document.querySelector("#answer-feedback");
   feedback.hidden = true;
@@ -1879,6 +1881,7 @@ document.querySelector("#install-now").addEventListener("click", async () => {
 });
 
 document.addEventListener("keydown", (event) => {
+  if (activeView === "practice" && practiceStage === "play") handleRoundKey(event, missionPlay);
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     searchInput.focus();
